@@ -1,5 +1,10 @@
 # 🌑 Moonbase with PostgresSQL
 
+[![Test & Build](https://github.com/zeiss/moonbase/actions/workflows/main.yml/badge.svg)](https://github.com/zeiss/moonbase/actions/workflows/main.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/zeiss/moonbase.svg)](https://pkg.go.dev/github.com/zeiss/moonbase)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Taylor Swift](https://img.shields.io/badge/secured%20by-taylor%20swift-brightgreen.svg)](https://twitter.com/SwiftOnSecurity)
+
 > Forked from [pocketbase/pocketbase](https://github.com/pocketbase/pocketbase)
 
 **Features**
