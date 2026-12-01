@@ -1,4 +1,6 @@
-# PocketBase with PostgresSQL
+# 🌑 Moonbase with PostgresSQL
+
+> Forked from [pocketbase/pocketbase](https://github.com/pocketbase/pocketbase)
 
 **Features**
 
@@ -78,3 +80,7 @@ See: [pocketbase/pocketbase](https://github.com/zeiss/moonbase)
 I don't want to create another fork of PocketBase, but I really need PostgresSQL support for my project. The eventual goal is to merge this code back into the main PocketBase repository.
 
 If you want to contribute, please first go to [pocketbase/pocketbase](https://github.com/zeiss/moonbase). This repository only handles the bugs related to PostgresSQL.
+
+## License
+
+[MIT](LICENSE)
