@@ -9,10 +9,10 @@ import (
 	"strings"
 
 	"github.com/pocketbase/dbx"
+	"github.com/spf13/cast"
 	"github.com/zeiss/moonbase/tools/search"
 	"github.com/zeiss/moonbase/tools/security"
 	"github.com/zeiss/moonbase/tools/types"
-	"github.com/spf13/cast"
 )
 
 // filter modifiers

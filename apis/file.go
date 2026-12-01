@@ -10,17 +10,19 @@ import (
 	"runtime"
 	"time"
 
+	"github.com/spf13/cast"
 	"github.com/zeiss/moonbase/core"
 	"github.com/zeiss/moonbase/tools/filesystem"
 	"github.com/zeiss/moonbase/tools/list"
 	"github.com/zeiss/moonbase/tools/router"
-	"github.com/spf13/cast"
 	"golang.org/x/sync/semaphore"
 	"golang.org/x/sync/singleflight"
 )
 
-var imageContentTypes = []string{"image/png", "image/jpg", "image/jpeg", "image/gif", "image/webp"}
-var defaultThumbSizes = []string{"100x100"}
+var (
+	imageContentTypes = []string{"image/png", "image/jpg", "image/jpeg", "image/gif", "image/webp"}
+	defaultThumbSizes = []string{"100x100"}
+)
 
 // bindFileApi registers the file api endpoints and the corresponding handlers.
 func bindFileApi(app core.App, rg *router.RouterGroup[*core.RequestEvent]) {

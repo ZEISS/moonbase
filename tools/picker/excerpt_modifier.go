@@ -5,8 +5,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/zeiss/moonbase/tools/list"
 	"github.com/spf13/cast"
+	"github.com/zeiss/moonbase/tools/list"
 	"golang.org/x/net/html"
 )
 

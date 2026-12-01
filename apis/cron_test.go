@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/spf13/cast"
 	"github.com/zeiss/moonbase/core"
 	"github.com/zeiss/moonbase/tests"
-	"github.com/spf13/cast"
 )
 
 func TestCronsList(t *testing.T) {

@@ -14,8 +14,8 @@ const (
 	VISITED   NodeState = 2 // visited
 )
 
-// CycleError means that a cycle was detected in the graph during topological sorting
-var CycleError = errors.New("graph contains a cycle")
+// ErrCyclic means that a cycle was detected in the graph during topological sorting
+var ErrCyclic = errors.New("graph contains a cycle")
 
 // TopologicalSortReachable sorts the nodes reachable from startNodeID in topological order.
 // allNodes: a map of all nodes (nodeID -> node)
@@ -50,13 +50,13 @@ func TopologicalSortReachable[T any](allNodes map[string]T, graph map[string][]s
 		for _, neighbor := range neighbors {
 			neighborStatus, statusExists := visitedStatus[neighbor]
 			if !statusExists {
-				return fmt.Errorf("The key '%s' is in the graph, but not in allNodes", neighbor)
+				return fmt.Errorf("the key '%s' is in the graph, but not in allNodes", neighbor)
 			}
 
 			switch neighborStatus {
 			case VISITING:
 				// If the neighbor is already being visited, a cycle is detected
-				return fmt.Errorf("%w: detected edge from %s to %s", CycleError, node, neighbor)
+				return fmt.Errorf("%w: detected edge from %s to %s", ErrCyclic, node, neighbor)
 			case UNVISITED:
 				// If the neighbor has not been visited yet, recursively visit it
 				if err := dfsVisit(neighbor); err != nil {
@@ -106,7 +106,7 @@ func TopologicalSortAll[T any](allNodes map[string]T, graph map[string][]string)
 		switch state {
 		case VISITING:
 			// If we encounter a node marked as VISITING, we have found a back edge, indicating a cycle.
-			return CycleError
+			return ErrCyclic
 		case VISITED:
 			// If the node is already VISITED, we have already processed this node and its descendants.
 			return nil // No error, just skip
@@ -139,7 +139,7 @@ func TopologicalSortAll[T any](allNodes map[string]T, graph map[string][]string)
 			result = append(result, allNodes[nodeID])
 			return nil // No error for this path
 		}
-		return fmt.Errorf("Expected error. This should not happen.")
+		return fmt.Errorf("expected error, but this should not happen")
 	}
 
 	// Iterate through all nodes provided in allNodes map.

@@ -6,9 +6,9 @@ import (
 
 	"github.com/fatih/color"
 	"github.com/go-ozzo/ozzo-validation/v4/is"
+	"github.com/spf13/cobra"
 	"github.com/zeiss/moonbase/core"
 	"github.com/zeiss/moonbase/tools/security"
-	"github.com/spf13/cobra"
 )
 
 // NewSuperuserCommand creates and returns new command for managing

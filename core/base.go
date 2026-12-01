@@ -17,6 +17,7 @@ import (
 
 	"github.com/fatih/color"
 	"github.com/pocketbase/dbx"
+	"github.com/spf13/cast"
 	"github.com/zeiss/moonbase/tools/cron"
 	"github.com/zeiss/moonbase/tools/filesystem"
 	"github.com/zeiss/moonbase/tools/hook"
@@ -27,7 +28,6 @@ import (
 	"github.com/zeiss/moonbase/tools/store"
 	"github.com/zeiss/moonbase/tools/subscriptions"
 	"github.com/zeiss/moonbase/tools/types"
-	"github.com/spf13/cast"
 	"golang.org/x/sync/semaphore"
 )
 
@@ -244,9 +244,9 @@ func NewBaseApp(config BaseAppConfig) *BaseApp {
 }
 
 func NewBaseAppForTest(config BaseAppConfig) (*BaseApp, func()) {
-	var randomStr = security.RandomString(4)
-	var testAuxDB = "pb_test_" + randomStr + "_auxiliary_db"
-	var testDataDB = "pb_test_" + randomStr + "_data_db"
+	randomStr := security.RandomString(4)
+	testAuxDB := "pb_test_" + randomStr + "_auxiliary_db"
+	testDataDB := "pb_test_" + randomStr + "_data_db"
 
 	exec.Command("sh", "-c", "PGPASSWORD=pass dropdb -h localhost -p 5432 -U user "+testAuxDB).Run()
 	exec.Command("sh", "-c", "PGPASSWORD=pass dropdb -h localhost -p 5432 -U user "+testDataDB).Run()
@@ -1246,7 +1246,7 @@ func (app *BaseApp) initDataDB() error {
 	*/
 	// PostgreSQL:
 	// Note: SQLite does not allow multiple write connections at the same time.
-	// But PostgreSQL allows. So there is no need to seperate the connections.
+	// But PostgreSQL allows. So there is no need to separate the connections.
 	nonconcurrentDB := concurrentDB
 
 	if app.IsDev() {

@@ -42,7 +42,7 @@ func (p *plugin) jsBlankTemplate() (string, error) {
 
 func (p *plugin) jsSnapshotTemplate(collections []*core.Collection) (string, error) {
 	// unset timestamp fields
-	var collectionsData = make([]map[string]any, len(collections))
+	collectionsData := make([]map[string]any, len(collections))
 	for i, c := range collections {
 		data, err := toMap(c)
 		if err != nil {
@@ -324,7 +324,7 @@ func init() {
 
 func (p *plugin) goSnapshotTemplate(collections []*core.Collection) (string, error) {
 	// unset timestamp fields
-	var collectionsData = make([]map[string]any, len(collections))
+	collectionsData := make([]map[string]any, len(collections))
 	for i, c := range collections {
 		data, err := toMap(c)
 		if err != nil {

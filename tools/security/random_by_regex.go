@@ -47,7 +47,7 @@ func RandomStringByRegex(pattern string, optFlags ...syntax.Flags) (string, erro
 		return "", err
 	}
 
-	var sb = new(strings.Builder)
+	sb := new(strings.Builder)
 
 	err = writeRandomStringByRegex(r, sb)
 	if err != nil {

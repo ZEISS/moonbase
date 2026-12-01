@@ -300,7 +300,7 @@ func recordCreate(responseWriteAfterTx bool, optFinalizer func(data any) error) 
 				dummyParams[param] = v
 				// PostgreSQL only:
 				// Special case to handle PostgreSQL prepared statement strong type checking.
-				// If we don't explicity specify a type for a dynamic param in the prepared statement,
+				// If we don't explicitly specify a type for a dynamic param in the prepared statement,
 				// It will be treated as text by PostgreSQL by default. And if we send a numeric value
 				// to a text-typed param, PostgreSQL will complain about a type mismatch. Eg:
 				// Related Issue:

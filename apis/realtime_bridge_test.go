@@ -301,7 +301,6 @@ func TestRealtimeBridge_ChannelOffline(t *testing.T) {
 }
 
 func newBridge(app core.App, addr string) (*apis.RealtimeBridge, bool) {
-
 	// Create a new RealtimeBridge instance
 	serveEvent := new(core.ServeEvent)
 	serveEvent.App = app

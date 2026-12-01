@@ -8,16 +8,13 @@ import (
 	"github.com/dop251/goja"
 )
 
-var (
-	_ goja.FieldNameMapper = (*FieldMapper)(nil)
-)
+var _ goja.FieldNameMapper = (*FieldMapper)(nil)
 
 // FieldMapper provides custom mapping between Go and JavaScript property names.
 //
 // It is similar to the builtin "uncapFieldNameMapper" but also converts
 // all uppercase identifiers to their lowercase equivalent (eg. "GET" -> "get").
-type FieldMapper struct {
-}
+type FieldMapper struct{}
 
 // FieldName implements the [FieldNameMapper.FieldName] interface method.
 func (u FieldMapper) FieldName(_ reflect.Type, f reflect.StructField) string {

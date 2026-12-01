@@ -472,7 +472,7 @@ func TestBaseAppDBDualBuilder(t *testing.T) {
 		*/
 		// PostgreSQL:
 		// Note:
-		// In SQLite, we have to seperate concurrent and nonconcurrent queries because
+		// In SQLite, we have to separate concurrent and nonconcurrent queries because
 		// SQLite does not allow connurrent write operations.
 		// But in PostgreSQL allows concurrent write operations.
 		if 1 == -1 {
@@ -556,7 +556,7 @@ func TestBaseAppAuxDBDualBuilder(t *testing.T) {
 		*/
 		// PostgreSQL:
 		// Note:
-		// In SQLite, we have to seperate concurrent and nonconcurrent queries because
+		// In SQLite, we have to separate concurrent and nonconcurrent queries because
 		// SQLite does not allow connurrent write operations.
 		// But in PostgreSQL allows concurrent write operations.
 		if 1 == -1 {

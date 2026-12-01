@@ -43,8 +43,10 @@ type ClientSubscription struct {
 	UpdatedByChannelId string   `db:"updatedByChannelId" json:"updatedByChannelId"`
 }
 
-var _ subscriptions.Client = (*BridgedClient)(nil)
-var _ IBridgedClient = (*BridgedClient)(nil)
+var (
+	_ subscriptions.Client = (*BridgedClient)(nil)
+	_ IBridgedClient       = (*BridgedClient)(nil)
+)
 
 // BridgedClient defines a remote subscription client.
 type BridgedClient struct {
@@ -154,20 +156,20 @@ func (r *BridgedClient) BroadcastChanges() {
 				%s
 			)
 		SELECT pg_notify(
-			'shared_bridge_channel', 
+			'shared_bridge_channel',
 			CONCAT_WS(
 				'|',
-				'subscription_upsert', 
-				(SELECT row_to_json(u) FROM updated u)::text, 
+				'subscription_upsert',
+				(SELECT row_to_json(u) FROM updated u)::text,
 				COALESCE((SELECT row_to_json(a) FROM auth a)::text, '')
 			)
 		);
 	`, authSQL)).Bind(authParams).Bind(dbx.Params{
-		"clientId":             r.subscription.ClientId,
-		"channelId":            r.subscription.ChannelId,
-		"subscriptions":         r.subscription.Subscriptions,
-		"authCollectionRef":   r.subscription.AuthCollectionRef,
-		"authRecordRef":       r.subscription.AuthRecordRef,
+		"clientId":           r.subscription.ClientId,
+		"channelId":          r.subscription.ChannelId,
+		"subscriptions":      r.subscription.Subscriptions,
+		"authCollectionRef":  r.subscription.AuthCollectionRef,
+		"authRecordRef":      r.subscription.AuthRecordRef,
 		"updatedByChannelId": r.subscription.UpdatedByChannelId,
 	}).Execute()
 	if err != nil {
@@ -181,18 +183,18 @@ func (r *BridgedClient) ReceiveChanges(newSubscription *ClientSubscription, auth
 	// 1. clientId should not be changed
 	// 2. channelId should not be changed
 	// 3. update subscriptions
-	r.Client.Unsubscribe() // clear previous subscriptions
-	r.Client.Subscribe(newSubscription.Subscriptions...)
+	r.Unsubscribe() // clear previous subscriptions
+	r.Subscribe(newSubscription.Subscriptions...)
 	// 4. update auth collection and record refs
 	if newSubscription.AuthRecordRef == "" || newSubscription.AuthCollectionRef == "" {
-		r.Client.Unset(RealtimeClientAuthKey)
+		r.Unset(RealtimeClientAuthKey)
 	} else {
 		authRecord, err := AuthRecordFromJson(r.bridge.App(), newSubscription.AuthCollectionRef, authRecordJson)
 		if err != nil {
 			fmt.Fprintln(os.Stderr, "Error unmarshalling auth record JSON:", err)
 			return
 		}
-		r.Client.Set(RealtimeClientAuthKey, authRecord)
+		r.Set(RealtimeClientAuthKey, authRecord)
 	}
 	// 5. updatedByChannelId should not be changed
 

@@ -23,10 +23,10 @@ import (
 	"path/filepath"
 	"time"
 
+	"github.com/spf13/cobra"
 	"github.com/zeiss/moonbase/core"
 	"github.com/zeiss/moonbase/tools/inflector"
 	"github.com/zeiss/moonbase/tools/osutils"
-	"github.com/spf13/cobra"
 )
 
 // Config defines the config options of the migratecmd plugin.
@@ -125,7 +125,7 @@ func (p *plugin) createCommand() *cobra.Command {
 				}
 			default:
 				// note: system migrations are always applied as part of the bootstrap process
-				var list = core.MigrationsList{}
+				list := core.MigrationsList{}
 				list.Copy(core.SystemMigrations)
 				list.Copy(core.AppMigrations)
 
@@ -182,7 +182,7 @@ func (p *plugin) migrateCreateHandler(template string, args []string, interactiv
 	}
 
 	// save the migration file
-	if err := os.WriteFile(resultFilePath, []byte(template), 0644); err != nil {
+	if err := os.WriteFile(resultFilePath, []byte(template), 0o644); err != nil {
 		return "", fmt.Errorf("failed to save migration file %q: %v", resultFilePath, err)
 	}
 

@@ -7,12 +7,14 @@ import (
 
 	"github.com/fatih/color"
 	"github.com/pocketbase/dbx"
-	"github.com/zeiss/moonbase/tools/osutils"
 	"github.com/spf13/cast"
+	"github.com/zeiss/moonbase/tools/osutils"
 )
 
-var AppMigrations MigrationsList
-var SystemMigrations MigrationsList
+var (
+	AppMigrations    MigrationsList
+	SystemMigrations MigrationsList
+)
 
 const DefaultMigrationsTable = "_migrations"
 
@@ -165,7 +167,6 @@ func (r *MigrationsRunner) Up() ([]string, error) {
 			return nil
 		})
 	})
-
 	if err != nil {
 		return nil, err
 	}
@@ -218,7 +219,6 @@ func (r *MigrationsRunner) Down(toRevertCount int) ([]string, error) {
 			return nil
 		})
 	})
-
 	if err != nil {
 		return nil, err
 	}
@@ -298,7 +298,7 @@ func (r *MigrationsRunner) saveRevertedMigration(txApp App, file string) error {
 }
 
 func (r *MigrationsRunner) lastAppliedMigrations(limit int) ([]string, error) {
-	var files = make([]string, 0, limit)
+	files := make([]string, 0, limit)
 
 	loadedMigrations := r.migrationsList.Items()
 
@@ -316,7 +316,6 @@ func (r *MigrationsRunner) lastAppliedMigrations(limit int) ([]string, error) {
 		AndOrderBy("file DESC").
 		Limit(int64(limit)).
 		Column(&files)
-
 	if err != nil {
 		return nil, err
 	}

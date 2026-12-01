@@ -13,8 +13,8 @@
 Everything is the same as the original PocketBase, except that an additional environment variable `POSTGRES_URL` is required.
 
 ```sh
-export POSTGRES_URL=postgres://user:pass@127.0.0.1:5432/postgres?sslmode=disable
-./pocketbase serve
+cp .env.example .env
+make start
 ```
 
 See: [pocketbase/pocketbase](https://github.com/zeiss/moonbase)

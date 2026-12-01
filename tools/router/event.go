@@ -18,9 +18,11 @@ import (
 	"github.com/zeiss/moonbase/tools/store"
 )
 
-var ErrUnsupportedContentType = NewBadRequestError("Unsupported Content-Type", nil)
-var ErrInvalidRedirectStatusCode = NewInternalServerError("Invalid redirect status code", nil)
-var ErrFileNotFound = NewNotFoundError("File not found", nil)
+var (
+	ErrUnsupportedContentType    = NewBadRequestError("Unsupported Content-Type", nil)
+	ErrInvalidRedirectStatusCode = NewInternalServerError("Invalid redirect status code", nil)
+	ErrFileNotFound              = NewNotFoundError("File not found", nil)
+)
 
 const IndexPage = "index.html"
 

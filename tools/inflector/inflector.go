@@ -6,8 +6,10 @@ import (
 	"unicode"
 )
 
-var columnifyRemoveRegex = regexp.MustCompile(`[^\w\.\*\-\_\@\#]+`)
-var snakecaseSplitRegex = regexp.MustCompile(`[\W_]+`)
+var (
+	columnifyRemoveRegex = regexp.MustCompile(`[^\w\.\*\-\_\@\#]+`)
+	snakecaseSplitRegex  = regexp.MustCompile(`[\W_]+`)
+)
 
 // UcFirst converts the first character of a string into uppercase.
 func UcFirst(str string) string {

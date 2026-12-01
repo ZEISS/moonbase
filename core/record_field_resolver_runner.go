@@ -10,12 +10,12 @@ import (
 	"strings"
 
 	"github.com/pocketbase/dbx"
+	"github.com/spf13/cast"
 	"github.com/zeiss/moonbase/tools/dbutils"
 	"github.com/zeiss/moonbase/tools/inflector"
 	"github.com/zeiss/moonbase/tools/list"
 	"github.com/zeiss/moonbase/tools/search"
 	"github.com/zeiss/moonbase/tools/security"
-	"github.com/spf13/cast"
 )
 
 // maxNestedRels defines the max allowed nested relations depth.

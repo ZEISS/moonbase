@@ -21,6 +21,8 @@ import (
 	validation "github.com/go-ozzo/ozzo-validation/v4"
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/pocketbase/dbx"
+	"github.com/spf13/cast"
+	"github.com/spf13/cobra"
 	"github.com/zeiss/moonbase/apis"
 	"github.com/zeiss/moonbase/core"
 	"github.com/zeiss/moonbase/forms"
@@ -34,8 +36,6 @@ import (
 	"github.com/zeiss/moonbase/tools/store"
 	"github.com/zeiss/moonbase/tools/subscriptions"
 	"github.com/zeiss/moonbase/tools/types"
-	"github.com/spf13/cast"
-	"github.com/spf13/cobra"
 )
 
 // hooksBinds adds wrapped "on*" hook methods by reflecting on core.App.
@@ -109,7 +109,6 @@ func cronBinds(app core.App, loader *goja.Runtime, executors *vmsPool) {
 				_, err := executor.RunProgram(pr)
 				return err
 			})
-
 			if err != nil {
 				app.Logger().Error(
 					"[cronAdd] failed to execute cron job",
@@ -726,7 +725,6 @@ func securityBinds(vm *goja.Runtime) {
 	obj.Set("encrypt", security.Encrypt)
 	obj.Set("decrypt", func(cipherText, key string) (string, error) {
 		result, err := security.Decrypt(cipherText, key)
-
 		if err != nil {
 			return "", err
 		}

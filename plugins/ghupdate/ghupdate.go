@@ -21,10 +21,10 @@ import (
 	"strings"
 
 	"github.com/fatih/color"
+	"github.com/spf13/cobra"
 	"github.com/zeiss/moonbase/core"
 	"github.com/zeiss/moonbase/tools/archive"
 	"github.com/zeiss/moonbase/tools/osutils"
-	"github.com/spf13/cobra"
 )
 
 // HttpClient is a base HTTP client interface (usually used for test purposes).

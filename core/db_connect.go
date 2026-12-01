@@ -45,7 +45,7 @@ func PostgresDBConnectFunc(connectionString string) DBConnectFunc {
 		if err != nil && regexp.MustCompile(`database ".+" does not exist`).MatchString(err.Error()) {
 			fmt.Println("Database not found, creating:", dbName)
 			if err := createDatabase(connectionString, dbName); err != nil {
-				return nil, fmt.Errorf("Failed to create database [%s]: %s, please create it manually", dbName, err)
+				return nil, fmt.Errorf("failed to create database [%s]: %s, please create it manually", dbName, err)
 			}
 			fmt.Println("Database created, reconnecting:", dbName)
 			db, err = dbx.MustOpen("pgx", urlClone.String())

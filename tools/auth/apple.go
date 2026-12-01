@@ -7,9 +7,9 @@ import (
 	"fmt"
 
 	"github.com/golang-jwt/jwt/v5"
+	"github.com/spf13/cast"
 	"github.com/zeiss/moonbase/tools/auth/internal/jwk"
 	"github.com/zeiss/moonbase/tools/types"
-	"github.com/spf13/cast"
 	"golang.org/x/oauth2"
 )
 
@@ -31,8 +31,10 @@ func init() {
 var _ Provider = (*Apple)(nil)
 
 // NameAppleNative is the unique name of the Apple provider.
-const NameAppleNative string = "apple_native"
-const NameAppleWeb string = "apple_web"
+const (
+	NameAppleNative string = "apple_native"
+	NameAppleWeb    string = "apple_web"
+)
 
 // Apple allows authentication via Apple OAuth2.
 //

@@ -27,7 +27,6 @@ func TestRouter(t *testing.T) {
 		calls += "root_m:"
 
 		err := e.Next()
-
 		if err != nil {
 			calls += "/error"
 		}

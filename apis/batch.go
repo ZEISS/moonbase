@@ -15,11 +15,11 @@ import (
 	"time"
 
 	validation "github.com/go-ozzo/ozzo-validation/v4"
+	"github.com/spf13/cast"
 	"github.com/zeiss/moonbase/core"
 	"github.com/zeiss/moonbase/tools/filesystem"
 	"github.com/zeiss/moonbase/tools/router"
 	"github.com/zeiss/moonbase/tools/types"
-	"github.com/spf13/cast"
 )
 
 func bindBatchApi(app core.App, rg *router.RouterGroup[*core.RequestEvent]) {
@@ -197,7 +197,6 @@ func (p *batchProcessor) Process(batch []*core.InternalRequest, timeout time.Dur
 
 		go func() {
 			err := p.process(txApp, batch, 0)
-
 			if err != nil {
 				err = validation.Errors{
 					"requests": validation.Errors{
@@ -261,7 +260,6 @@ func (p *batchProcessor) process(activeApp core.App, batch []*core.InternalReque
 				return err
 			},
 		)
-
 		if err != nil {
 			return err
 		}

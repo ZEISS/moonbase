@@ -262,8 +262,10 @@ var castRegex = regexp.MustCompile(`(?is)^cast\s*\(.*\s+as\s+(\w+)\s*\)$`)
 // eg:
 // 1. (SELECT MAX(id)::TEXT FROM table)::INTEGER  -->  INTEGER
 // 2. CAST(123 AS TEXT) --> TEXT
-var castRegex = regexp.MustCompile(`(?is)^cast\s*\([\s\S]*\s+as\s+(\w+)\s*\)$`)
-var castRegex2 = regexp.MustCompile(`(?is)^[\s\S]*::(\w+)\s*$`)
+var (
+	castRegex  = regexp.MustCompile(`(?is)^cast\s*\([\s\S]*\s+as\s+(\w+)\s*\)$`)
+	castRegex2 = regexp.MustCompile(`(?is)^[\s\S]*::(\w+)\s*$`)
+)
 
 func parseQueryToFields(app App, selectQuery string) (map[string]*queryField, error) {
 	p := new(identifiersParser)
@@ -629,40 +631,6 @@ func extractIdentifiers(rawExpression string) ([]identifier, error) {
 	return result, nil
 }
 
-// SQLite:
-func identifierFromParts_sqlite(parts []string) (identifier, error) {
-	var result identifier
-
-	switch len(parts) {
-	case 3:
-		if !strings.EqualFold(parts[1], "as") {
-			return result, fmt.Errorf(`invalid identifier part - expected "as", got %v`, parts[1])
-		}
-
-		result.original = parts[0]
-		result.alias = parts[2]
-	case 2:
-		result.original = parts[0]
-		result.alias = parts[1]
-	case 1:
-		subParts := strings.Split(parts[0], ".")
-		result.original = parts[0]
-		result.alias = subParts[len(subParts)-1]
-	default:
-		return result, fmt.Errorf(`invalid identifier parts %v`, parts)
-	}
-
-	result.original = trimRawIdentifier(result.original)
-
-	// we trim the single quote even though it is not a valid column quote character
-	// because SQLite allows it if the context expects an identifier and not string literal
-	// (https://www.sqlite.org/lang_keywords.html)
-	result.alias = trimRawIdentifier(result.alias, "'")
-
-	return result, nil
-}
-
-// PostgreSQL:
 func identifierFromParts(parts []string) (identifier, error) {
 	if len(parts) == 1 {
 		// eg: `id`, `table_1.id`

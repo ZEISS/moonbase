@@ -28,7 +28,6 @@ func logsList(e *core.RequestEvent) error {
 	result, err := search.NewProvider(fieldResolver).
 		Query(e.App.AuxModelQuery(&core.Log{})).
 		ParseAndExec(e.Request.URL.Query().Encode(), &[]*core.Log{})
-
 	if err != nil {
 		return e.BadRequestError("", err)
 	}

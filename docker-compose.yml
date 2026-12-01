@@ -6,13 +6,13 @@ services:
     ports:
       - "5432:5432"
     environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=password
-      - POSTGRES_DB=default
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=pass
     volumes:
       - pg-data:/var/lib/postgresql/data
+      - ./scripts/init-user.sql:/docker-entrypoint-initdb.d/init-user.sql
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      test: [ "CMD-SHELL", "pg_isready -U user" ]
       interval: 5s
       timeout: 5s
       retries: 5

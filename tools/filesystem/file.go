@@ -176,7 +176,7 @@ func (r *bytesReadSeekCloser) Close() error {
 
 // -------------------------------------------------------------------
 
-var _ FileReader = (openFuncAsReader)(nil)
+var _ FileReader = openFuncAsReader(nil)
 
 // openFuncAsReader defines a FileReader from a bare Open function.
 type openFuncAsReader func() (io.ReadSeekCloser, error)

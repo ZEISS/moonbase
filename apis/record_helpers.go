@@ -385,7 +385,7 @@ func expandFetch(app core.App, originalRequestInfo *core.RequestInfo) core.Expan
 			if *relCollection.ViewRule != "" {
 				resolver := core.NewRecordFieldResolver(app, relCollection, requestInfoPtr, true)
 
-				expr, err := search.FilterData(*(relCollection.ViewRule)).BuildExpr(resolver)
+				expr, err := search.FilterData(*relCollection.ViewRule).BuildExpr(resolver)
 				if err != nil {
 					return err
 				}
@@ -500,8 +500,10 @@ func autoResolveRecordsFlags(app core.App, records []*core.Record, requestInfo *
 	return nil
 }
 
-var ruleQueryParams = []string{search.FilterQueryParam, search.SortQueryParam}
-var superuserOnlyRuleFields = []string{"@collection.", "@request."}
+var (
+	ruleQueryParams         = []string{search.FilterQueryParam, search.SortQueryParam}
+	superuserOnlyRuleFields = []string{"@collection.", "@request."}
+)
 
 // checkForSuperuserOnlyRuleFields loosely checks and returns an error if
 // the provided RequestInfo contains rule fields that only the superuser can use.

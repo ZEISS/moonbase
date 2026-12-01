@@ -6,9 +6,9 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/spf13/cast"
 	"github.com/zeiss/moonbase/tools/inflector"
 	"github.com/zeiss/moonbase/tools/security"
-	"github.com/spf13/cast"
 )
 
 const optionsParam = "options"

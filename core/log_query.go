@@ -20,7 +20,6 @@ func (app *BaseApp) FindLogById(id string) (*Log, error) {
 		AndWhere(dbx.HashExp{"id": id}).
 		Limit(1).
 		One(model)
-
 	if err != nil {
 		return nil, err
 	}

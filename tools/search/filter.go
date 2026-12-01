@@ -10,9 +10,9 @@ import (
 
 	"github.com/ganigeorgiev/fexpr"
 	"github.com/pocketbase/dbx"
+	"github.com/spf13/cast"
 	"github.com/zeiss/moonbase/tools/security"
 	"github.com/zeiss/moonbase/tools/store"
-	"github.com/spf13/cast"
 )
 
 // FilterData is a filter expression string following the `fexpr` package grammar.
@@ -361,7 +361,7 @@ func resolveToken(token fexpr.Token, fieldResolver FieldResolver) (*ResolverResu
 		// This is not caused by an issue of pgx, but by the strong type validation of PostgreSQL.
 		//
 		// To fix it, we have two options:
-		// Option 1: add a explict type cast: "{:" + placeholder + "}::numeric",
+		// Option 1: add a explicit type cast: "{:" + placeholder + "}::numeric",
 		// Option 2: use the number literal directly without a param placeholder.
 		// We have to convert user input to float64 to remove any harmful characters to avoid SQL injection.
 		safeNumberStr := strconv.FormatFloat(cast.ToFloat64(token.Literal), 'f', -1, 64)
@@ -575,7 +575,7 @@ func resolveOrderingExpr(op string, l, r *ResolverResult) dbx.Expression {
 
 // PostgreSQL only:
 // PostgreSQL lets us write '2024-09-03' and use it as a date, timestamp, text, etc., without explicit casts every time.
-// Normally, when we use `SELECT col_text = 'abc'`, the type of 'abc' can be automatically infered to `text`.
+// Normally, when we use `SELECT col_text = 'abc'`, the type of 'abc' can be automatically inferred to `text`.
 // However, when used with `to_jsonb('abc')` function, the type of 'abc' is not determistic, because to_jsonb() can
 // handle many different types. So we need to add explicit type hints before using in to_jsonb().
 //
@@ -611,7 +611,7 @@ func castToText(identifier *ResolverResult) string {
 // Only NULL and text types are considered polymorphic types.
 func inferPolymorphicLiteral(result *ResolverResult) string {
 	// Note: result cannot be "NULL" identifier when called in [inferPolymorphicLiteral],
-	// because we already handled "NULL" seperately before calling this function.
+	// because we already handled "NULL" separately before calling this function.
 	// See [resolveEqualExpr] for details.
 	if isNullIdentifier(result) {
 		return "null"
@@ -655,10 +655,10 @@ func isPlaceholderForTextType(result *ResolverResult) bool {
 // 3. numbers -> Deterministic type, always numeric, no type cast needed
 // 4. bool    -> Deterministic type, always boolean, no type cast needed
 func inferDeterministicType(result *ResolverResult) string {
-	// If there is a explict type cast suffix, then we can use it to determine the type.
+	// If there is a explicit type cast suffix, then we can use it to determine the type.
 	match := regexRightMostTypeCast.FindStringSubmatch(strings.TrimRight(result.Identifier, " "))
 	if len(match) > 0 {
-		// can be any explict type: "text", "jsonb", "numeric", etc.
+		// can be any explicit type: "text", "jsonb", "numeric", etc.
 		return match[1]
 	}
 
@@ -721,11 +721,11 @@ func typeAwareJoinNoCoalesce(l *ResolverResult, op string, r *ResolverResult) st
 	}
 	if len(leftType) > 0 {
 		if leftType == "jsonb" {
-			// implict cast is not possible for jsonb type
+			// Implicit cast is not possible for jsonb type
 			right = castToJsonb(r)
 		}
 
-		// LeftType is Deterministic, RightType is Polymorphic, allow PostgreSQL to do auto implict cast.
+		// LeftType is Deterministic, RightType is Polymorphic, allow PostgreSQL to do auto implicit cast.
 		return fmt.Sprintf("%s %s %s", left, op, right)
 	}
 	if len(rightType) > 0 {

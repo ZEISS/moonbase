@@ -7,11 +7,11 @@ import (
 	"strings"
 
 	"github.com/pocketbase/dbx"
+	"github.com/spf13/cast"
 	"github.com/zeiss/moonbase/tools/dbutils"
 	"github.com/zeiss/moonbase/tools/hook"
 	"github.com/zeiss/moonbase/tools/security"
 	"github.com/zeiss/moonbase/tools/types"
-	"github.com/spf13/cast"
 )
 
 var (
@@ -748,7 +748,7 @@ func onCollectionDeleteExecute(e *CollectionEvent) error {
 			for _, view := range dependentViews {
 				names = append(names, view.Name)
 			}
-			return fmt.Errorf("[%s] failed to delete due to existing view dependencies: %s. Try delete them first.", e.Collection.Name, strings.Join(names, ", "))
+			return fmt.Errorf("[%s] failed to delete due to existing view dependencies: %s. Try delete them first", e.Collection.Name, strings.Join(names, ", "))
 		}
 
 		// delete the related view or records table

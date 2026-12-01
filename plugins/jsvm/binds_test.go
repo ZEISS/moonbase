@@ -17,6 +17,7 @@ import (
 
 	"github.com/dop251/goja"
 	validation "github.com/go-ozzo/ozzo-validation/v4"
+	"github.com/spf13/cast"
 	"github.com/zeiss/moonbase/apis"
 	"github.com/zeiss/moonbase/core"
 	"github.com/zeiss/moonbase/tests"
@@ -24,7 +25,6 @@ import (
 	"github.com/zeiss/moonbase/tools/mailer"
 	"github.com/zeiss/moonbase/tools/router"
 	"github.com/zeiss/moonbase/tools/types"
-	"github.com/spf13/cast"
 )
 
 func testBindsCount(vm *goja.Runtime, namespace string, count int, t *testing.T) {

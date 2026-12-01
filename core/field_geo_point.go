@@ -16,9 +16,7 @@ func init() {
 
 const FieldTypeGeoPoint = "geoPoint"
 
-var (
-	_ Field = (*GeoPointField)(nil)
-)
+var _ Field = (*GeoPointField)(nil)
 
 // GeoPointField defines "geoPoint" type field for storing latitude and longitude GPS coordinates.
 //

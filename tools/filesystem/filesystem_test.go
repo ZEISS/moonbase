@@ -42,7 +42,6 @@ func TestFileSystemExists(t *testing.T) {
 	for _, s := range scenarios {
 		t.Run(s.file, func(t *testing.T) {
 			exists, err := fsys.Exists(s.file)
-
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -926,26 +925,26 @@ func createTestDir(t *testing.T) string {
 		t.Fatal(err)
 	}
 
-	err = os.WriteFile(filepath.Join(dir, "test/sub1.txt"), []byte("sub1"), 0644)
+	err = os.WriteFile(filepath.Join(dir, "test/sub1.txt"), []byte("sub1"), 0o644)
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	err = os.WriteFile(filepath.Join(dir, "test/sub2.txt"), []byte("sub2"), 0644)
+	err = os.WriteFile(filepath.Join(dir, "test/sub2.txt"), []byte("sub2"), 0o644)
 	if err != nil {
 		t.Fatal(err)
 	}
 
 	// png
 	{
-		file, err := os.OpenFile(filepath.Join(dir, "image.png"), os.O_WRONLY|os.O_CREATE, 0644)
+		file, err := os.OpenFile(filepath.Join(dir, "image.png"), os.O_WRONLY|os.O_CREATE, 0o644)
 		if err != nil {
 			t.Fatal(err)
 		}
 		imgRect := image.Rect(0, 0, 1, 1) // tiny 1x1 png
 		_ = png.Encode(file, imgRect)
 		file.Close()
-		err = os.WriteFile(filepath.Join(dir, "image.png.attrs"), []byte(`{"user.cache_control":"","user.content_disposition":"","user.content_encoding":"","user.content_language":"","user.content_type":"image/png","user.metadata":null}`), 0644)
+		err = os.WriteFile(filepath.Join(dir, "image.png.attrs"), []byte(`{"user.cache_control":"","user.content_disposition":"","user.content_encoding":"","user.content_language":"","user.content_type":"image/png","user.metadata":null}`), 0o644)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -953,14 +952,14 @@ func createTestDir(t *testing.T) string {
 
 	// jpg
 	{
-		file, err := os.OpenFile(filepath.Join(dir, "image.jpg"), os.O_WRONLY|os.O_CREATE, 0644)
+		file, err := os.OpenFile(filepath.Join(dir, "image.jpg"), os.O_WRONLY|os.O_CREATE, 0o644)
 		if err != nil {
 			t.Fatal(err)
 		}
 		imgRect := image.Rect(0, 0, 1, 1) // tiny 1x1 jpg
 		_ = jpeg.Encode(file, imgRect, nil)
 		file.Close()
-		err = os.WriteFile(filepath.Join(dir, "image.jpg.attrs"), []byte(`{"user.cache_control":"","user.content_disposition":"","user.content_encoding":"","user.content_language":"","user.content_type":"image/jpeg","user.metadata":null}`), 0644)
+		err = os.WriteFile(filepath.Join(dir, "image.jpg.attrs"), []byte(`{"user.cache_control":"","user.content_disposition":"","user.content_encoding":"","user.content_language":"","user.content_type":"image/jpeg","user.metadata":null}`), 0o644)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -968,7 +967,7 @@ func createTestDir(t *testing.T) string {
 
 	// svg
 	{
-		file, err := os.OpenFile(filepath.Join(dir, "image.svg"), os.O_WRONLY|os.O_CREATE, 0644)
+		file, err := os.OpenFile(filepath.Join(dir, "image.svg"), os.O_WRONLY|os.O_CREATE, 0o644)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -981,7 +980,7 @@ func createTestDir(t *testing.T) string {
 			82, 73, 70, 70, 36, 0, 0, 0, 87, 69, 66, 80, 86, 80, 56, 32,
 			24, 0, 0, 0, 48, 1, 0, 157, 1, 42, 1, 0, 1, 0, 2, 0, 52, 37,
 			164, 0, 3, 112, 0, 254, 251, 253, 80, 0,
-		}, 0644)
+		}, 0o644)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -989,7 +988,7 @@ func createTestDir(t *testing.T) string {
 
 	// invalid/special characters
 	{
-		file, err := os.OpenFile(filepath.Join(dir, "image_!@ special"), os.O_WRONLY|os.O_CREATE, 0644)
+		file, err := os.OpenFile(filepath.Join(dir, "image_!@ special"), os.O_WRONLY|os.O_CREATE, 0o644)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -1001,14 +1000,14 @@ func createTestDir(t *testing.T) string {
 	// no extension
 	{
 		fullPath := filepath.Join(dir, "image_noext")
-		file, err := os.OpenFile(fullPath, os.O_WRONLY|os.O_CREATE, 0644)
+		file, err := os.OpenFile(fullPath, os.O_WRONLY|os.O_CREATE, 0o644)
 		if err != nil {
 			t.Fatal(err)
 		}
 		imgRect := image.Rect(0, 0, 1, 1) // tiny 1x1 jpg
 		_ = jpeg.Encode(file, imgRect, nil)
 		file.Close()
-		err = os.WriteFile(fullPath+".attrs", []byte(`{"user.cache_control":"","user.content_disposition":"","user.content_encoding":"","user.content_language":"","user.content_type":"image/jpeg","user.metadata":null}`), 0644)
+		err = os.WriteFile(fullPath+".attrs", []byte(`{"user.cache_control":"","user.content_disposition":"","user.content_encoding":"","user.content_language":"","user.content_type":"image/jpeg","user.metadata":null}`), 0o644)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -1016,7 +1015,7 @@ func createTestDir(t *testing.T) string {
 
 	// css
 	{
-		file, err := os.OpenFile(filepath.Join(dir, "style.css"), os.O_WRONLY|os.O_CREATE, 0644)
+		file, err := os.OpenFile(filepath.Join(dir, "style.css"), os.O_WRONLY|os.O_CREATE, 0o644)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -1025,7 +1024,7 @@ func createTestDir(t *testing.T) string {
 
 	// js
 	{
-		file, err := os.OpenFile(filepath.Join(dir, "main.js"), os.O_WRONLY|os.O_CREATE, 0644)
+		file, err := os.OpenFile(filepath.Join(dir, "main.js"), os.O_WRONLY|os.O_CREATE, 0o644)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -1034,7 +1033,7 @@ func createTestDir(t *testing.T) string {
 
 	// mjs
 	{
-		file, err := os.OpenFile(filepath.Join(dir, "main.mjs"), os.O_WRONLY|os.O_CREATE, 0644)
+		file, err := os.OpenFile(filepath.Join(dir, "main.mjs"), os.O_WRONLY|os.O_CREATE, 0o644)
 		if err != nil {
 			t.Fatal(err)
 		}

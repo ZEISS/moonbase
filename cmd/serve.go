@@ -6,9 +6,9 @@ import (
 	"os"
 	"strings"
 
+	"github.com/spf13/cobra"
 	"github.com/zeiss/moonbase/apis"
 	"github.com/zeiss/moonbase/core"
-	"github.com/spf13/cobra"
 )
 
 // NewServeCommand creates and returns new command responsible for
@@ -88,7 +88,7 @@ func NewServeCommand(app core.App, showStartBanner bool) *cobra.Command {
 		&pathPrefix,
 		"pathPrefix",
 		os.Getenv("PB_PATH_PREFIX"),
-		"URL path prefix for the server routes. Must start with a slash (eg. /pb). Useful when reuse same domain for diffrent sites behind nginx",
+		"URL path prefix for the server routes. Must start with a slash (eg. /pb). Useful when reuse same domain for different sites behind nginx",
 	)
 
 	return command

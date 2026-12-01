@@ -538,7 +538,6 @@ func findCustomUserByEmail(app core.App, email string) (*CustomUser, error) {
 		AndWhere(dbx.HashExp{"email": email}).
 		Limit(1).
 		One(model)
-
 	if err != nil {
 		return nil, err
 	}
@@ -817,7 +816,7 @@ func TestRealtimeRecordResolve(t *testing.T) {
 
 			var wg sync.WaitGroup
 
-			var notifications = map[string][]string{}
+			notifications := map[string][]string{}
 
 			var mu sync.Mutex
 			notify := func(clientId string, eventData []byte) {

@@ -6,9 +6,9 @@ import (
 	"strings"
 
 	"github.com/fatih/color"
+	"github.com/spf13/cast"
 	"github.com/zeiss/moonbase/tools/logger"
 	"github.com/zeiss/moonbase/tools/store"
-	"github.com/spf13/cast"
 )
 
 var cachedColors = store.New[string, *color.Color](nil)

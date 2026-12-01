@@ -12,13 +12,13 @@ import (
 	"time"
 
 	"github.com/fatih/color"
+	"github.com/spf13/cobra"
 	"github.com/zeiss/moonbase/cmd"
 	"github.com/zeiss/moonbase/core"
 	"github.com/zeiss/moonbase/tools/hook"
 	"github.com/zeiss/moonbase/tools/list"
 	"github.com/zeiss/moonbase/tools/osutils"
 	"github.com/zeiss/moonbase/tools/routine"
-	"github.com/spf13/cobra"
 
 	_ "github.com/zeiss/moonbase/migrations"
 )

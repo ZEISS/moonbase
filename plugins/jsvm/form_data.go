@@ -5,8 +5,8 @@ import (
 	"io"
 	"mime/multipart"
 
-	"github.com/zeiss/moonbase/tools/filesystem"
 	"github.com/spf13/cast"
+	"github.com/zeiss/moonbase/tools/filesystem"
 )
 
 // FormData represents an interface similar to the browser's [FormData].

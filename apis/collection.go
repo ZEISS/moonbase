@@ -35,7 +35,6 @@ func collectionsList(e *core.RequestEvent) error {
 	result, err := search.NewProvider(fieldResolver).
 		Query(e.App.CollectionQuery()).
 		ParseAndExec(e.Request.URL.Query().Encode(), &collections)
-
 	if err != nil {
 		return e.BadRequestError("", err)
 	}

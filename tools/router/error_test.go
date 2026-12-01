@@ -341,8 +341,7 @@ var (
 	_ router.SafeErrorResolver = (*mockSafeErrorItem)(nil)
 )
 
-type mockSafeErrorItem struct {
-}
+type mockSafeErrorItem struct{}
 
 func (m *mockSafeErrorItem) Code() string {
 	return "mock_code"

@@ -1,9 +1,9 @@
 package apis
 
 import (
+	"github.com/spf13/cast"
 	"github.com/zeiss/moonbase/core"
 	"github.com/zeiss/moonbase/tools/security"
-	"github.com/spf13/cast"
 )
 
 func recordAuthRefresh(e *core.RequestEvent) error {

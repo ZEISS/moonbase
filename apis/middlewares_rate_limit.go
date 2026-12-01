@@ -178,8 +178,10 @@ func skipRateLimit(e *core.RequestEvent) bool {
 	return !e.App.Settings().RateLimits.Enabled || e.HasSuperuserAuth()
 }
 
-var defaultAuthAudience = []string{core.RateLimitRuleAudienceAll, core.RateLimitRuleAudienceAuth}
-var defaultGuestAudience = []string{core.RateLimitRuleAudienceAll, core.RateLimitRuleAudienceGuest}
+var (
+	defaultAuthAudience  = []string{core.RateLimitRuleAudienceAll, core.RateLimitRuleAudienceAuth}
+	defaultGuestAudience = []string{core.RateLimitRuleAudienceAll, core.RateLimitRuleAudienceGuest}
+)
 
 func defaultRateLimitAudience(e *core.RequestEvent) []string {
 	if e.Auth != nil {

@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/zeiss/moonbase"
+	moonbase "github.com/zeiss/moonbase"
 	"github.com/zeiss/moonbase/apis"
 	"github.com/zeiss/moonbase/core"
 	"github.com/zeiss/moonbase/plugins/ghupdate"
@@ -17,7 +17,7 @@ import (
 )
 
 func main() {
-	app := pocketbase.New()
+	app := moonbase.New()
 
 	// ---------------------------------------------------------------
 	// Optional plugin flags:

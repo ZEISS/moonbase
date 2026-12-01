@@ -8,10 +8,10 @@ import (
 
 	validation "github.com/go-ozzo/ozzo-validation/v4"
 	"github.com/pocketbase/dbx"
+	"github.com/spf13/cast"
 	"github.com/zeiss/moonbase/core"
 	"github.com/zeiss/moonbase/core/validators"
 	"github.com/zeiss/moonbase/tools/security"
-	"github.com/spf13/cast"
 )
 
 const (

@@ -504,7 +504,7 @@ func (p *plugin) refreshTypesFile() error {
 		}
 	}
 
-	return os.WriteFile(fullPath, data, 0644)
+	return os.WriteFile(fullPath, data, 0o644)
 }
 
 // prependToEmptyFile prepends the specified text to an empty file.
@@ -514,7 +514,7 @@ func prependToEmptyFile(path, text string) error {
 	info, err := os.Stat(path)
 
 	if err == nil && info.Size() == 0 {
-		return os.WriteFile(path, []byte(text), 0644)
+		return os.WriteFile(path, []byte(text), 0o644)
 	}
 
 	return err

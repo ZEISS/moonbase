@@ -10,11 +10,11 @@ import (
 	"strings"
 
 	validation "github.com/go-ozzo/ozzo-validation/v4"
+	"github.com/spf13/cast"
 	"github.com/zeiss/moonbase/core/validators"
 	"github.com/zeiss/moonbase/tools/filesystem"
 	"github.com/zeiss/moonbase/tools/list"
 	"github.com/zeiss/moonbase/tools/types"
-	"github.com/spf13/cast"
 )
 
 func init() {
@@ -397,6 +397,7 @@ func (f *FileField) Intercept(
 		return actionFunc()
 	}
 }
+
 func (f *FileField) getLatestOldValue(app App, record *Record) any {
 	if !record.IsNew() {
 		latestOriginal, err := app.FindRecordById(record.Collection(), cast.ToString(record.LastSavedPK()))

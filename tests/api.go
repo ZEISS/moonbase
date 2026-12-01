@@ -157,7 +157,7 @@ func (scenario *ApiScenario) Benchmark(b *testing.B) {
 }
 
 func (scenario *ApiScenario) normalizedName() string {
-	var name = scenario.Name
+	name := scenario.Name
 
 	if name == "" {
 		name = fmt.Sprintf("%s:%s", scenario.Method, scenario.URL)

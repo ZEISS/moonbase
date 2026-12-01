@@ -781,16 +781,6 @@ type testDB struct {
 
 // NB! Don't forget to call `defer cleanup()` at the end of the test.
 func createTestDB() (*testDB, func()) {
-	/* SQLite:
-	// using a shared cache to allow multiple connections access to
-	// the same in memory database https://www.sqlite.org/inmemorydb.html
-	sqlDB, err := sql.Open("sqlite", "file::memory:?cache=shared")
-	if err != nil {
-		return nil, err
-	}
-
-	db := testDB{DB: dbx.NewFromDB(sqlDB, "sqlite")}
-	*/
 	db, cleanup := NewTestDBX()
 
 	db.CreateTable("test", map[string]string{
@@ -812,7 +802,19 @@ func createTestDB() (*testDB, func()) {
 
 func NewTestDBX() (db *testDB, cleanup func()) {
 	dbName := security.RandomString(5)
-	exec.Command("sh", "-c", fmt.Sprintf("PGPASSWORD=pass createdb -h 127.0.0.1 -U user %s", dbName)).Run()
+
+	adminSQLDB, err := sql.Open("pgx", "postgres://user:pass@localhost:5432/postgres?sslmode=disable")
+	if err != nil {
+		panic(err)
+	}
+	adminDB := dbx.NewFromDB(adminSQLDB, "pgx")
+	if _, err := adminDB.NewQuery(fmt.Sprintf(`CREATE DATABASE "%s"`, dbName)).Execute(); err != nil {
+		adminDB.Close()
+		panic(err)
+	}
+	if err := adminDB.Close(); err != nil {
+		panic(err)
+	}
 
 	sqlDB, err := sql.Open("pgx", fmt.Sprintf("postgres://user:pass@localhost:5432/%s?sslmode=disable", dbName))
 	if err != nil {

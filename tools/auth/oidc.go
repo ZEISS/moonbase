@@ -10,10 +10,10 @@ import (
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
+	"github.com/spf13/cast"
 	"github.com/zeiss/moonbase/tools/auth/internal/jwk"
 	"github.com/zeiss/moonbase/tools/security"
 	"github.com/zeiss/moonbase/tools/types"
-	"github.com/spf13/cast"
 	"golang.org/x/oauth2"
 )
 

@@ -15,12 +15,12 @@ import (
 	"time"
 
 	"github.com/pocketbase/dbx"
+	"github.com/spf13/cast"
 	"github.com/zeiss/moonbase/core"
 	"github.com/zeiss/moonbase/tests"
 	"github.com/zeiss/moonbase/tools/filesystem"
 	"github.com/zeiss/moonbase/tools/hook"
 	"github.com/zeiss/moonbase/tools/types"
-	"github.com/spf13/cast"
 )
 
 func TestNewRecord(t *testing.T) {

@@ -14,6 +14,7 @@ import (
 
 	validation "github.com/go-ozzo/ozzo-validation/v4"
 	"github.com/pocketbase/dbx"
+	"github.com/spf13/cast"
 	"github.com/zeiss/moonbase/core/validators"
 	"github.com/zeiss/moonbase/tools/dbutils"
 	"github.com/zeiss/moonbase/tools/filesystem"
@@ -22,7 +23,6 @@ import (
 	"github.com/zeiss/moonbase/tools/list"
 	"github.com/zeiss/moonbase/tools/store"
 	"github.com/zeiss/moonbase/tools/types"
-	"github.com/spf13/cast"
 )
 
 // used as a workaround by some fields for persisting local state between various events

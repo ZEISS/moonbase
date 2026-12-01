@@ -87,7 +87,7 @@ func (p *plugin) automigrateOnCollectionChange(e *core.CollectionRequestEvent) e
 			return fmt.Errorf("failed to create migration dir: %w", err)
 		}
 
-		if err := os.WriteFile(filePath, []byte(template), 0644); err != nil {
+		if err := os.WriteFile(filePath, []byte(template), 0o644); err != nil {
 			return fmt.Errorf("failed to save automigrate file: %w", err)
 		}
 
