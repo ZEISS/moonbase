@@ -8,10 +8,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/pocketbase/pocketbase/apis"
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tests"
-	"github.com/pocketbase/pocketbase/tools/router"
+	"github.com/zeiss/moonbase/apis"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tests"
+	"github.com/zeiss/moonbase/tools/router"
 )
 
 func TestWrapStdHandler(t *testing.T) {

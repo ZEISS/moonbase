@@ -6,14 +6,14 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/pocketbase/pocketbase"
-	"github.com/pocketbase/pocketbase/apis"
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/plugins/ghupdate"
-	"github.com/pocketbase/pocketbase/plugins/jsvm"
-	"github.com/pocketbase/pocketbase/plugins/migratecmd"
-	"github.com/pocketbase/pocketbase/tools/hook"
-	"github.com/pocketbase/pocketbase/tools/osutils"
+	"github.com/zeiss/moonbase"
+	"github.com/zeiss/moonbase/apis"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/plugins/ghupdate"
+	"github.com/zeiss/moonbase/plugins/jsvm"
+	"github.com/zeiss/moonbase/plugins/migratecmd"
+	"github.com/zeiss/moonbase/tools/hook"
+	"github.com/zeiss/moonbase/tools/osutils"
 )
 
 func main() {

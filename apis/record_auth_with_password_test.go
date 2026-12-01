@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tests"
-	"github.com/pocketbase/pocketbase/tools/dbutils"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tests"
+	"github.com/zeiss/moonbase/tools/dbutils"
 )
 
 func TestRecordAuthWithPassword(t *testing.T) {
@@ -213,7 +213,7 @@ func TestRecordAuthWithPassword(t *testing.T) {
 			},
 		},
 		{
-			// https://github.com/pocketbase/pocketbase/issues/7256
+			// https://github.com/zeiss/moonbase/issues/7256
 			Name:   "valid non-email identity field with a value that is a properly formatted email",
 			Method: http.MethodPost,
 			URL:    "/api/collections/clients/auth-with-password",

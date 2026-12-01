@@ -15,11 +15,11 @@ import (
 	"time"
 
 	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tests"
-	"github.com/pocketbase/pocketbase/tools/filesystem"
-	"github.com/pocketbase/pocketbase/tools/hook"
-	"github.com/pocketbase/pocketbase/tools/types"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tests"
+	"github.com/zeiss/moonbase/tools/filesystem"
+	"github.com/zeiss/moonbase/tools/hook"
+	"github.com/zeiss/moonbase/tools/types"
 	"github.com/spf13/cast"
 )
 

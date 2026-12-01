@@ -6,7 +6,7 @@ import (
 	"net/mail"
 
 	"github.com/gabriel-vasile/mimetype"
-	"github.com/pocketbase/pocketbase/tools/hook"
+	"github.com/zeiss/moonbase/tools/hook"
 )
 
 // Message defines a generic email message struct.

@@ -9,11 +9,11 @@ import (
 
 	validation "github.com/go-ozzo/ozzo-validation/v4"
 	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/core/validators"
-	"github.com/pocketbase/pocketbase/tools/dbutils"
-	"github.com/pocketbase/pocketbase/tools/list"
-	"github.com/pocketbase/pocketbase/tools/search"
-	"github.com/pocketbase/pocketbase/tools/types"
+	"github.com/zeiss/moonbase/core/validators"
+	"github.com/zeiss/moonbase/tools/dbutils"
+	"github.com/zeiss/moonbase/tools/list"
+	"github.com/zeiss/moonbase/tools/search"
+	"github.com/zeiss/moonbase/tools/types"
 )
 
 var collectionNameRegex = regexp.MustCompile(`^\w+$`)

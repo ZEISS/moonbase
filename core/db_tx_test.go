@@ -4,8 +4,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tests"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tests"
 )
 
 func TestRunInTransaction(t *testing.T) {

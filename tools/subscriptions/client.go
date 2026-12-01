@@ -6,8 +6,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/pocketbase/pocketbase/tools/inflector"
-	"github.com/pocketbase/pocketbase/tools/security"
+	"github.com/zeiss/moonbase/tools/inflector"
+	"github.com/zeiss/moonbase/tools/security"
 	"github.com/spf13/cast"
 )
 

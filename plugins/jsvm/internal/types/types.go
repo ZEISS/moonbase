@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/plugins/jsvm"
-	"github.com/pocketbase/pocketbase/tools/list"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/plugins/jsvm"
+	"github.com/zeiss/moonbase/tools/list"
 	"github.com/pocketbase/tygoja"
 )
 
@@ -1232,14 +1232,14 @@ func main() {
 		Packages: map[string][]string{
 			"github.com/go-ozzo/ozzo-validation/v4":             {"Error"},
 			"github.com/pocketbase/dbx":                         {"*"},
-			"github.com/pocketbase/pocketbase/tools/security":   {"*"},
-			"github.com/pocketbase/pocketbase/tools/filesystem": {"*"},
-			"github.com/pocketbase/pocketbase/tools/template":   {"*"},
-			"github.com/pocketbase/pocketbase/mails":            {"*"},
-			"github.com/pocketbase/pocketbase/apis":             {"*"},
-			"github.com/pocketbase/pocketbase/core":             {"*"},
-			"github.com/pocketbase/pocketbase/forms":            {"*"},
-			"github.com/pocketbase/pocketbase":                  {"*"},
+			"github.com/zeiss/moonbase/tools/security":   {"*"},
+			"github.com/zeiss/moonbase/tools/filesystem": {"*"},
+			"github.com/zeiss/moonbase/tools/template":   {"*"},
+			"github.com/zeiss/moonbase/mails":            {"*"},
+			"github.com/zeiss/moonbase/apis":             {"*"},
+			"github.com/zeiss/moonbase/core":             {"*"},
+			"github.com/zeiss/moonbase/forms":            {"*"},
+			"github.com/zeiss/moonbase":                  {"*"},
 			"path/filepath":                                     {"*"},
 			"os":                                                {"*"},
 			"os/exec":                                           {"Command"},

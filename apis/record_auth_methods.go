@@ -5,9 +5,9 @@ import (
 	"net/http"
 	"slices"
 
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tools/auth"
-	"github.com/pocketbase/pocketbase/tools/security"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tools/auth"
+	"github.com/zeiss/moonbase/tools/security"
 	"golang.org/x/oauth2"
 )
 

@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tests"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tests"
 	"golang.org/x/crypto/bcrypt"
 )
 

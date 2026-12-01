@@ -14,9 +14,9 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/jackc/pgx/v5/stdlib"
 	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tools/security"
-	"github.com/pocketbase/pocketbase/tools/subscriptions"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tools/security"
+	"github.com/zeiss/moonbase/tools/subscriptions"
 )
 
 type IRealtimeBridge interface {

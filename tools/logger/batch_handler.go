@@ -8,7 +8,7 @@ import (
 	"sync"
 
 	validation "github.com/go-ozzo/ozzo-validation/v4"
-	"github.com/pocketbase/pocketbase/tools/types"
+	"github.com/zeiss/moonbase/tools/types"
 )
 
 var _ slog.Handler = (*BatchHandler)(nil)

@@ -1,8 +1,8 @@
 package apis
 
 import (
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tools/security"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tools/security"
 	"github.com/spf13/cast"
 )
 

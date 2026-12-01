@@ -1,6 +1,6 @@
 version: 2
 
-project_name: pocketbase
+project_name: moonbase
 
 dist: .builds
 
@@ -13,7 +13,7 @@ builds:
     main: ./examples/base
     binary: pocketbase
     ldflags:
-      - -s -w -X github.com/pocketbase/pocketbase.Version={{ .Version }}
+      - -s -w -X github.com/zeiss/moonbase.Version={{ .Version }}
     env:
       - CGO_ENABLED=0
     goos:

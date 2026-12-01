@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/pocketbase/pocketbase/tests"
+	"github.com/zeiss/moonbase/tests"
 )
 
 func TestHealthAPI(t *testing.T) {

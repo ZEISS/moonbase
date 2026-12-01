@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tools/subscriptions"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tools/subscriptions"
 )
 
 const (
@@ -60,7 +60,7 @@ func oauth2SubscriptionRedirect(e *core.RequestEvent) error {
 	defer client.Unsubscribe(oauth2SubscriptionTopic)
 
 	// temporary store the Apple user's name so that it can be later retrieved with the authWithOAuth2 call
-	// (see https://github.com/pocketbase/pocketbase/issues/7090)
+	// (see https://github.com/zeiss/moonbase/issues/7090)
 	if data.AppleUser != "" && data.Error == "" && data.Code != "" {
 		nameErr := parseAndStoreAppleRedirectName(
 			e.App,

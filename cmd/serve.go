@@ -6,8 +6,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/pocketbase/pocketbase/apis"
-	"github.com/pocketbase/pocketbase/core"
+	"github.com/zeiss/moonbase/apis"
+	"github.com/zeiss/moonbase/core"
 	"github.com/spf13/cobra"
 )
 

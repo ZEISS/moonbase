@@ -7,8 +7,8 @@ import (
 
 	validation "github.com/go-ozzo/ozzo-validation/v4"
 	"github.com/jackc/pgx/v5/pgconn"
-	"github.com/pocketbase/pocketbase/core/validators"
-	"github.com/pocketbase/pocketbase/tests"
+	"github.com/zeiss/moonbase/core/validators"
+	"github.com/zeiss/moonbase/tests"
 )
 
 func TestUniqueId(t *testing.T) {

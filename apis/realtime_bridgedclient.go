@@ -7,8 +7,8 @@ import (
 	"strings"
 
 	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tools/subscriptions"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tools/subscriptions"
 )
 
 type IBridgedClient interface {

@@ -1,9 +1,9 @@
-name: basebuild
+name: release
 
 on:
   pull_request:
   push:
-    tags:        
+    tags:
       - '*'
 
 jobs:

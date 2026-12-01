@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/pocketbase/pocketbase/tools/subscriptions"
+	"github.com/zeiss/moonbase/tools/subscriptions"
 )
 
 func TestNewDefaultClient(t *testing.T) {

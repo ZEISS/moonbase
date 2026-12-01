@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/pocketbase/pocketbase/tools/picker"
-	"github.com/pocketbase/pocketbase/tools/search"
+	"github.com/zeiss/moonbase/tools/picker"
+	"github.com/zeiss/moonbase/tools/search"
 )
 
 func TestPickFields(t *testing.T) {
