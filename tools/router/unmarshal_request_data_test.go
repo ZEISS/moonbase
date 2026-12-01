@@ -445,7 +445,6 @@ func TestUnmarshalRequestData(t *testing.T) {
 func TestUnmarshalRequestDataUnexportedFields(t *testing.T) {
 	t.Parallel()
 
-	//nolint:all
 	type TestStruct struct {
 		Exported string
 
