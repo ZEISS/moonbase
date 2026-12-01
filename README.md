@@ -19,8 +19,6 @@ cp .env.example .env
 make start
 ```
 
-See: [pocketbase/pocketbase](https://github.com/zeiss/moonbase)
-
 **Deploy with Docker**
 
 1. Start PostgresSQL:
@@ -35,7 +33,7 @@ See: [pocketbase/pocketbase](https://github.com/zeiss/moonbase)
      postgres:alpine
    ```
 
-2. Start PocketBase (Don't use @latest tag, use a specific version in production)
+2. Start Moonbase (Don't use @latest tag, use a specific version in production)
 
    ```sh
    docker run -d \
