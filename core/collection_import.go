@@ -4,6 +4,7 @@ import (
 	"cmp"
 	"context"
 	"database/sql"
+	"encoding/json/jsontext"
 	"encoding/json/v2"
 	"errors"
 	"fmt"
@@ -199,7 +200,7 @@ func (app *BaseApp) ImportCollections(toImport []map[string]any, deleteMissing b
 			)
 			if err := validator.run(); err != nil {
 				// serialize the validation error(s)
-				serializedErr, _ := json.Marshal(err)
+				serializedErr, _ := json.Marshal(err, jsontext.WithIndent("  "))
 
 				return validation.Errors{"collections": validation.NewError(
 					"validation_collections_import_failure",

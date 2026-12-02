@@ -256,6 +256,7 @@ func TestValidateTokenSignature(t *testing.T) {
 			},
 			{
 				Kid: "key2",
+
 				Kty: "RSA",
 				Alg: "RS256",
 				E:   base64.RawURLEncoding.EncodeToString(big.NewInt(int64(rsaPrivate.E)).Bytes()),

@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	moonbase "github.com/zeiss/moonbase"
+	"github.com/zeiss/moonbase"
 	"github.com/zeiss/moonbase/apis"
 	"github.com/zeiss/moonbase/core"
 	"github.com/zeiss/moonbase/plugins/ghupdate"

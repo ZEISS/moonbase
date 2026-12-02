@@ -341,29 +341,6 @@ func resolveToken(token fexpr.Token, fieldResolver FieldResolver) (*ResolverResu
 			Params:     dbx.Params{placeholder: token.Literal},
 		}, nil
 	case fexpr.TokenNumber:
-		/* SQLite:
-		placeholder := "t" + security.PseudorandomString(8)
-
-		return &ResolverResult{
-			Identifier: "{:" + placeholder + "}",
-			Params:     dbx.Params{placeholder: cast.ToFloat64(token.Literal)},
-		}, nil
-		*/
-		// PostgreSQL:
-		// handle a special case (where 1 = 1) where both left and right identifiers are numeric numbers.
-		// Eg: To prevent SQL injection, for query "1=1", dbx will generate "select xxx where $1 = $2" (prepared statement) with params [1, 1].
-		// because we didn't specify the type for both $1 and $2, so PostgreSQL will treat them as text, and expect all params to be text types.
-		// And it failed to cast numeric type `1` to text `"1"` and throws an error:
-		// Error: `failed to encode args[0]: unable to encode 1 into text format for text (OID 25): cannot find encode plan;`
-		// Related Issue:
-		// - https://github.com/jackc/pgx/issues/798,
-		// - https://github.com/jackc/pgx/issues/2307
-		// This is not caused by an issue of pgx, but by the strong type validation of PostgreSQL.
-		//
-		// To fix it, we have two options:
-		// Option 1: add a explicit type cast: "{:" + placeholder + "}::numeric",
-		// Option 2: use the number literal directly without a param placeholder.
-		// We have to convert user input to float64 to remove any harmful characters to avoid SQL injection.
 		safeNumberStr := strconv.FormatFloat(cast.ToFloat64(token.Literal), 'f', -1, 64)
 		return &ResolverResult{
 			Identifier: safeNumberStr,
@@ -573,18 +550,6 @@ func resolveOrderingExpr(op string, l, r *ResolverResult) dbx.Expression {
 	)
 }
 
-// PostgreSQL only:
-// PostgreSQL lets us write '2024-09-03' and use it as a date, timestamp, text, etc., without explicit casts every time.
-// Normally, when we use `SELECT col_text = 'abc'`, the type of 'abc' can be automatically inferred to `text`.
-// However, when used with `to_jsonb('abc')` function, the type of 'abc' is not determistic, because to_jsonb() can
-// handle many different types. So we need to add explicit type hints before using in to_jsonb().
-//
-// Currently, it only affects:
-// 1. NULL
-// 2. String Params in PreparedStatements.
-// 3. Numeric Params in PreparedStatements.
-//
-// Only used with `to_jsonb`
 func castToJsonb(identifier *ResolverResult) string {
 	if isNullIdentifier(identifier) {
 		return "to_jsonb(NULL::text)"
@@ -602,17 +567,7 @@ func castToText(identifier *ResolverResult) string {
 	return withNonJsonbType(identifier.Identifier, "text")
 }
 
-// There are some json types:
-// 1. null    -> Undetermine Polymorphic Type, can be any PostgreSQL types
-// 2. text    -> Undetermine Polymorphic Type, can be Date, TimeStamp, text, etc.
-// 3. numbers -> Deterministic type, always numeric, no type cast needed
-// 4. bool    -> Deterministic type, always boolean, no type cast needed
-//
-// Only NULL and text types are considered polymorphic types.
 func inferPolymorphicLiteral(result *ResolverResult) string {
-	// Note: result cannot be "NULL" identifier when called in [inferPolymorphicLiteral],
-	// because we already handled "NULL" separately before calling this function.
-	// See [resolveEqualExpr] for details.
 	if isNullIdentifier(result) {
 		return "null"
 	}
@@ -634,9 +589,6 @@ func inferPolymorphicLiteral(result *ResolverResult) string {
 	return ""
 }
 
-// PostgreSQL only:
-// Only placeholders for text are sent as prepared statement **params**.
-// Other types (numbers, bool) are sent as literal values directly.
 func isPlaceholderForTextType(result *ResolverResult) bool {
 	if len(result.Params) == 1 {
 		for _, p := range result.Params {
@@ -649,28 +601,20 @@ func isPlaceholderForTextType(result *ResolverResult) bool {
 	return false
 }
 
-// There are some json types:
-// 1. null    -> Undetermine Polymorphic Type, can be any PostgreSQL types
-// 2. text    -> Undetermine Polymorphic Type, can be Date, TimeStamp, text, etc.
-// 3. numbers -> Deterministic type, always numeric, no type cast needed
-// 4. bool    -> Deterministic type, always boolean, no type cast needed
 func inferDeterministicType(result *ResolverResult) string {
-	// If there is a explicit type cast suffix, then we can use it to determine the type.
 	match := regexRightMostTypeCast.FindStringSubmatch(strings.TrimRight(result.Identifier, " "))
 	if len(match) > 0 {
-		// can be any explicit type: "text", "jsonb", "numeric", etc.
 		return match[1]
 	}
 
-	// If the type is boolean, we can use it directly.
 	if strings.ToLower(result.Identifier) == "true" || strings.ToLower(result.Identifier) == "false" {
 		return "boolean"
 	}
 
-	// If the type is numbers, we can use it directly.
 	if _, err := strconv.ParseFloat(result.Identifier, 64); err == nil {
 		return "numeric"
 	}
+
 	if strings.HasPrefix(result.Identifier, "{:") && len(result.Params) == 1 {
 		for _, p := range result.Params {
 			switch p.(type) {
@@ -685,8 +629,6 @@ func inferDeterministicType(result *ResolverResult) string {
 
 var regexRightMostTypeCast = regexp.MustCompile(`::(\w+)$`)
 
-// PostgreSQL only:
-// If either left or right identifier has a specific type cast, we need to add the same type cast to the other identifier.
 func typeAwareJoinNoCoalesce(l *ResolverResult, op string, r *ResolverResult) string {
 	left := strings.TrimRight(l.Identifier, " ")
 	right := strings.TrimRight(r.Identifier, " ")
@@ -721,11 +663,9 @@ func typeAwareJoinNoCoalesce(l *ResolverResult, op string, r *ResolverResult) st
 	}
 	if len(leftType) > 0 {
 		if leftType == "jsonb" {
-			// Implicit cast is not possible for jsonb type
 			right = castToJsonb(r)
 		}
 
-		// LeftType is Deterministic, RightType is Polymorphic, allow PostgreSQL to do auto implicit cast.
 		return fmt.Sprintf("%s %s %s", left, op, right)
 	}
 	if len(rightType) > 0 {

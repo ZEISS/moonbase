@@ -361,15 +361,7 @@ func (e *Event) BindBody(dst any) error {
 	contentType := e.Request.Header.Get(headerContentType)
 
 	if strings.HasPrefix(contentType, "application/json") {
-		// encoding/json/v2 has no NewDecoder; wrap json.UnmarshalRead so the
-		// existing dec.Decode(dst) call below keeps working.
-		dec := struct{ Decode func(any) error }{
-			Decode: func(v any) error {
-				return json.UnmarshalRead(e.Request.Body, v)
-			},
-		}
-
-		err := dec.Decode(dst)
+		err := json.UnmarshalRead(e.Request.Body, dst)
 		if err == nil {
 			// manually call Reread because single call of json.Decoder.Decode()
 			// doesn't ensure that the entire body is a valid json string

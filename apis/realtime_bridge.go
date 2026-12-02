@@ -289,7 +289,7 @@ func (t *RealtimeBridge) heartbeatLoop(ctx context.Context) {
 				break
 			}
 			_, err := t.app.DB().NewQuery(`
-				WITH
+				WITH 
 					insert_operation AS (
 						INSERT INTO "_realtimeChannels" ("channelId", "validUntil")
 						VALUES ({:channelId}, now() + interval '40 seconds')

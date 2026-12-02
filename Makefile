@@ -30,8 +30,7 @@ vet: ## Run go vet against code.
 
 .PHONY: test
 test: fmt vet ## Run tests.
-	mkdir -p .test/reports
-	$(GO_TEST) --junitfile .test/reports/unit-test.xml -- -count=1 -short -cover -coverprofile .test/reports/unit-test-coverage.out ./...
+	$(GO) test -cover .
 
 .PHONY: jstypes
 jstypes: ## Generate JS types.

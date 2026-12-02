@@ -1,4 +1,4 @@
-package pocketbase
+package moonbase
 
 import (
 	"fmt"
@@ -11,7 +11,6 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/fatih/color"
 	"github.com/spf13/cobra"
 	"github.com/zeiss/moonbase/cmd"
 	"github.com/zeiss/moonbase/core"
@@ -20,6 +19,7 @@ import (
 	"github.com/zeiss/moonbase/tools/osutils"
 	"github.com/zeiss/moonbase/tools/routine"
 
+	"github.com/fatih/color"
 	_ "github.com/zeiss/moonbase/migrations"
 )
 

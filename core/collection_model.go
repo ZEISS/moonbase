@@ -748,7 +748,7 @@ func onCollectionDeleteExecute(e *CollectionEvent) error {
 			for _, view := range dependentViews {
 				names = append(names, view.Name)
 			}
-			return fmt.Errorf("[%s] failed to delete due to existing view dependencies: %s. Try delete them first", e.Collection.Name, strings.Join(names, ", "))
+			return fmt.Errorf("[%s] failed to delete due to existing view dependencies: %s. try delete them first", e.Collection.Name, strings.Join(names, ", "))
 		}
 
 		// delete the related view or records table

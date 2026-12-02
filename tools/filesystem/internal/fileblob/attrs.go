@@ -75,7 +75,8 @@ func getAttrs(path string) (xattrs, error) {
 	}
 
 	xa := new(xattrs)
-	if err := json.MarshalWrite(f, xa); err != nil {
+
+	if err := json.UnmarshalRead(f, xa); err != nil {
 		f.Close()
 		return xattrs{}, err
 	}

@@ -2,6 +2,7 @@ package migratecmd
 
 import (
 	"bytes"
+	"encoding/json/jsontext"
 	"encoding/json/v2"
 	"errors"
 	"fmt"
@@ -666,61 +667,7 @@ func init() {
 }
 
 func marhshalWithoutEscape(v any, prefix string, indent string) ([]byte, error) {
-	// encoding/json/v2 has no MarshalIndent, so marshal compactly and indent manually
-	raw, err := json.Marshal(v)
-	if err == nil {
-		var buf bytes.Buffer
-		depth := 0
-		inStr, esc := false, false
-		newline := func() {
-			buf.WriteByte('\n')
-			buf.WriteString(prefix)
-			for k := 0; k < depth; k++ {
-				buf.WriteString(indent)
-			}
-		}
-		for i := 0; i < len(raw); i++ {
-			c := raw[i]
-			if inStr {
-				buf.WriteByte(c)
-				if esc {
-					esc = false
-				} else if c == '\\' {
-					esc = true
-				} else if c == '"' {
-					inStr = false
-				}
-				continue
-			}
-			switch c {
-			case '"':
-				inStr = true
-				buf.WriteByte(c)
-			case '{', '[':
-				buf.WriteByte(c)
-				if i+1 < len(raw) && (raw[i+1] == '}' || raw[i+1] == ']') {
-					buf.WriteByte(raw[i+1])
-					i++
-					continue
-				}
-				depth++
-				newline()
-			case '}', ']':
-				depth--
-				newline()
-				buf.WriteByte(c)
-			case ',':
-				buf.WriteByte(c)
-				newline()
-			case ':':
-				buf.WriteString(": ")
-			default:
-				buf.WriteByte(c)
-			}
-		}
-		raw = buf.Bytes()
-	}
-
+	raw, err := json.Marshal(v, jsontext.WithIndentPrefix(prefix), jsontext.WithIndent(indent))
 	if err != nil {
 		return nil, err
 	}
