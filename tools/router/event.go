@@ -1,6 +1,7 @@
 package router
 
 import (
+	"encoding/json/jsontext"
 	"encoding/json/v2"
 	"encoding/xml"
 	"errors"
@@ -361,7 +362,7 @@ func (e *Event) BindBody(dst any) error {
 	contentType := e.Request.Header.Get(headerContentType)
 
 	if strings.HasPrefix(contentType, "application/json") {
-		err := json.UnmarshalRead(e.Request.Body, dst)
+		err := json.UnmarshalDecode(jsontext.NewDecoder(e.Request.Body), dst)
 		if err == nil {
 			// manually call Reread because single call of json.Decoder.Decode()
 			// doesn't ensure that the entire body is a valid json string
