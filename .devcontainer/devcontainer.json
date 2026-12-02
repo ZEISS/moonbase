@@ -11,14 +11,16 @@
   "postStartCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
   "postCreateCommand": "bash scripts/postCreateCommand.sh",
   "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {},
+    "ghcr.io/devcontainers/features/node:1": {},
     "ghcr.io/devcontainers/features/go:1": {},
   },
   "forwardPorts": [
     3000,
     5432,
     5556,
-    5555
+    5555,
+    8090
   ],
   "customizations": {
     "vscode": {
