@@ -362,7 +362,12 @@ func (e *Event) BindBody(dst any) error {
 	contentType := e.Request.Header.Get(headerContentType)
 
 	if strings.HasPrefix(contentType, "application/json") {
-		err := json.UnmarshalDecode(jsontext.NewDecoder(e.Request.Body), dst)
+		dec := jsontext.NewDecoder(e.Request.Body)
+		err := json.UnmarshalDecode(dec, dst,
+			// minimize breaking changes with earlier version
+			// @todo remove with the "Stage 2" refactoring
+			json.MatchCaseInsensitiveNames(true),
+		)
 		if err == nil {
 			// manually call Reread because single call of json.Decoder.Decode()
 			// doesn't ensure that the entire body is a valid json string
