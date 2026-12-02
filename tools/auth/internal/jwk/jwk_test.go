@@ -246,7 +246,7 @@ func TestValidateTokenSignature(t *testing.T) {
 	}
 
 	server := httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
-		_ = json.NewEncoder(res).Encode(map[string]any{"keys": []*jwk.JWK{
+		_ = json.MarshalWrite(res, map[string]any{"keys": []*jwk.JWK{
 			{
 				Kid: "key1",
 				Kty: "OKP",

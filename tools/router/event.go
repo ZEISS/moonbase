@@ -194,7 +194,7 @@ func (e *Event) JSON(status int, data any) error {
 
 	// error response or no fields to pick
 	if rawFields == "" || status < 200 || status > 299 {
-		return json.NewEncoder(e.Response).Encode(data)
+		return json.MarshalWrite(e.Response, data)
 	}
 
 	// pick only the requested fields
@@ -203,7 +203,7 @@ func (e *Event) JSON(status int, data any) error {
 		return err
 	}
 
-	return json.NewEncoder(e.Response).Encode(modified)
+	return json.MarshalWrite(e.Response, modified)
 }
 
 // XML writes an XML response.
@@ -361,7 +361,14 @@ func (e *Event) BindBody(dst any) error {
 	contentType := e.Request.Header.Get(headerContentType)
 
 	if strings.HasPrefix(contentType, "application/json") {
-		dec := json.NewDecoder(e.Request.Body)
+		// encoding/json/v2 has no NewDecoder; wrap json.UnmarshalRead so the
+		// existing dec.Decode(dst) call below keeps working.
+		dec := struct{ Decode func(any) error }{
+			Decode: func(v any) error {
+				return json.UnmarshalRead(e.Request.Body, v)
+			},
+		}
+
 		err := dec.Decode(dst)
 		if err == nil {
 			// manually call Reread because single call of json.Decoder.Decode()

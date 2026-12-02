@@ -259,7 +259,35 @@ func (scenario *ApiScenario) test(t testing.TB) {
 		} else {
 			// normalize json response format
 			buffer := new(bytes.Buffer)
-			err := json.Compact(buffer, recorder.Body.Bytes())
+			// encoding/json/v2 has no Compact function, so check that the body is
+			// valid JSON first and then strip any whitespace outside of strings
+			body := recorder.Body.Bytes()
+			var tmp any
+			err := json.Unmarshal(body, &tmp)
+			if err == nil {
+				inString, escaped := false, false
+				for _, c := range body {
+					if inString {
+						buffer.WriteByte(c)
+						if escaped {
+							escaped = false
+						} else if c == '\\' {
+							escaped = true
+						} else if c == '"' {
+							inString = false
+						}
+						continue
+					}
+					switch c {
+					case ' ', '\t', '\n', '\r':
+						continue
+					case '"':
+						inString = true
+					}
+					buffer.WriteByte(c)
+				}
+			}
+
 			var normalizedBody string
 			if err != nil {
 				// not a json...
