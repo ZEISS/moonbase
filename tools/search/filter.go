@@ -8,11 +8,12 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/zeiss/moonbase/tools/security"
+	"github.com/zeiss/moonbase/tools/store"
+
 	"github.com/ganigeorgiev/fexpr"
 	"github.com/pocketbase/dbx"
 	"github.com/spf13/cast"
-	"github.com/zeiss/moonbase/tools/security"
-	"github.com/zeiss/moonbase/tools/store"
 )
 
 // FilterData is a filter expression string following the `fexpr` package grammar.
