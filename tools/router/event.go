@@ -64,6 +64,11 @@ func (e *Event) Status() int {
 	return status
 }
 
+// HostName returns the hostname of the current request.
+func (e *Event) HostName() string {
+	return e.Request.Host
+}
+
 // Flush flushes buffered data to the current response.
 //
 // Returns [http.ErrNotSupported] if e.Response doesn't implement the [http.Flusher] interface
