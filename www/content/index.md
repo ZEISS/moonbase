@@ -1,12 +1,7 @@
 ---
 description: "Moonbase is a platform in a box."
 cascade:
-  - _target:
-      kind: page
-    type: docs
-  - _target:
-      kind: section
-    type: docs
+  type: docs
 ---
 
 ##  Getting Started

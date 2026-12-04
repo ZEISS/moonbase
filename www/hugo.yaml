@@ -1,5 +1,5 @@
 languageCode: "en-us"
-title: "Builder"
+title: Moonbase
 
 module:
   imports:
@@ -29,27 +29,15 @@ markup:
 
 menu:
   main:
-    - identifier: getting-started
-      name: Getting Started
-      pageRef: /getting-started/intro
-      weight: 10
-    - identifier: customization
-      name: Customization
-      pageRef: /customization
-      weight: 20
-    - name: Search
-      weight: 70
-      params:
-        type: search
     - name: GitHub
       weight: 80
-      url: "https://github.com/zeiss/builder"
+      url: "https://github.com/zeiss/moonbase"
       params:
         icon: github
 
 params:
   externalLinkDecoration: true
-  description: "Builder is a tool that implements the builder specification. It is the specification to build and deploy software projects with agents. It focuses on speed and simplicity."
+  description: "Moonbase is a platform in a box."
   highlight:
     copy:
       enable: true
@@ -76,7 +64,7 @@ params:
     displayTags: true
   editPage:
     enable: true
-    base: "https://github.com/zeiss/builder/edit/main/www/content"
+    base: "https://github.com/zeiss/moonbase/edit/main/www/content"
 
 permalinks:
   page:
