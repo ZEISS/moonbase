@@ -13,16 +13,6 @@ import (
 
 func ensureNoTempViews(app core.App, t *testing.T) {
 	var total int
-
-	/* SQLite:
-	err := app.DB().Select("count(*)").
-		From("sqlite_schema").
-		AndWhere(dbx.HashExp{"type": "view"}).
-		AndWhere(dbx.NewExp(`[[name]] LIKE '%\_temp\_%' ESCAPE '\'`)).
-		Limit(1).
-		Row(&total)
-	*/
-	// PostgreSQL:
 	err := app.DB().Select("count(*)").
 		From("information_schema.views").
 		AndWhere(dbx.HashExp{"table_schema": "current_schema()"}).
@@ -51,14 +41,9 @@ func TestDeleteView(t *testing.T) {
 		{"", true},
 		{"demo1", true},    // not a view table
 		{"missing", false}, // missing or already deleted
-		/* SQLite:
-		{"view1", false},   // existing
-		*/
-		// PostgreSQL:
-		{"view1", true},  // could not drop because view2 depends on view1
-		{"view2", false}, // existing
-		// PostgreSQL:
-		{"VieW1", false}, // view names are case insensitives
+		{"view1", true},    // could not drop because view2 depends on view1
+		{"view2", false},   // existing
+		{"VieW1", false},   // view names are case insensitives
 	}
 
 	for i, s := range scenarios {
@@ -288,30 +273,6 @@ func TestCreateViewFields(t *testing.T) {
 		},
 		{
 			"query with all fields and quoted identifiers",
-			/* SQLite:
-			`
-				select
-					"id",
-					"created",
-					"updated",
-					[text],
-					` + "`bool`" + `,
-					"url",
-					"select_one",
-					"select_many",
-					"file_one",
-					"demo1"."file_many",
-					` + "`demo1`." + "`number`" + ` number_alias,
-					"email",
-					"datetime",
-					"json",
-					"rel_one",
-					"rel_many",
-					'single_quoted_custom_literal' as 'single_quoted_column'
-				from demo1
-			`,
-			*/
-			// PostgreSQL:
 			`
 				select
 					"id",
@@ -366,26 +327,6 @@ func TestCreateViewFields(t *testing.T) {
 		},
 		{
 			"query with multiple froms, joins and style of aliasses",
-			/* SQLite:
-			`
-				select
-					a.id as id,
-					b.id as bid,
-					lj.id cid,
-					ij.id as did,
-					a.bool,
-					` + core.CollectionNameSuperusers + `.id as eid,
-					` + core.CollectionNameSuperusers + `.email
-				from demo1 a, demo2 as b
-				left join demo3 lj on lj.id = 123
-				inner join demo4 as ij on ij.id = 123
-				join ` + core.CollectionNameSuperusers + `
-				where 1=1
-				group by a.id
-				limit 10
-			`,
-			*/
-			// PostgreSQL:
 			`
 				select distinct on(a.id)
 					a.id as id,
@@ -413,48 +354,6 @@ func TestCreateViewFields(t *testing.T) {
 				"email": core.FieldTypeEmail,
 			},
 		},
-		/* SQLite:
-		{
-			"query with casts",
-			`select
-				a.id,
-				count(a.id) count,
-				cast(a.id as int) cast_int,
-				cast(a.id as integer) cast_integer,
-				cast(a.id as real) cast_real,
-				cast(a.id as decimal) cast_decimal,
-				cast(a.id as numeric) cast_numeric,
-				cast(a.id as text) cast_text,
-				cast(a.id as bool) cast_bool,
-				cast(a.id as boolean) cast_boolean,
-				avg(a.id) avg,
-				sum(a.id) sum,
-				total(a.id) total,
-				min(a.id) min,
-				max(a.id) max
-			from demo1 a`,
-			false,
-			map[string]string{
-				"id":           core.FieldTypeText,
-				"count":        core.FieldTypeNumber,
-				"total":        core.FieldTypeNumber,
-				"cast_int":     core.FieldTypeNumber,
-				"cast_integer": core.FieldTypeNumber,
-				"cast_real":    core.FieldTypeNumber,
-				"cast_decimal": core.FieldTypeNumber,
-				"cast_numeric": core.FieldTypeNumber,
-				"cast_text":    core.FieldTypeText,
-				"cast_bool":    core.FieldTypeBool,
-				"cast_boolean": core.FieldTypeBool,
-				// json because they are nullable
-				"sum": core.FieldTypeJSON,
-				"avg": core.FieldTypeJSON,
-				"min": core.FieldTypeJSON,
-				"max": core.FieldTypeJSON,
-			},
-		},
-		*/
-		// PostgreSQL:
 		{
 			"query with casts",
 			`select
@@ -552,20 +451,6 @@ func TestCreateViewFields(t *testing.T) {
 		},
 		{
 			"query with reserved auth collection fields",
-			/* SQLite:
-			`
-				select
-					a.id,
-					a.username,
-					a.email,
-					a.emailVisibility,
-					a.verified,
-					demo1.id relid
-				from users a
-				left join demo1 on 1 = 1
-			`,
-			*/
-			// PostgreSQL:
 			`
 			select
 				a.id,

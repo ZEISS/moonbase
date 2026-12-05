@@ -745,50 +745,26 @@ func TestDbxBinds(t *testing.T) {
 		},
 		{
 			`$dbx.in("a", 1, 2, 3).build(db, {})`,
-			/* SQLite:
-			"`a` IN ({:p0}, {:p1}, {:p2})",
-			*/
-			// PostgreSQL:
 			`"a" IN ({:p0}, {:p1}, {:p2})`,
 		},
 		{
 			`$dbx.notIn("a", 1, 2, 3).build(db, {})`,
-			/* SQLite:
-			"`a` NOT IN ({:p0}, {:p1}, {:p2})",
-			*/
-			// PostgreSQL:
 			`"a" NOT IN ({:p0}, {:p1}, {:p2})`,
 		},
 		{
 			`$dbx.like("a", "test1", "test2").match(true, false).build(db, {})`,
-			/* SQLite:
-			"`a` LIKE {:p0} AND `a` LIKE {:p1}",
-			*/
-			// PostgreSQL:
 			`"a" LIKE {:p0} AND "a" LIKE {:p1}`,
 		},
 		{
 			`$dbx.orLike("a", "test1", "test2").match(false, true).build(db, {})`,
-			/* SQLite:
-			"`a` LIKE {:p0} OR `a` LIKE {:p1}",
-			*/
-			// PostgreSQL:
 			`"a" LIKE {:p0} OR "a" LIKE {:p1}`,
 		},
 		{
 			`$dbx.notLike("a", "test1", "test2").match(true, false).build(db, {})`,
-			/* SQLite:
-			"`a` NOT LIKE {:p0} AND `a` NOT LIKE {:p1}",
-			*/
-			// PostgreSQL:
 			`"a" NOT LIKE {:p0} AND "a" NOT LIKE {:p1}`,
 		},
 		{
 			`$dbx.orNotLike("a", "test1", "test2").match(false, false).build(db, {})`,
-			/* SQLite:
-			"`a` NOT LIKE {:p0} OR `a` NOT LIKE {:p1}",
-			*/
-			// PostgreSQL:
 			`"a" NOT LIKE {:p0} OR "a" NOT LIKE {:p1}`,
 		},
 		{
@@ -801,18 +777,10 @@ func TestDbxBinds(t *testing.T) {
 		},
 		{
 			`$dbx.between("a", 1, 2).build(db, {})`,
-			/* SQLite:
-			"`a` BETWEEN {:p0} AND {:p1}",
-			*/
-			// PostgreSQL:
 			`"a" BETWEEN {:p0} AND {:p1}`,
 		},
 		{
 			`$dbx.notBetween("a", 1, 2).build(db, {})`,
-			/* SQLite:
-			"`a` NOT BETWEEN {:p0} AND {:p1}",
-			*/
-			// PostgreSQL:
 			`"a" NOT BETWEEN {:p0} AND {:p1}`,
 		},
 	}

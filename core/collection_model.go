@@ -641,26 +641,6 @@ func (m *Collection) AddIndex(name string, unique bool, columnsExpr string, optW
 
 	var idx strings.Builder
 
-	/* SQLite:
-	idx.WriteString("CREATE ")
-	if unique {
-		idx.WriteString("UNIQUE ")
-	}
-	idx.WriteString("INDEX `")
-	idx.WriteString(name)
-	idx.WriteString("` ")
-	idx.WriteString("ON `")
-	idx.WriteString(m.Name)
-	idx.WriteString("` (")
-	idx.WriteString(columnsExpr)
-	idx.WriteString(")")
-	if optWhereExpr != "" {
-		idx.WriteString(" WHERE ")
-		idx.WriteString(optWhereExpr)
-	}
-	*/
-
-	// PostgreSQL:
 	idx.WriteString("CREATE ")
 	if unique {
 		idx.WriteString("UNIQUE ")
@@ -905,15 +885,6 @@ func onCollectionSaveExecute(e *CollectionEvent) error {
 				return err
 			}
 
-			/* SQLite:
-			// delete old renamed view
-			if oldCollection != nil {
-				if err := e.App.DeleteView(oldCollection.Name); err != nil {
-					return err
-				}
-			}
-			*/
-			// PostgreSQL:
 			// Instead of deleting the old view, we must rename it to make all the dependent views get updated
 			// automatically.
 			if oldCollection != nil && oldCollection.Name != e.Collection.Name {
@@ -1056,10 +1027,6 @@ func (c *Collection) initTokenKeyField() {
 	// ensure that there is a unique index for the field
 	if _, ok := dbutils.FindSingleColumnUniqueIndex(c.Indexes, FieldNameTokenKey); !ok {
 		c.Indexes = append(c.Indexes, fmt.Sprintf(
-			/* SQLite:
-			"CREATE UNIQUE INDEX `%s` ON `%s` (`%s`)",
-			*/
-			// PostgreSQL:
 			`CREATE UNIQUE INDEX "%s" ON "%s" ("%s")`,
 			c.fieldIndexName(FieldNameTokenKey),
 			c.Name,
@@ -1086,10 +1053,6 @@ func (c *Collection) initEmailField() {
 	// ensure that there is a unique index for the email field
 	if _, ok := dbutils.FindSingleColumnUniqueIndex(c.Indexes, FieldNameEmail); !ok {
 		c.Indexes = append(c.Indexes, fmt.Sprintf(
-			/* SQLite:
-			"CREATE UNIQUE INDEX `%s` ON `%s` (`%s`) WHERE `%s` != ''",
-			*/
-			// PostgreSQL:
 			`CREATE UNIQUE INDEX "%s" ON "%s" ("%s") WHERE "%s" != ''`,
 			c.fieldIndexName(FieldNameEmail),
 			c.Name,

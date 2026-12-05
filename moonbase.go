@@ -14,10 +14,8 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/zeiss/moonbase/cmd"
 	"github.com/zeiss/moonbase/core"
-	"github.com/zeiss/moonbase/tools/hook"
 	"github.com/zeiss/moonbase/tools/list"
 	"github.com/zeiss/moonbase/tools/osutils"
-	"github.com/zeiss/moonbase/tools/routine"
 
 	"github.com/fatih/color"
 	_ "github.com/zeiss/moonbase/migrations"
@@ -182,24 +180,6 @@ func NewWithConfig(config Config) *PocketBase {
 
 	// hide the default help command (allow only `--help` flag)
 	pb.RootCmd.SetHelpCommand(&cobra.Command{Hidden: true})
-
-	// https://github.com/zeiss/moonbase/issues/6136
-	pb.OnBootstrap().Bind(&hook.Handler[*core.BootstrapEvent]{
-		Id: ModerncDepsCheckHookId,
-		Func: func(be *core.BootstrapEvent) error {
-			if err := be.Next(); err != nil {
-				return err
-			}
-
-			// run separately to avoid blocking
-			app := be.App
-			routine.FireAndForget(func() {
-				checkModerncDeps(app)
-			})
-
-			return nil
-		},
-	})
 
 	return pb
 }
