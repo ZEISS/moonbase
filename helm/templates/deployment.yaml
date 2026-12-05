@@ -33,16 +33,6 @@ spec:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
       {{ if or (and .Values.database.applyMigrations .Values.database.waitForMigrations) .Values.extraInitContainers }}
       initContainers:
-        {{- if and .Values.database.applyMigrations .Values.database.waitForMigrations }}
-        - name: wait-for-migration
-          securityContext:
-            {{- toYaml .Values.securityContext | nindent 12 }}
-          image: "{{ .Values.initContainer.repository }}:{{ .Values.initContainer.tag }}"
-          imagePullPolicy: {{ .Values.initContainer.pullPolicy }}
-          args: ["job-wr", '{{ include "moonbase.fullname" . }}-migrate']
-          resources:
-            {{- toYaml .Values.database.migrations.resources | nindent 12 }}
-        {{- end }}
         {{- with .Values.extraInitContainers }}
           {{- toYaml . | nindent 8 }}
         {{- end }}
@@ -61,40 +51,54 @@ spec:
               protocol: TCP
 
           env:
-            {{- if .Values.database.uri }}
+
+            {{- with .Values.config }}
+            {{- with .postgres }}
+            {{- if .url }}
             - name: POSTGRES_URL
-              value: "{{ .Values.database.uri }}"
-            {{- else if .Values.database.uriSecret }}
-            - name: POSTGRES_URL
-              valueFrom:
-                secretKeyRef:
-                  name: "{{ .Values.database.uriSecret }}"
-                  key: "uri"
+              value: {{ .url | quote }}
             {{- end }}
-
-            {{- if .Values.database.prefix }}
-            - name: SERVICE_LENS_DATABASE_TABLE_PREFIX
-              value: "{{ .Values.database.prefix }}"
+            {{- if .dbName }}
+            - name: POSTGRES_DATA_DB
+              value: {{ .dbName | quote }}
             {{- end }}
-
-            {{- if .Values.http.addr }}
-            - name: SERVICE_LENS_ADDR
-              value: "{{ .Values.http.addr }}"
+            {{- if .auxDbName }}
+            - name: POSTGRES_AUX_DB
+              value: {{ .auxDbName | quote }}
             {{- end }}
-
-            {{- if .Values.goth.github.clientID }}
-            - name: SERVICE_LENS_GITHUB_CLIENT_ID
-              value: "{{ .Values.goth.github.clientID }}"
             {{- end }}
-
-            {{- if .Values.goth.github.clientSecret }}
-            - name: SERVICE_LENS_GITHUB_CLIENT_SECRET
-              value: "{{ .Values.goth.github.clientSecret }}"
+            {{- if .dataDir }}
+            - name: PB_DATA_DIR
+              value: {{ .dataDir | quote }}
             {{- end }}
-
-            {{- if .Values.goth.github.callbackUrl }}
-            - name: SERVICE_LENS_GITHUB_CALLBACK_URL
-              value: "{{ .Values.goth.github.callbackUrl }}"
+            {{- if .publicDir }}
+            - name: PB_PUBLIC_DIR
+              value: {{ .publicDir | quote }}
+            {{- end }}
+            {{- if .hooksDir }}
+            - name: PB_HOOKS_DIR
+              value: {{ .hooksDir | quote }}
+            {{- end }}
+            {{- if hasKey . "realtimeBridge" }}
+            - name: PB_REALTIME_BRIDGE
+              value: {{ .realtimeBridge | quote }}
+            {{- end }}
+            {{- if .httpAddr }}
+            - name: PB_HTTP_ADDR
+              value: {{ .httpAddr | quote }}
+            {{- end }}
+            {{- if .httpsAddr }}
+            - name: PB_HTTPS_ADDR
+              value: {{ .httpsAddr | quote }}
+            {{- end }}
+            {{- if .pathPrefix }}
+            - name: PB_PATH_PREFIX
+              value: {{ .pathPrefix | quote }}
+            {{- end }}
+            {{- if .allowedOrigins }}
+            - name: PB_ALLOWED_ORIGINS
+              value: {{ .allowedOrigins | quote }}
+            {{- end }}
             {{- end }}
 
             {{- with .Values.extraEnvVars }}
