@@ -194,7 +194,7 @@ migrate((app) => {
 package _test_migrations
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 
 	"github.com/zeiss/moonbase/core"
 	m "github.com/zeiss/moonbase/migrations"
@@ -631,7 +631,7 @@ migrate((app) => {
 package _test_migrations
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 
 	"github.com/zeiss/moonbase/core"
 	m "github.com/zeiss/moonbase/migrations"
@@ -1013,7 +1013,7 @@ migrate((app) => {
 package _test_migrations
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 
 	"github.com/zeiss/moonbase/core"
 	m "github.com/zeiss/moonbase/migrations"

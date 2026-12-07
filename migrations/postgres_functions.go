@@ -12,6 +12,8 @@ func createSQLiteEquivalentFunctions(db dbx.Builder) error {
 		return nil
 	}
 
+	// Postgres:
+	// 2. Create function
 	funcDef := `
 	-- Enable built-in pgcrypto extension to use gen_random_bytes function
 	CREATE EXTENSION IF NOT EXISTS "pgcrypto";

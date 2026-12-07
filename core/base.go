@@ -32,10 +32,6 @@ import (
 )
 
 const (
-	/* SQLite:
-	DefaultDataMaxOpenConns int           = 120
-	*/
-	// PostgreSQL:
 	// Note: the default server side max connections limit in PostgreSQL is 100.
 	// Now: 20 Aux connections + 70 Data connections = 90 total connections.
 	// Leave some room for other connections (ex. pgAdmin, etc.).
@@ -1234,19 +1230,6 @@ func (app *BaseApp) initDataDB() error {
 	concurrentDB.DB().SetMaxOpenConns(app.config.DataMaxOpenConns)
 	concurrentDB.DB().SetMaxIdleConns(app.config.DataMaxIdleConns)
 	concurrentDB.DB().SetConnMaxIdleTime(3 * time.Minute)
-
-	/* SQLite:
-	nonconcurrentDB, err := app.config.DBConnect(app.config.PostgresDataDB)
-	if err != nil {
-		return err
-	}
-	nonconcurrentDB.DB().SetMaxOpenConns(1)
-	nonconcurrentDB.DB().SetMaxIdleConns(1)
-	nonconcurrentDB.DB().SetConnMaxIdleTime(3 * time.Minute)
-	*/
-	// PostgreSQL:
-	// Note: SQLite does not allow multiple write connections at the same time.
-	// But PostgreSQL allows. So there is no need to separate the connections.
 	nonconcurrentDB := concurrentDB
 
 	if app.IsDev() {
@@ -1274,21 +1257,6 @@ func (app *BaseApp) initDataDB() error {
 	return nil
 }
 
-/* SQLite:
-var sqlLogReplacements = []struct {
-	pattern     *regexp.Regexp
-	replacement string
-}{
-	{regexp.MustCompile(`\[\[([^\[\]\{\}\.]+)\.([^\[\]\{\}\.]+)\]\]`), "`$1`.`$2`"},
-	{regexp.MustCompile(`\{\{([^\[\]\{\}\.]+)\.([^\[\]\{\}\.]+)\}\}`), "`$1`.`$2`"},
-	{regexp.MustCompile(`([^'"])?\{\{`), "$1`"},
-	{regexp.MustCompile(`\}\}([^'"])?`), "`$1"},
-	{regexp.MustCompile(`([^'"])?\[\[`), "$1`"},
-	{regexp.MustCompile(`\]\]([^'"])?`), "`$1"},
-	{regexp.MustCompile(`<nil>`), "NULL"},
-}
-*/
-// PostgreSQL:
 var sqlLogReplacements = []struct {
 	pattern     *regexp.Regexp
 	replacement string
@@ -1323,17 +1291,6 @@ func (app *BaseApp) initAuxDB() error {
 	concurrentDB.DB().SetMaxOpenConns(app.config.AuxMaxOpenConns)
 	concurrentDB.DB().SetMaxIdleConns(app.config.AuxMaxIdleConns)
 	concurrentDB.DB().SetConnMaxIdleTime(3 * time.Minute)
-
-	/* SQLite:
-	nonconcurrentDB, err := app.config.DBConnect(app.config.PostgresAuxDB)
-	if err != nil {
-		return err
-	}
-	nonconcurrentDB.DB().SetMaxOpenConns(1)
-	nonconcurrentDB.DB().SetMaxIdleConns(1)
-	nonconcurrentDB.DB().SetConnMaxIdleTime(3 * time.Minute)
-	*/
-	// PostgreSQL:
 	nonconcurrentDB := concurrentDB
 
 	app.auxConcurrentDB = concurrentDB

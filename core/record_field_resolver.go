@@ -1,7 +1,7 @@
 package core
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"slices"
@@ -290,13 +290,7 @@ func (r *RecordFieldResolver) resolveStaticRequestField(path ...string) (*search
 	if modifier == lowerModifier {
 		return &search.ResolverResult{
 			Identifier: "LOWER({:" + placeholder + "})",
-			/* SQLite:
-			Params:     dbx.Params{placeholder: resultVal},
-			*/
-			// PostgreSQL:
-			// `SELECT LOWER(1)` is valid in SQLite, but not in PostgreSQL
-			// so we need to explicitly cast the value to text
-			Params: dbx.Params{placeholder: cast.ToString(resultVal)},
+			Params:     dbx.Params{placeholder: cast.ToString(resultVal)},
 		}, nil
 	}
 
