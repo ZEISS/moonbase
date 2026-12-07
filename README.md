@@ -24,6 +24,8 @@ cp .env.example .env
 make start
 ```
 
+> Start the PostgresSQL database with `docker compose up`. The configuration is defined in `docker-compose.yml`.
+
 **Deploy with Docker**
 
 1. Start PostgresSQL:

@@ -1,45 +1,45 @@
 {
-  "name": "pocketbase-superuser-ui",
-  "private": true,
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "lint": "biome lint",
-    "fix": "biome check --write --no-errors-on-unmatched ./src",
-    "format": "biome format --write ./src",
-    "check": "biome check"
-  },
-  "type": "module",
-  "prettier": {
-    "tabWidth": 4,
-    "printWidth": 110,
-    "svelteBracketNewLine": true
-  },
-  "devDependencies": {
-    "@biomejs/biome": "2.6.10",
-    "@codemirror/autocomplete": "^6.20.4",
-    "@codemirror/commands": "^6.11.2",
-    "@codemirror/lang-html": "^6.4.12",
-    "@codemirror/lang-javascript": "^6.2.5",
-    "@codemirror/lang-json": "^6.0.2",
-    "@codemirror/lang-sql": "^6.10.0",
-    "@codemirror/language": "^6.13.1",
-    "@codemirror/legacy-modes": "^6.5.5",
-    "@codemirror/search": "^6.7.3",
-    "@codemirror/state": "^6.7.6",
-    "@codemirror/view": "^6.44.2",
-    "@sveltejs/vite-plugin-svelte": "^7.3.3",
-    "chart.js": "^4.6.2",
-    "chartjs-adapter-luxon": "^1.3.1",
-    "chartjs-plugin-zoom": "^2.2.0",
-    "leaflet": "^1.9.4",
-    "luxon": "^3.7.2",
-    "pocketbase": "^0.26.9",
-    "sass": "^1.108.2",
-    "svelte": "^5.55.7",
-    "svelte-flatpickr": "^3.3.5",
-    "svelte-spa-router": "^4.0.2",
-    "vite": "^8.4.1"
-  }
+    "name": "pocketbase-superuser-ui",
+    "private": true,
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview",
+        "lint": "biome lint",
+        "fix": "biome check --write --no-errors-on-unmatched ./src",
+        "format": "biome format --write ./src",
+        "check": "biome check"
+    },
+    "type": "module",
+    "prettier": {
+        "tabWidth": 4,
+        "printWidth": 110,
+        "svelteBracketNewLine": true
+    },
+    "devDependencies": {
+        "@biomejs/biome": "2.6.10",
+        "@codemirror/autocomplete": "^6.20.4",
+        "@codemirror/commands": "^6.11.2",
+        "@codemirror/lang-html": "^6.4.12",
+        "@codemirror/lang-javascript": "^6.2.5",
+        "@codemirror/lang-json": "^6.0.2",
+        "@codemirror/lang-sql": "^6.10.0",
+        "@codemirror/language": "^6.13.1",
+        "@codemirror/legacy-modes": "^6.5.5",
+        "@codemirror/search": "^6.7.3",
+        "@codemirror/state": "^6.7.6",
+        "@codemirror/view": "^6.44.2",
+        "@sveltejs/vite-plugin-svelte": "^3.1.2",
+        "chart.js": "^4.6.2",
+        "chartjs-adapter-luxon": "^1.3.1",
+        "chartjs-plugin-zoom": "^2.2.0",
+        "leaflet": "^1.9.4",
+        "luxon": "^3.7.2",
+        "pocketbase": "0.26.9",
+        "sass": "^1.108.2",
+        "svelte": "^4.2.20",
+        "svelte-flatpickr": "^3.3.5",
+        "svelte-spa-router": "^4.0.2",
+        "vite": "^5.4.21"
+    }
 }

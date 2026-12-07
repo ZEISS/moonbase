@@ -35,9 +35,9 @@ fmt: ## Run go fmt against code.
 
 .PHONY: build-frontend
 build-frontend: ## Build the frontend.
-	# only build if the dist folder in public does not exists
-	@if [ ! -d ./ui/dist ]; then pnpm --prefix=./ui ci; fi
-	@if [ ! -d ./ui/dist ]; then pnpm --prefix=./ui run build; fi
+	@pnpm --prefix=./ui ci
+	@pnpm --prefix=./ui run build
+	@echo "✅ Frontend built successfully."
 
 .PHONY: build
 build: build-frontend ## Build the application.
@@ -46,6 +46,7 @@ build: build-frontend ## Build the application.
 .PHONY: helm/update
 helm/update: ## Update helm dependencies.
 	$(GO_HELM_UPDATE) --file helm/Chart.yaml --version ${RELEASE_VERSION}
+	@echo "✅ Helm dependencies updated successfully."
 
 .PHONY: cluster-create
 cluster-create: ## Create a local Kubernetes cluster using kind.
