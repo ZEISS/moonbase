@@ -65,7 +65,7 @@ vet: ## Run go vet against code.
 	$(GO) vet ./...
 
 .PHONY: test
-test: fmt vet ## Run tests.
+test: build-frontend fmt vet ## Run tests.
 	$(GO) test -cover .
 
 .PHONY: jstypes
