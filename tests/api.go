@@ -1,9 +1,8 @@
 package tests
 
 import (
-	"bytes"
 	"context"
-	"encoding/json"
+	"encoding/json/jsontext"
 	"fmt"
 	"io"
 	"maps"
@@ -258,14 +257,14 @@ func (scenario *ApiScenario) test(t testing.TB) {
 			}
 		} else {
 			// normalize json response format
-			buffer := new(bytes.Buffer)
-			err := json.Compact(buffer, recorder.Body.Bytes())
+			raw := jsontext.Value(recorder.Body.Bytes())
+			err := raw.Compact()
 			var normalizedBody string
 			if err != nil {
 				// not a json...
 				normalizedBody = recorder.Body.String()
 			} else {
-				normalizedBody = buffer.String()
+				normalizedBody = string(raw)
 			}
 
 			for _, item := range scenario.ExpectedContent {

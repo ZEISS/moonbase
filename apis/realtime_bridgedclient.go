@@ -1,7 +1,7 @@
 package apis
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"os"
 	"strings"
@@ -180,9 +180,6 @@ func (r *BridgedClient) BroadcastChanges() {
 }
 
 func (r *BridgedClient) ReceiveChanges(newSubscription *ClientSubscription, authRecordJson string) {
-	// 1. clientId should not be changed
-	// 2. channelId should not be changed
-	// 3. update subscriptions
 	r.Unsubscribe() // clear previous subscriptions
 	r.Subscribe(newSubscription.Subscriptions...)
 	// 4. update auth collection and record refs
@@ -196,7 +193,6 @@ func (r *BridgedClient) ReceiveChanges(newSubscription *ClientSubscription, auth
 		}
 		r.Set(RealtimeClientAuthKey, authRecord)
 	}
-	// 5. updatedByChannelId should not be changed
 
 	// Finally, update the subscription
 	r.subscription = newSubscription

@@ -23,11 +23,6 @@ func TestAutodateFieldColumnType(t *testing.T) {
 	defer app.Cleanup()
 
 	f := &core.AutodateField{}
-
-	/* SQLite:
-	expected := "TEXT DEFAULT '' NOT NULL"
-	*/
-	// PostgreSQL:
 	expected := "TIMESTAMP DEFAULT NOW() NOT NULL"
 
 	if v := f.ColumnType(app); v != expected {
