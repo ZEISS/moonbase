@@ -26,7 +26,7 @@ start: ## Start the application.
 	$(GO_AIR) -c .air.toml
 
 .PHONY: lint
-lint: fmt ## Run linter.
+lint: build-frontend fmt ## Run linter.
 	$(GO_LINT) run -c ./golangci.yml ./...
 
 .PHONY: fmt
