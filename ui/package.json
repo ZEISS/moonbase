@@ -37,7 +37,7 @@
     "luxon": "^3.7.2",
     "pocketbase": "^0.26.9",
     "sass": "^1.108.2",
-    "svelte": "^4.2.20",
+    "svelte": "^5.55.7",
     "svelte-flatpickr": "^3.3.5",
     "svelte-spa-router": "^4.0.2",
     "vite": "^8.4.1"
