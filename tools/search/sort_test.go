@@ -1,7 +1,7 @@
 package search_test
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"testing"
 
@@ -31,10 +31,6 @@ func TestSortFieldBuildExpr(t *testing.T) {
 		// special @random field (ignore direction)
 		{search.SortField{"@random", search.SortDesc}, false, "RANDOM()"},
 		// special _rowid_ field
-		/* SQLite:
-		{search.SortField{"@rowid", search.SortDesc}, false, "[[_rowid_]] DESC"},
-		*/
-		// PostgreSQL:
 		{search.SortField{"@rowid", search.SortDesc}, false, "[[ctid]] DESC"},
 	}
 

@@ -15537,7 +15537,7 @@ namespace time {
  }
  interface Time {
   /**
-   * MarshalJSON implements the [encoding/json.Marshaler] interface.
+   * MarshalJSON implements the [encoding/json/v2.Marshaler] interface.
    * The time is a quoted string in the RFC 3339 format with sub-second precision.
    * If the timestamp cannot be represented as valid RFC 3339
    * (e.g., the year is out of range), then an error is reported.
@@ -15546,7 +15546,7 @@ namespace time {
  }
  interface Time {
   /**
-   * UnmarshalJSON implements the [encoding/json.Unmarshaler] interface.
+   * UnmarshalJSON implements the [encoding/json/v2.Unmarshaler] interface.
    * The time must be a quoted string in the RFC 3339 format.
    */
   unmarshalJSON(data: string|Array<number>): void
@@ -23508,14 +23508,14 @@ namespace slog {
  }
  interface Level {
   /**
-   * MarshalJSON implements [encoding/json.Marshaler]
+   * MarshalJSON implements [encoding/json/v2.Marshaler]
    * by quoting the output of [Level.String].
    */
   marshalJSON(): string|Array<number>
  }
  interface Level {
   /**
-   * UnmarshalJSON implements [encoding/json.Unmarshaler]
+   * UnmarshalJSON implements [encoding/json/v2.Unmarshaler]
    * It accepts any string produced by [Level.MarshalJSON],
    * ignoring case.
    * It also accepts numeric offsets that would result in a different string on

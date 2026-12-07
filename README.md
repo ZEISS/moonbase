@@ -1,4 +1,11 @@
-# PocketBase with PostgresSQL
+# 🌑 Moonbase with PostgresSQL
+
+[![Test & Build](https://github.com/zeiss/moonbase/actions/workflows/main.yml/badge.svg)](https://github.com/zeiss/moonbase/actions/workflows/main.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/zeiss/moonbase.svg)](https://pkg.go.dev/github.com/zeiss/moonbase)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Taylor Swift](https://img.shields.io/badge/secured%20by-taylor%20swift-brightgreen.svg)](https://twitter.com/SwiftOnSecurity)
+
+> Forked from [pocketbase/pocketbase](https://github.com/zeiss/moonbase)
 
 **Features**
 
@@ -17,8 +24,6 @@ cp .env.example .env
 make start
 ```
 
-See: [pocketbase/pocketbase](https://github.com/zeiss/moonbase)
-
 **Deploy with Docker**
 
 1. Start PostgresSQL:
@@ -33,7 +38,7 @@ See: [pocketbase/pocketbase](https://github.com/zeiss/moonbase)
      postgres:alpine
    ```
 
-2. Start PocketBase (Don't use @latest tag, use a specific version in production)
+2. Start Moonbase (Don't use @latest tag, use a specific version in production)
 
    ```sh
    docker run -d \
@@ -78,3 +83,7 @@ See: [pocketbase/pocketbase](https://github.com/zeiss/moonbase)
 I don't want to create another fork of PocketBase, but I really need PostgresSQL support for my project. The eventual goal is to merge this code back into the main PocketBase repository.
 
 If you want to contribute, please first go to [pocketbase/pocketbase](https://github.com/zeiss/moonbase). This repository only handles the bugs related to PostgresSQL.
+
+## License
+
+[MIT](LICENSE)

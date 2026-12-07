@@ -44,16 +44,6 @@ func (app *BaseApp) DeleteView(name string) error {
 // 4. [onCollectionDeleteExecute] -> [resaveViewsWithChangedFields] -> [saveViewCollection] -> app.SaveView()
 func (app *BaseApp) SaveView(name string, selectQuery string) error {
 	return app.RunInTransaction(func(txApp App) error {
-		// PostgreSQL:
-		// Get dependent views before dropping the view and its dependencies.
-		// Note:
-		// 1. Calling `txApp.DeleteView()` will not only drop current view, but also all the dependent views.
-		// 2. Why do we need to drop all dependent views in PostgreSQL? Because we need to update the view,
-		//    although there is a `CREATE OR REPLACE VIEW` statement, but it forbids us to remove any column
-		//    from the view. So we need to drop the view. And we we drop the view, we also need to drop all
-		//    the dependent views otherwise PostgreSQL will throw an error.
-		// 3. By calling `findDependentViews()` before dropping the view, we can get all the dependent views
-		//    and recreate them after the current view is recreated.
 		dependentViews, err := findDependentViews(txApp, name)
 		if err != nil {
 			return err
@@ -253,15 +243,6 @@ func defaultViewField(name string) Field {
 	}
 }
 
-/* SQLite:
-var castRegex = regexp.MustCompile(`(?is)^cast\s*\(.*\s+as\s+(\w+)\s*\)$`)
-*/
-// PostgreSQL:
-// castRegex extracts casted type from an column expression.
-// It supports both the standard `CAST(...AS...)` and the PostgreSQL specific `::` syntax.
-// eg:
-// 1. (SELECT MAX(id)::TEXT FROM table)::INTEGER  -->  INTEGER
-// 2. CAST(123 AS TEXT) --> TEXT
 var (
 	castRegex  = regexp.MustCompile(`(?is)^cast\s*\([\s\S]*\s+as\s+(\w+)\s*\)$`)
 	castRegex2 = regexp.MustCompile(`(?is)^[\s\S]*::(\w+)\s*$`)
@@ -321,11 +302,6 @@ func parseQueryToFields(app App, selectQuery string) (map[string]*queryField, er
 		// numeric casts
 		if len(castMatch) == 2 {
 			switch castMatch[1] {
-			/* SQLite:
-			case "real", "integer", "int", "decimal", "numeric":
-			*/
-			// PostgreSQL:
-			// Note: PostgreSQL's `double precision` is not supported here because it contains whitespace and won't be catched by the regex. Use `numeric` instead.
 			case "real", "integer", "int", "smallint", "bigint", "decimal", "numeric", "serial", "smallserial", "bigserial", "double":
 				result[col.alias] = &queryField{
 					field: &NumberField{

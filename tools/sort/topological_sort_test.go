@@ -60,8 +60,8 @@ func TestTopologicalSortReachable(t *testing.T) {
 				"W": {"X"},
 			},
 			startNodeID: "W",
-			wantResult:  nil,       // Expecting an error, so result should be nil
-			wantErr:     ErrCyclic, // Expect the specific ErrCyclic type
+			wantResult:  nil,      // Expecting an error, so result should be nil
+			wantErr:     ErrCyclo, // Expect the specific ErrCyclo type
 		},
 		{
 			name: "Start node not found",
@@ -126,11 +126,11 @@ func TestTopologicalSortReachable(t *testing.T) {
 				if gotErr == nil {
 					t.Fatalf("TopologicalSortReachable() expected error '%v', but got nil", tc.wantErr)
 				}
-				// Use errors.Is for checking wrapped errors like ErrCyclic
+				// Use errors.Is for checking wrapped errors like ErrCyclo
 				// Use direct comparison for specific fmt.Errorf instances (if messages must match exactly)
-				if errors.Is(tc.wantErr, ErrCyclic) { // Check if it's ErrCyclic or wraps it
-					if !errors.Is(gotErr, ErrCyclic) {
-						t.Errorf("TopologicalSortReachable() expected error type '%T', but got type '%T' (%v)", ErrCyclic, gotErr, gotErr)
+				if errors.Is(tc.wantErr, ErrCyclo) { // Check if it's ErrCyclo or wraps it
+					if !errors.Is(gotErr, ErrCyclo) {
+						t.Errorf("TopologicalSortReachable() expected error type '%T', but got type '%T' (%v)", ErrCyclo, gotErr, gotErr)
 					}
 				} else if tc.wantErr.Error() != gotErr.Error() { // For other specific errors, compare messages
 					t.Errorf("TopologicalSortReachable() expected error '%v', but got '%v'", tc.wantErr, gotErr)
@@ -288,7 +288,7 @@ func TestTopologicalSortAll(t *testing.T) {
 				"A": {"B"},
 				"B": {"A"},
 			},
-			expectError: ErrCyclic,
+			expectError: ErrCyclo,
 		},
 		{
 			name: "Longer Cycle", // A -> B -> C -> A
@@ -302,7 +302,7 @@ func TestTopologicalSortAll(t *testing.T) {
 				"B": {"C"},
 				"C": {"A"},
 			},
-			expectError: ErrCyclic,
+			expectError: ErrCyclo,
 		},
 		{
 			name: "Self Loop", // A -> A
@@ -312,7 +312,7 @@ func TestTopologicalSortAll(t *testing.T) {
 			graph: map[string][]string{
 				"A": {"A"},
 			},
-			expectError: ErrCyclic,
+			expectError: ErrCyclo,
 		},
 		{
 			name: "Cycle within Larger Graph", // A->B, B->C, C->D, D->B (cycle BCD), E->A
@@ -330,7 +330,7 @@ func TestTopologicalSortAll(t *testing.T) {
 				"D": {"B"}, // Cycle back to B
 				"E": {"A"},
 			},
-			expectError: ErrCyclic,
+			expectError: ErrCyclo,
 		},
 	}
 
