@@ -57,7 +57,6 @@
         "noUndeclaredVariables": "error"
       },
       "nursery": {
-        "useSortedClasses": "on"
       },
       "performance": {
         "noImgElement": "warn"
