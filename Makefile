@@ -83,6 +83,7 @@ test-report: ## Generate test report.
 clean: ## Remove previous build.
 	@rm -rf .test .dist
 	@rm -rf pb_data
+	@rm -rf ui/dist
 	@find . -type f -name '*.gen.go' -exec rm {} +
 	@$(GO_LINT) cache clean
 	@$(GO) clean -modcache
