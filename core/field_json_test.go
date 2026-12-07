@@ -22,11 +22,6 @@ func TestJSONFieldColumnType(t *testing.T) {
 	defer app.Cleanup()
 
 	f := &core.JSONField{}
-
-	/* SQLite:
-	expected := "JSON DEFAULT NULL"
-	*/
-	// PostgreSQL:
 	expected := "JSONB DEFAULT NULL"
 
 	if v := f.ColumnType(app); v != expected {

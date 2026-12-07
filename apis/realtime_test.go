@@ -2,7 +2,7 @@ package apis_test
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"net/http"
@@ -643,12 +643,7 @@ var _ core.Model = (*CustomModelResolve)(nil)
 type CustomModelResolve struct {
 	core.BaseModel
 	tableName string
-
-	/* SQLite:
-	Created string `db:"created"`
-	*/
-	// PostgreSQL:
-	Created time.Time `db:"created"`
+	Created   time.Time `db:"created"`
 }
 
 func (m *CustomModelResolve) TableName() string {

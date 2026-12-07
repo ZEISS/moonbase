@@ -2,7 +2,7 @@ package core
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"os"
@@ -91,7 +91,7 @@ func (app *BaseApp) registerSettingsHooks() {
 				var hasChange bool
 
 				rules := e.App.Settings().RateLimits.Rules
-				for i := 0; i < len(rules); i++ {
+				for i := range rules {
 					if strings.HasPrefix(rules[i].Label, oldCollection.Name+":") {
 						rules[i].Label = strings.Replace(rules[i].Label, oldCollection.Name+":", e.Collection.Name+":", 1)
 						hasChange = true

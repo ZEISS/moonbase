@@ -2,7 +2,7 @@ package router_test
 
 import (
 	"bytes"
-	"encoding/json"
+	"encoding/json/v2"
 	"testing"
 	"time"
 
@@ -445,7 +445,6 @@ func TestUnmarshalRequestData(t *testing.T) {
 func TestUnmarshalRequestDataUnexportedFields(t *testing.T) {
 	t.Parallel()
 
-	//nolint:all
 	type TestStruct struct {
 		Exported string
 

@@ -95,10 +95,6 @@ func TestNormalizeUniqueIndexError(t *testing.T) {
 		},
 		{
 			"unique index error with matching table name and fields",
-			/* SQLite:
-			errors.New("UNIQUE constraint failed for fields test.a,test.b"),
-			*/
-			// PostgreSQL:
 			&pgconn.PgError{
 				Code:   "23505",
 				Detail: "Key (a, b)=(x, y) already exists.",
@@ -109,10 +105,6 @@ func TestNormalizeUniqueIndexError(t *testing.T) {
 		},
 		{
 			"unique index error with matching table name and field starting with the name of another non-unique field",
-			/* SQLite:
-			errors.New("UNIQUE constraint failed for fields test.a_2,test.c"),
-			*/
-			// PostgreSQL:
 			&pgconn.PgError{
 				Code:   "23505",
 				Detail: "Key (a_2, c)=(x, y) already exists.",

@@ -194,28 +194,4 @@
             <i class="ri-arrow-right-line" />
         </button>
     </form>
-
-    <hr />
-
-    <!-- svelte-ignore a11y-click-events-have-key-events -->
-    <!-- svelte-ignore a11y-no-noninteractive-element-interactions -->
-    <label
-        for="backupFileInput"
-        class="btn btn-lg btn-hint btn-transparent btn-block"
-        class:btn-disabled={isBusy}
-        class:btn-loading={isUploading}
-    >
-        <i class="ri-upload-cloud-line" />
-        <span class="txt">Or initialize from backup</span>
-    </label>
-    <input
-        bind:this={backupFileInput}
-        id="backupFileInput"
-        type="file"
-        class="hidden"
-        accept=".zip"
-        on:change={(e) => {
-            uploadBackupConfirm(e.target?.files?.[0]);
-        }}
-    />
 </FullPage>

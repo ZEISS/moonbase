@@ -11,5 +11,5 @@ env_files = [".env"]
   args_bin = ["serve"]
   delay = 1000 # ms
   exclude_dir = ["assets", "tmp", "vendor"]
-  include_ext = ["go", "tpl", "tmpl", "html"]
+  include_ext = ["go", "tpl", "tmpl", "html", "svelte"]
   exclude_regex = ["_test\\.go"]
