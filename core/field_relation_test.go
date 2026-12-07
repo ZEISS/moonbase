@@ -2,13 +2,13 @@ package core_test
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"testing"
 
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tests"
-	"github.com/pocketbase/pocketbase/tools/types"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tests"
+	"github.com/zeiss/moonbase/tools/types"
 )
 
 func TestRelationFieldBaseMethods(t *testing.T) {
@@ -37,10 +37,6 @@ func TestRelationFieldColumnType(t *testing.T) {
 		{
 			"multiple",
 			&core.RelationField{MaxSelect: 2},
-			/* SQLite:
-			"JSON DEFAULT '[]' NOT NULL",
-			*/
-			// PostgreSQL:
 			"JSONB DEFAULT '[]' NOT NULL",
 		},
 	}

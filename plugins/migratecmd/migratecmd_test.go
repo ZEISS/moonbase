@@ -7,11 +7,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/plugins/migratecmd"
-	"github.com/pocketbase/pocketbase/tests"
-	"github.com/pocketbase/pocketbase/tools/list"
-	"github.com/pocketbase/pocketbase/tools/types"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/plugins/migratecmd"
+	"github.com/zeiss/moonbase/tests"
+	"github.com/zeiss/moonbase/tools/list"
+	"github.com/zeiss/moonbase/tools/types"
 )
 
 func TestAutomigrateCollectionCreate(t *testing.T) {
@@ -194,10 +194,10 @@ migrate((app) => {
 package _test_migrations
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 
-	"github.com/pocketbase/pocketbase/core"
-	m "github.com/pocketbase/pocketbase/migrations"
+	"github.com/zeiss/moonbase/core"
+	m "github.com/zeiss/moonbase/migrations"
 )
 
 func init() {
@@ -631,10 +631,10 @@ migrate((app) => {
 package _test_migrations
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 
-	"github.com/pocketbase/pocketbase/core"
-	m "github.com/pocketbase/pocketbase/migrations"
+	"github.com/zeiss/moonbase/core"
+	m "github.com/zeiss/moonbase/migrations"
 )
 
 func init() {
@@ -1013,10 +1013,10 @@ migrate((app) => {
 package _test_migrations
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 
-	"github.com/pocketbase/pocketbase/core"
-	m "github.com/pocketbase/pocketbase/migrations"
+	"github.com/zeiss/moonbase/core"
+	m "github.com/zeiss/moonbase/migrations"
 )
 
 func init() {

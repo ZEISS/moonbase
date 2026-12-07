@@ -2,14 +2,14 @@ package router
 
 import (
 	"bufio"
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"io"
 	"log"
 	"net"
 	"net/http"
 
-	"github.com/pocketbase/pocketbase/tools/hook"
+	"github.com/zeiss/moonbase/tools/hook"
 )
 
 type EventCleanupFunc func()
@@ -173,7 +173,7 @@ func ErrorHandler(resp http.ResponseWriter, req *http.Request, err error) {
 	resp.WriteHeader(apiErr.Status)
 
 	if req.Method != http.MethodHead {
-		if jsonErr := json.NewEncoder(resp).Encode(apiErr); jsonErr != nil {
+		if jsonErr := json.MarshalWrite(resp, apiErr); jsonErr != nil {
 			log.Println(jsonErr) // truly rare case, log to stderr only for dev purposes
 		}
 	}

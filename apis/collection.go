@@ -6,10 +6,10 @@ import (
 	"strings"
 
 	validation "github.com/go-ozzo/ozzo-validation/v4"
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tools/router"
-	"github.com/pocketbase/pocketbase/tools/search"
-	"github.com/pocketbase/pocketbase/tools/security"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tools/router"
+	"github.com/zeiss/moonbase/tools/search"
+	"github.com/zeiss/moonbase/tools/security"
 )
 
 // bindCollectionApi registers the collection api endpoints and the corresponding handlers.
@@ -35,7 +35,6 @@ func collectionsList(e *core.RequestEvent) error {
 	result, err := search.NewProvider(fieldResolver).
 		Query(e.App.CollectionQuery()).
 		ParseAndExec(e.Request.URL.Query().Encode(), &collections)
-
 	if err != nil {
 		return e.BadRequestError("", err)
 	}

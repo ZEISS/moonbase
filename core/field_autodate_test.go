@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tests"
-	"github.com/pocketbase/pocketbase/tools/hook"
-	"github.com/pocketbase/pocketbase/tools/types"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tests"
+	"github.com/zeiss/moonbase/tools/hook"
+	"github.com/zeiss/moonbase/tools/types"
 )
 
 func TestAutodateFieldBaseMethods(t *testing.T) {
@@ -23,11 +23,6 @@ func TestAutodateFieldColumnType(t *testing.T) {
 	defer app.Cleanup()
 
 	f := &core.AutodateField{}
-
-	/* SQLite:
-	expected := "TEXT DEFAULT '' NOT NULL"
-	*/
-	// PostgreSQL:
 	expected := "TIMESTAMP DEFAULT NOW() NOT NULL"
 
 	if v := f.ColumnType(app); v != expected {

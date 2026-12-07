@@ -2,7 +2,7 @@ package core
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"os"
@@ -15,12 +15,12 @@ import (
 
 	validation "github.com/go-ozzo/ozzo-validation/v4"
 	"github.com/go-ozzo/ozzo-validation/v4/is"
-	"github.com/pocketbase/pocketbase/core/validators"
-	"github.com/pocketbase/pocketbase/tools/cron"
-	"github.com/pocketbase/pocketbase/tools/hook"
-	"github.com/pocketbase/pocketbase/tools/mailer"
-	"github.com/pocketbase/pocketbase/tools/security"
-	"github.com/pocketbase/pocketbase/tools/types"
+	"github.com/zeiss/moonbase/core/validators"
+	"github.com/zeiss/moonbase/tools/cron"
+	"github.com/zeiss/moonbase/tools/hook"
+	"github.com/zeiss/moonbase/tools/mailer"
+	"github.com/zeiss/moonbase/tools/security"
+	"github.com/zeiss/moonbase/tools/types"
 )
 
 const (
@@ -91,7 +91,7 @@ func (app *BaseApp) registerSettingsHooks() {
 				var hasChange bool
 
 				rules := e.App.Settings().RateLimits.Rules
-				for i := 0; i < len(rules); i++ {
+				for i := range rules {
 					if strings.HasPrefix(rules[i].Label, oldCollection.Name+":") {
 						rules[i].Label = strings.Replace(rules[i].Label, oldCollection.Name+":", e.Collection.Name+":", 1)
 						hasChange = true

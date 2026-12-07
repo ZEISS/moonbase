@@ -3,11 +3,11 @@ package auth
 import (
 	"bytes"
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"net/http"
 
-	"github.com/pocketbase/pocketbase/tools/types"
+	"github.com/zeiss/moonbase/tools/types"
 	"golang.org/x/oauth2"
 )
 

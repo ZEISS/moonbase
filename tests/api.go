@@ -1,9 +1,8 @@
 package tests
 
 import (
-	"bytes"
 	"context"
-	"encoding/json"
+	"encoding/json/jsontext"
 	"fmt"
 	"io"
 	"maps"
@@ -13,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/pocketbase/pocketbase/apis"
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tools/hook"
+	"github.com/zeiss/moonbase/apis"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tools/hook"
 )
 
 // ApiScenario defines a single api request test case/scenario.
@@ -157,7 +156,7 @@ func (scenario *ApiScenario) Benchmark(b *testing.B) {
 }
 
 func (scenario *ApiScenario) normalizedName() string {
-	var name = scenario.Name
+	name := scenario.Name
 
 	if name == "" {
 		name = fmt.Sprintf("%s:%s", scenario.Method, scenario.URL)
@@ -181,7 +180,7 @@ func (scenario *ApiScenario) test(t testing.TB) {
 		}
 	}
 
-	// https://github.com/pocketbase/pocketbase/discussions/7267
+	// https://github.com/zeiss/moonbase/discussions/7267
 	if scenario.TestAppFactory == nil || !scenario.DisableTestAppCleanup {
 		defer testApp.Cleanup()
 	}
@@ -258,14 +257,14 @@ func (scenario *ApiScenario) test(t testing.TB) {
 			}
 		} else {
 			// normalize json response format
-			buffer := new(bytes.Buffer)
-			err := json.Compact(buffer, recorder.Body.Bytes())
+			raw := jsontext.Value(recorder.Body.Bytes())
+			err := raw.Compact()
 			var normalizedBody string
 			if err != nil {
 				// not a json...
 				normalizedBody = recorder.Body.String()
 			} else {
-				normalizedBody = buffer.String()
+				normalizedBody = string(raw)
 			}
 
 			for _, item := range scenario.ExpectedContent {

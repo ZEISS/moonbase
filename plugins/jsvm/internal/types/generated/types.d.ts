@@ -8206,7 +8206,7 @@ namespace core {
    * 
    * Note that if your pb_data has custom network mounts as subdirectories, then
    * it is possible the restore to fail during the `os.Rename` operations
-   * (see https://github.com/pocketbase/pocketbase/issues/4647).
+   * (see https://github.com/zeiss/moonbase/issues/4647).
    */
   restoreBackup(ctx: context.Context, name: string): void
  }
@@ -8604,7 +8604,7 @@ namespace core {
    * 
    * This usually shouldn't be needed but some OAuth2 vendors, like the LinkedIn OIDC,
    * may require manual adjustment due to returning error if extra parameters are added to the request
-   * (https://github.com/pocketbase/pocketbase/discussions/3799#discussioncomment-7640312)
+   * (https://github.com/zeiss/moonbase/discussions/3799#discussioncomment-7640312)
    */
   pkce?: boolean
   name: string
@@ -14118,7 +14118,7 @@ namespace apis {
    * token for the systemSuperuser) to the installer UI so that users can
    * create their own custom superuser record.
    * 
-   * See https://github.com/pocketbase/pocketbase/discussions/5814.
+   * See https://github.com/zeiss/moonbase/discussions/5814.
    */
   (app: CoreApp, systemSuperuser: core.Record, baseURL: string): void
  }
@@ -15537,7 +15537,7 @@ namespace time {
  }
  interface Time {
   /**
-   * MarshalJSON implements the [encoding/json.Marshaler] interface.
+   * MarshalJSON implements the [encoding/json/v2.Marshaler] interface.
    * The time is a quoted string in the RFC 3339 format with sub-second precision.
    * If the timestamp cannot be represented as valid RFC 3339
    * (e.g., the year is out of range), then an error is reported.
@@ -15546,7 +15546,7 @@ namespace time {
  }
  interface Time {
   /**
-   * UnmarshalJSON implements the [encoding/json.Unmarshaler] interface.
+   * UnmarshalJSON implements the [encoding/json/v2.Unmarshaler] interface.
    * The time must be a quoted string in the RFC 3339 format.
    */
   unmarshalJSON(data: string|Array<number>): void
@@ -23508,14 +23508,14 @@ namespace slog {
  }
  interface Level {
   /**
-   * MarshalJSON implements [encoding/json.Marshaler]
+   * MarshalJSON implements [encoding/json/v2.Marshaler]
    * by quoting the output of [Level.String].
    */
   marshalJSON(): string|Array<number>
  }
  interface Level {
   /**
-   * UnmarshalJSON implements [encoding/json.Unmarshaler]
+   * UnmarshalJSON implements [encoding/json/v2.Unmarshaler]
    * It accepts any string produced by [Level.MarshalJSON],
    * ignoring case.
    * It also accepts numeric offsets that would result in a different string on

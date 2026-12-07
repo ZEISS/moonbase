@@ -1,12 +1,12 @@
 package subscriptions_test
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"strings"
 	"testing"
 	"time"
 
-	"github.com/pocketbase/pocketbase/tools/subscriptions"
+	"github.com/zeiss/moonbase/tools/subscriptions"
 )
 
 func TestNewDefaultClient(t *testing.T) {

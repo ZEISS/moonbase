@@ -2,11 +2,11 @@ package router_test
 
 import (
 	"bytes"
-	"encoding/json"
+	"encoding/json/v2"
 	"testing"
 	"time"
 
-	"github.com/pocketbase/pocketbase/tools/router"
+	"github.com/zeiss/moonbase/tools/router"
 )
 
 func pointer[T any](val T) *T {
@@ -445,13 +445,12 @@ func TestUnmarshalRequestData(t *testing.T) {
 func TestUnmarshalRequestDataUnexportedFields(t *testing.T) {
 	t.Parallel()
 
-	//nolint:all
 	type TestStruct struct {
 		Exported string
 
 		unexported string
 		// to ensure that the reflection doesn't take tags with higher priority than the exported state
-		unexportedWithTag string `form:"unexportedWithTag" json:"unexportedWithTag"`
+		unexportedWithTag string `form:"unexportedWithTag"`
 	}
 
 	dst := &TestStruct{}
@@ -464,7 +463,6 @@ func TestUnmarshalRequestDataUnexportedFields(t *testing.T) {
 		"UnexportedWithTag": {"test"},
 		"unexportedWithTag": {"test"},
 	}, dst, "", "")
-
 	if err != nil {
 		t.Fatal(err)
 	}

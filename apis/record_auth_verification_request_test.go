@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tests"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tests"
 )
 
 func TestRecordRequestVerification(t *testing.T) {

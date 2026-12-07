@@ -1,17 +1,18 @@
 package search
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"regexp"
 	"strconv"
 	"strings"
 
+	"github.com/zeiss/moonbase/tools/security"
+	"github.com/zeiss/moonbase/tools/store"
+
 	"github.com/ganigeorgiev/fexpr"
 	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/tools/security"
-	"github.com/pocketbase/pocketbase/tools/store"
 	"github.com/spf13/cast"
 )
 
@@ -182,54 +183,24 @@ func buildResolversExpr(
 	case fexpr.SignLike, fexpr.SignAnyLike:
 		// the right side is a column and therefor wrap it with "%" for contains like behavior
 		if len(right.Params) == 0 {
-			/* SQLite:
-			expr = dbx.NewExp(fmt.Sprintf("%s LIKE ('%%' || %s || '%%') ESCAPE '\\'", left.Identifier, right.Identifier), left.Params)
-			*/
-			// PostgreSQL:
 			expr = dbx.NewExp(fmt.Sprintf("%s LIKE ('%%' || %s || '%%') ESCAPE '\\'", castToText(left), castToText(right)), left.Params)
 		} else {
-			/* SQLite:
-			expr = dbx.NewExp(fmt.Sprintf("%s LIKE %s ESCAPE '\\'", left.Identifier, right.Identifier), mergeParams(left.Params, wrapLikeParams(right.Params)))
-			*/
 			expr = dbx.NewExp(fmt.Sprintf("%s LIKE %s ESCAPE '\\'", castToText(left), castToText(right)), mergeParams(left.Params, wrapLikeParams(right.Params)))
 		}
 	case fexpr.SignNlike, fexpr.SignAnyNlike:
 		// the right side is a column and therefor wrap it with "%" for not-contains like behavior
 		if len(right.Params) == 0 {
-			/* SQLite:
-			expr = dbx.NewExp(fmt.Sprintf("%s NOT LIKE ('%%' || %s || '%%') ESCAPE '\\'", left.Identifier, right.Identifier), left.Params)
-			*/
-			// PostgreSQL:
 			expr = dbx.NewExp(fmt.Sprintf("%s NOT LIKE ('%%' || %s || '%%') ESCAPE '\\'", castToText(left), castToText(right)), left.Params)
 		} else {
-			/* SQLite:
-			expr = dbx.NewExp(fmt.Sprintf("%s NOT LIKE %s ESCAPE '\\'", left.Identifier, right.Identifier), mergeParams(left.Params, wrapLikeParams(right.Params)))
-			*/
 			expr = dbx.NewExp(fmt.Sprintf("%s NOT LIKE %s ESCAPE '\\'", castToText(left), castToText(right)), mergeParams(left.Params, wrapLikeParams(right.Params)))
 		}
 	case fexpr.SignLt, fexpr.SignAnyLt:
-		/* SQLite:
-		expr = dbx.NewExp(fmt.Sprintf("%s < %s", left.Identifier, right.Identifier), mergeParams(left.Params, right.Params))
-		*/
-		// PostgreSQL:
 		expr = resolveOrderingExpr("<", left, right)
 	case fexpr.SignLte, fexpr.SignAnyLte:
-		/* SQLite:
-		expr = dbx.NewExp(fmt.Sprintf("%s <= %s", left.Identifier, right.Identifier), mergeParams(left.Params, right.Params))
-		*/
-		// PostgreSQL:
 		expr = resolveOrderingExpr("<=", left, right)
 	case fexpr.SignGt, fexpr.SignAnyGt:
-		/* SQLite:
-		expr = dbx.NewExp(fmt.Sprintf("%s > %s", left.Identifier, right.Identifier), mergeParams(left.Params, right.Params))
-		*/
-		// PostgreSQL:
 		expr = resolveOrderingExpr(">", left, right)
 	case fexpr.SignGte, fexpr.SignAnyGte:
-		/* SQLite:
-		expr = dbx.NewExp(fmt.Sprintf("%s >= %s", left.Identifier, right.Identifier), mergeParams(left.Params, right.Params))
-		*/
-		// PostgreSQL:
 		expr = resolveOrderingExpr(">=", left, right)
 	}
 
@@ -281,15 +252,6 @@ func buildResolversExpr(
 }
 
 var normalizedIdentifiers = map[string]string{
-	/* SQLite:
-	// if `null` field is missing, treat `null` identifier as NULL token
-	"null": "NULL",
-	// if `true` field is missing, treat `true` identifier as TRUE token
-	"true": "1",
-	// if `false` field is missing, treat `false` identifier as FALSE token
-	"false": "0",
-	*/
-	// PostgreSQL:
 	"null":  "NULL",
 	"true":  "TRUE",
 	"false": "FALSE",
@@ -341,29 +303,6 @@ func resolveToken(token fexpr.Token, fieldResolver FieldResolver) (*ResolverResu
 			Params:     dbx.Params{placeholder: token.Literal},
 		}, nil
 	case fexpr.TokenNumber:
-		/* SQLite:
-		placeholder := "t" + security.PseudorandomString(8)
-
-		return &ResolverResult{
-			Identifier: "{:" + placeholder + "}",
-			Params:     dbx.Params{placeholder: cast.ToFloat64(token.Literal)},
-		}, nil
-		*/
-		// PostgreSQL:
-		// handle a special case (where 1 = 1) where both left and right identifiers are numeric numbers.
-		// Eg: To prevent SQL injection, for query "1=1", dbx will generate "select xxx where $1 = $2" (prepared statement) with params [1, 1].
-		// because we didn't specify the type for both $1 and $2, so PostgreSQL will treat them as text, and expect all params to be text types.
-		// And it failed to cast numeric type `1` to text `"1"` and throws an error:
-		// Error: `failed to encode args[0]: unable to encode 1 into text format for text (OID 25): cannot find encode plan;`
-		// Related Issue:
-		// - https://github.com/jackc/pgx/issues/798,
-		// - https://github.com/jackc/pgx/issues/2307
-		// This is not caused by an issue of pgx, but by the strong type validation of PostgreSQL.
-		//
-		// To fix it, we have two options:
-		// Option 1: add a explict type cast: "{:" + placeholder + "}::numeric",
-		// Option 2: use the number literal directly without a param placeholder.
-		// We have to convert user input to float64 to remove any harmful characters to avoid SQL injection.
 		safeNumberStr := strconv.FormatFloat(cast.ToFloat64(token.Literal), 'f', -1, 64)
 		return &ResolverResult{
 			Identifier: safeNumberStr,
@@ -404,17 +343,6 @@ func resolveEqualExpr(equal bool, left, right *ResolverResult) dbx.Expression {
 	concatOp := "OR"
 	nullExpr := "IS NULL"
 	if !equal {
-		/* SQLite:
-		// always use `IS NOT` instead of `!=` because direct non-equal comparisons
-		// to nullable column values that are actually NULL yields to NULL instead of TRUE, eg.:
-		// `'example' != nullableColumn` -> NULL even if nullableColumn row value is NULL
-		// Note: `select 'non-null-string' != NULL` returns NULL instead of True.
-		equalOp = "IS NOT"
-		nullEqualOp = equalOp
-		*/
-		// PostgreSQL:
-		// In PostgreSQL, `IS NOT` only works for NULL values, but not for empty strings.
-		// `IS DISTINCT FROM` works like SQLite's `IS NOT`.
 		equalOp = "IS DISTINCT FROM"
 		nullEqualOp = equalOp
 		concatOp = "AND"
@@ -426,9 +354,6 @@ func resolveEqualExpr(equal bool, left, right *ResolverResult) dbx.Expression {
 	// a IS NOT b
 	if left.NoCoalesce || right.NoCoalesce {
 		return dbx.NewExp(
-			/* SQLite:
-			fmt.Sprintf("%s %s %s", left.Identifier, nullEqualOp, right.Identifier),
-			*/
 			typeAwareJoinNoCoalesce(left, nullEqualOp, right),
 			mergeParams(left.Params, right.Params),
 		)
@@ -442,36 +367,7 @@ func resolveEqualExpr(equal bool, left, right *ResolverResult) dbx.Expression {
 	// direct compare since at least one of the operands is known to be non-empty
 	// eg. a = 'example'
 	if isKnownNonEmptyIdentifier(left) || isKnownNonEmptyIdentifier(right) {
-		/* SQLite:
-
-		leftIdentifier := left.Identifier
-		if isLeftEmpty {
-			leftIdentifier = "''"
-		}
-		rightIdentifier := right.Identifier
-		if isRightEmpty {
-			rightIdentifier = "''"
-		}
-		*/
-		// PostgreSQL:
-		// TODO：
-		// create a copy of ResolvedResult.
-		// If it is empty string, show a empty string.
-		// Remember to remove the params from the shadow copy if it is empty or null
-		// leftIdentifier := left.Identifier
-		// if isLeftEmpty {
-		// 	leftIdentifier = "''"
-		// }
-		// rightIdentifier := right.Identifier
-		// if isRightEmpty {
-		// 	rightIdentifier = "''"
-		// }
-
 		return dbx.NewExp(
-			/* SQLite:
-			fmt.Sprintf("%s %s %s", leftIdentifier, equalOp, rightIdentifier),
-			*/
-			// PostgreSQL:
 			typeAwareJoinNoCoalesce(left, equalOp, right),
 			mergeParams(left.Params, right.Params),
 		)
@@ -482,10 +378,6 @@ func resolveEqualExpr(equal bool, left, right *ResolverResult) dbx.Expression {
 	// "" IS NOT b AND b IS NOT NULL
 	if isLeftEmpty {
 		return dbx.NewExp(
-			/* SQLite:
-			fmt.Sprintf("('' %s %s %s %s %s)", equalOp, right.Identifier, concatOp, right.Identifier, nullExpr),
-			*/
-			// PostgreSQL:
 			fmt.Sprintf("('' %s %s %s %s %s)", equalOp, withNonJsonbType(right.Identifier, "text"), concatOp, right.Identifier, nullExpr),
 			mergeParams(left.Params, right.Params),
 		)
@@ -495,36 +387,10 @@ func resolveEqualExpr(equal bool, left, right *ResolverResult) dbx.Expression {
 	// a IS NOT "" AND a IS NOT NULL
 	if isRightEmpty {
 		return dbx.NewExp(
-			/* SQLite:
-			fmt.Sprintf("(%s %s '' %s %s %s)", left.Identifier, equalOp, concatOp, left.Identifier, nullExpr),
-			*/
-			// PostgreSQL:
-			// Note: pocketbase treats empty string the same as NULL.
-			// eg: WHERE col_int::text = '' OR col_int IS NULL
 			fmt.Sprintf("(%s %s '' %s %s %s)", withNonJsonbType(left.Identifier, "text"), equalOp, concatOp, left.Identifier, nullExpr),
 			mergeParams(left.Params, right.Params),
 		)
 	}
-
-	/* SQLite:
-	// fallback to a COALESCE comparison
-	return dbx.NewExp(
-		fmt.Sprintf(
-			"COALESCE(%s, '') %s COALESCE(%s, '')",
-			left.Identifier,
-			equalOp,
-			right.Identifier,
-		),
-		mergeParams(left.Params, right.Params),
-	)
-	*/
-	// PostgreSQL:
-	// 1. We can't use COALESCE() here, because we never know the type of the column to be compared.
-	//    Otherwise, PostgreSQL will throw a type mismatch error if we use default empty string.
-	// 2. to_jsonb() erase the type so that different types can be compared safely.
-	// 3. Use `nullEqualOp` instead of `equalOp` to safely compare null values, similar to COALESCE(),
-	//    because NULL::jsonb behaves same as NULL. If either part of the equal operation is NULL,
-	//    then it will produce a NULL output, and we need something like COALESCE() to avoid NULL output.
 	return dbx.NewExp(
 		fmt.Sprintf("%s %s %s", castToJsonb(left), nullEqualOp, castToJsonb(right)),
 		mergeParams(left.Params, right.Params),
@@ -573,18 +439,6 @@ func resolveOrderingExpr(op string, l, r *ResolverResult) dbx.Expression {
 	)
 }
 
-// PostgreSQL only:
-// PostgreSQL lets us write '2024-09-03' and use it as a date, timestamp, text, etc., without explicit casts every time.
-// Normally, when we use `SELECT col_text = 'abc'`, the type of 'abc' can be automatically infered to `text`.
-// However, when used with `to_jsonb('abc')` function, the type of 'abc' is not determistic, because to_jsonb() can
-// handle many different types. So we need to add explicit type hints before using in to_jsonb().
-//
-// Currently, it only affects:
-// 1. NULL
-// 2. String Params in PreparedStatements.
-// 3. Numeric Params in PreparedStatements.
-//
-// Only used with `to_jsonb`
 func castToJsonb(identifier *ResolverResult) string {
 	if isNullIdentifier(identifier) {
 		return "to_jsonb(NULL::text)"
@@ -602,17 +456,7 @@ func castToText(identifier *ResolverResult) string {
 	return withNonJsonbType(identifier.Identifier, "text")
 }
 
-// There are some json types:
-// 1. null    -> Undetermine Polymorphic Type, can be any PostgreSQL types
-// 2. text    -> Undetermine Polymorphic Type, can be Date, TimeStamp, text, etc.
-// 3. numbers -> Deterministic type, always numeric, no type cast needed
-// 4. bool    -> Deterministic type, always boolean, no type cast needed
-//
-// Only NULL and text types are considered polymorphic types.
 func inferPolymorphicLiteral(result *ResolverResult) string {
-	// Note: result cannot be "NULL" identifier when called in [inferPolymorphicLiteral],
-	// because we already handled "NULL" seperately before calling this function.
-	// See [resolveEqualExpr] for details.
 	if isNullIdentifier(result) {
 		return "null"
 	}
@@ -634,9 +478,6 @@ func inferPolymorphicLiteral(result *ResolverResult) string {
 	return ""
 }
 
-// PostgreSQL only:
-// Only placeholders for text are sent as prepared statement **params**.
-// Other types (numbers, bool) are sent as literal values directly.
 func isPlaceholderForTextType(result *ResolverResult) bool {
 	if len(result.Params) == 1 {
 		for _, p := range result.Params {
@@ -649,28 +490,20 @@ func isPlaceholderForTextType(result *ResolverResult) bool {
 	return false
 }
 
-// There are some json types:
-// 1. null    -> Undetermine Polymorphic Type, can be any PostgreSQL types
-// 2. text    -> Undetermine Polymorphic Type, can be Date, TimeStamp, text, etc.
-// 3. numbers -> Deterministic type, always numeric, no type cast needed
-// 4. bool    -> Deterministic type, always boolean, no type cast needed
 func inferDeterministicType(result *ResolverResult) string {
-	// If there is a explict type cast suffix, then we can use it to determine the type.
 	match := regexRightMostTypeCast.FindStringSubmatch(strings.TrimRight(result.Identifier, " "))
 	if len(match) > 0 {
-		// can be any explict type: "text", "jsonb", "numeric", etc.
 		return match[1]
 	}
 
-	// If the type is boolean, we can use it directly.
 	if strings.ToLower(result.Identifier) == "true" || strings.ToLower(result.Identifier) == "false" {
 		return "boolean"
 	}
 
-	// If the type is numbers, we can use it directly.
 	if _, err := strconv.ParseFloat(result.Identifier, 64); err == nil {
 		return "numeric"
 	}
+
 	if strings.HasPrefix(result.Identifier, "{:") && len(result.Params) == 1 {
 		for _, p := range result.Params {
 			switch p.(type) {
@@ -685,8 +518,6 @@ func inferDeterministicType(result *ResolverResult) string {
 
 var regexRightMostTypeCast = regexp.MustCompile(`::(\w+)$`)
 
-// PostgreSQL only:
-// If either left or right identifier has a specific type cast, we need to add the same type cast to the other identifier.
 func typeAwareJoinNoCoalesce(l *ResolverResult, op string, r *ResolverResult) string {
 	left := strings.TrimRight(l.Identifier, " ")
 	right := strings.TrimRight(r.Identifier, " ")
@@ -721,11 +552,9 @@ func typeAwareJoinNoCoalesce(l *ResolverResult, op string, r *ResolverResult) st
 	}
 	if len(leftType) > 0 {
 		if leftType == "jsonb" {
-			// implict cast is not possible for jsonb type
 			right = castToJsonb(r)
 		}
 
-		// LeftType is Deterministic, RightType is Polymorphic, allow PostgreSQL to do auto implict cast.
 		return fmt.Sprintf("%s %s %s", left, op, right)
 	}
 	if len(rightType) > 0 {

@@ -8,7 +8,7 @@ import (
 
 	"github.com/ganigeorgiev/fexpr"
 	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/tools/security"
+	"github.com/zeiss/moonbase/tools/security"
 )
 
 func TestTokenFunctionsGeoDistance(t *testing.T) {
@@ -251,11 +251,11 @@ func testCompareResults(t *testing.T, a, b *ResolverResult) {
 	}
 
 	// loose placeholders replacement
-	var aResolved = a.Identifier
+	aResolved := a.Identifier
 	for k, v := range a.Params {
 		aResolved = strings.ReplaceAll(aResolved, "{:"+k+"}", fmt.Sprintf("%v", v))
 	}
-	var bResolved = b.Identifier
+	bResolved := b.Identifier
 	for k, v := range b.Params {
 		bResolved = strings.ReplaceAll(bResolved, "{:"+k+"}", fmt.Sprintf("%v", v))
 	}

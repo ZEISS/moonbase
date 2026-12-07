@@ -4,9 +4,9 @@ import (
 	"net/http"
 
 	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tools/router"
-	"github.com/pocketbase/pocketbase/tools/search"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tools/router"
+	"github.com/zeiss/moonbase/tools/search"
 )
 
 // bindLogsApi registers the request logs api endpoints.
@@ -28,7 +28,6 @@ func logsList(e *core.RequestEvent) error {
 	result, err := search.NewProvider(fieldResolver).
 		Query(e.App.AuxModelQuery(&core.Log{})).
 		ParseAndExec(e.Request.URL.Query().Encode(), &[]*core.Log{})
-
 	if err != nil {
 		return e.BadRequestError("", err)
 	}

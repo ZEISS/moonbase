@@ -1,11 +1,11 @@
 package picker_test
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"testing"
 
-	"github.com/pocketbase/pocketbase/tools/picker"
-	"github.com/pocketbase/pocketbase/tools/search"
+	"github.com/zeiss/moonbase/tools/picker"
+	"github.com/zeiss/moonbase/tools/search"
 )
 
 func TestPickFields(t *testing.T) {

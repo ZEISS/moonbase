@@ -12,9 +12,9 @@ import (
 	"time"
 
 	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tests"
-	"github.com/pocketbase/pocketbase/tools/list"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tests"
+	"github.com/zeiss/moonbase/tools/list"
 )
 
 func TestCollectionQuery(t *testing.T) {
@@ -22,11 +22,6 @@ func TestCollectionQuery(t *testing.T) {
 
 	app, _ := tests.NewTestApp()
 	defer app.Cleanup()
-
-	/* SQLite:
-	expected := "SELECT {{_collections}}.* FROM `_collections`"
-	*/
-	// PostgreSQL:
 	expected := `SELECT {{_collections}}.* FROM "_collections"`
 
 	sql := app.CollectionQuery().Build().SQL()

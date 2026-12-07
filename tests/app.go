@@ -12,11 +12,11 @@ import (
 	"runtime"
 	"sync"
 
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tools/hook"
-	"github.com/pocketbase/pocketbase/tools/security"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tools/hook"
+	"github.com/zeiss/moonbase/tools/security"
 
-	_ "github.com/pocketbase/pocketbase/migrations"
+	_ "github.com/zeiss/moonbase/migrations"
 )
 
 // TestApp is a wrapper app instance used for testing.
@@ -168,7 +168,7 @@ func NewTestAppWithConfig(config core.BaseAppConfig) (*TestApp, error) {
 	t.OnServe().Bind(&hook.Handler[*core.ServeEvent]{
 		Func: func(e *core.ServeEvent) error {
 			t.registerEventCall("OnServe")
-			e.InstallerFunc = nil // https://github.com/pocketbase/pocketbase/discussions/7202
+			e.InstallerFunc = nil // https://github.com/zeiss/moonbase/discussions/7202
 			return e.Next()
 		},
 		Priority: -99999,

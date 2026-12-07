@@ -2,12 +2,12 @@ package s3_test
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"net/http"
 	"testing"
 
-	"github.com/pocketbase/pocketbase/tools/filesystem/internal/s3blob/s3"
-	"github.com/pocketbase/pocketbase/tools/filesystem/internal/s3blob/s3/tests"
+	"github.com/zeiss/moonbase/tools/filesystem/internal/s3blob/s3"
+	"github.com/zeiss/moonbase/tools/filesystem/internal/s3blob/s3/tests"
 )
 
 func TestS3HeadObject(t *testing.T) {

@@ -1,12 +1,12 @@
 package list_test
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"testing"
 
-	"github.com/pocketbase/pocketbase/tools/list"
-	"github.com/pocketbase/pocketbase/tools/types"
+	"github.com/zeiss/moonbase/tools/list"
+	"github.com/zeiss/moonbase/tools/types"
 )
 
 func TestSubtractSliceString(t *testing.T) {

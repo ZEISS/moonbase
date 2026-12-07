@@ -228,7 +228,7 @@ func (u *Uploader) multipartAbort(ctx context.Context, optReqFuncs ...func(*http
 	u.used = true
 
 	// ensure that the specified abort context is always valid to allow cleanup
-	var abortCtx = ctx
+	abortCtx := ctx
 	if abortCtx.Err() != nil {
 		abortCtx = context.Background()
 	}

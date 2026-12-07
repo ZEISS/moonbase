@@ -2,7 +2,7 @@ package forms_test
 
 import (
 	"bytes"
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"maps"
 	"os"
@@ -10,10 +10,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/forms"
-	"github.com/pocketbase/pocketbase/tests"
-	"github.com/pocketbase/pocketbase/tools/filesystem"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/forms"
+	"github.com/zeiss/moonbase/tests"
+	"github.com/zeiss/moonbase/tools/filesystem"
 )
 
 func TestRecordUpsertLoad(t *testing.T) {

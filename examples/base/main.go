@@ -6,18 +6,17 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/pocketbase/pocketbase"
-	"github.com/pocketbase/pocketbase/apis"
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/plugins/ghupdate"
-	"github.com/pocketbase/pocketbase/plugins/jsvm"
-	"github.com/pocketbase/pocketbase/plugins/migratecmd"
-	"github.com/pocketbase/pocketbase/tools/hook"
-	"github.com/pocketbase/pocketbase/tools/osutils"
+	"github.com/zeiss/moonbase"
+	"github.com/zeiss/moonbase/apis"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/plugins/jsvm"
+	"github.com/zeiss/moonbase/plugins/migratecmd"
+	"github.com/zeiss/moonbase/tools/hook"
+	"github.com/zeiss/moonbase/tools/osutils"
 )
 
 func main() {
-	app := pocketbase.New()
+	app := moonbase.New()
 
 	// ---------------------------------------------------------------
 	// Optional plugin flags:
@@ -99,9 +98,6 @@ func main() {
 		Automigrate:  automigrate,
 		Dir:          migrationsDir,
 	})
-
-	// GitHub selfupdate
-	ghupdate.MustRegister(app, app.RootCmd, ghupdate.Config{})
 
 	// static route to serves files from the provided public dir
 	// (if publicDir exists and the route path is not already defined)

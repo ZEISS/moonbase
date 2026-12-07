@@ -4,8 +4,8 @@ import (
 	"context"
 
 	validation "github.com/go-ozzo/ozzo-validation/v4"
-	"github.com/pocketbase/pocketbase/core/validators"
-	"github.com/pocketbase/pocketbase/tools/types"
+	"github.com/zeiss/moonbase/core/validators"
+	"github.com/zeiss/moonbase/tools/types"
 )
 
 func init() {
@@ -106,10 +106,6 @@ func (f *AutodateField) SetHidden(hidden bool) {
 
 // ColumnType implements [Field.ColumnType] interface method.
 func (f *AutodateField) ColumnType(app App) string {
-	/* SQLite:
-	return "TEXT DEFAULT '' NOT NULL" // note: sqlite doesn't allow adding new columns with non-constant defaults
-	*/
-	// PostgreSQL:
 	return "TIMESTAMP DEFAULT NOW() NOT NULL"
 }
 

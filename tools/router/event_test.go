@@ -3,7 +3,7 @@ package router_test
 import (
 	"bytes"
 	"crypto/tls"
-	"encoding/json"
+	"encoding/json/v2"
 	"encoding/xml"
 	"errors"
 	"fmt"
@@ -19,7 +19,7 @@ import (
 	"testing"
 
 	validation "github.com/go-ozzo/ozzo-validation/v4"
-	"github.com/pocketbase/pocketbase/tools/router"
+	"github.com/zeiss/moonbase/tools/router"
 )
 
 type unwrapTester struct {
@@ -583,12 +583,12 @@ func TestEventFileFS(t *testing.T) {
 	}
 	defer os.RemoveAll(dir)
 
-	err = os.WriteFile(filepath.Join(dir, "index.html"), []byte("index"), 0644)
+	err = os.WriteFile(filepath.Join(dir, "index.html"), []byte("index"), 0o644)
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	err = os.WriteFile(filepath.Join(dir, "test.txt"), []byte("test"), 0644)
+	err = os.WriteFile(filepath.Join(dir, "test.txt"), []byte("test"), 0o644)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -598,7 +598,7 @@ func TestEventFileFS(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	err = os.WriteFile(filepath.Join(dir, "sub1", "index.html"), []byte("sub1 index"), 0644)
+	err = os.WriteFile(filepath.Join(dir, "sub1", "index.html"), []byte("sub1 index"), 0o644)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -607,7 +607,7 @@ func TestEventFileFS(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	err = os.WriteFile(filepath.Join(dir, "sub2", "test.txt"), []byte("sub2 test"), 0644)
+	err = os.WriteFile(filepath.Join(dir, "sub2", "test.txt"), []byte("sub2 test"), 0o644)
 	if err != nil {
 		t.Fatal(err)
 	}

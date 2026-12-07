@@ -3,7 +3,7 @@ package core
 import (
 	"bytes"
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"log"
@@ -14,15 +14,15 @@ import (
 
 	validation "github.com/go-ozzo/ozzo-validation/v4"
 	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/core/validators"
-	"github.com/pocketbase/pocketbase/tools/dbutils"
-	"github.com/pocketbase/pocketbase/tools/filesystem"
-	"github.com/pocketbase/pocketbase/tools/hook"
-	"github.com/pocketbase/pocketbase/tools/inflector"
-	"github.com/pocketbase/pocketbase/tools/list"
-	"github.com/pocketbase/pocketbase/tools/store"
-	"github.com/pocketbase/pocketbase/tools/types"
 	"github.com/spf13/cast"
+	"github.com/zeiss/moonbase/core/validators"
+	"github.com/zeiss/moonbase/tools/dbutils"
+	"github.com/zeiss/moonbase/tools/filesystem"
+	"github.com/zeiss/moonbase/tools/hook"
+	"github.com/zeiss/moonbase/tools/inflector"
+	"github.com/zeiss/moonbase/tools/list"
+	"github.com/zeiss/moonbase/tools/store"
+	"github.com/zeiss/moonbase/tools/types"
 )
 
 // used as a workaround by some fields for persisting local state between various events
@@ -1530,16 +1530,6 @@ func cascadeRecordDelete(app App, mainRecord *Record, refs map[*Collection][]Fie
 			if opt, ok := field.(MultiValuer); !ok || !opt.IsMultiple() {
 				query.AndWhere(dbx.HashExp{prefixedFieldName: mainRecord.Id})
 			} else {
-				/* SQLite:
-				query.AndWhere(dbx.Exists(dbx.NewExp(fmt.Sprintf(
-					`SELECT 1 FROM json_each(CASE WHEN json_valid([[%s]]) THEN [[%s]] ELSE json_array([[%s]]) END) {{__je__}} WHERE [[__je__.value]]={:jevalue}`,
-					prefixedFieldName, prefixedFieldName, prefixedFieldName,
-				), dbx.Params{
-					"jevalue": mainRecord.Id,
-				})))
-				*/
-				// `SELECT 1 FROM %s {{__je__}} WHERE [[__je__.value]]::text={:jevalue}`,
-				// PostgreSQL:
 				query.AndWhere(dbutils.JsonArrayExistsStr(prefixedFieldName, mainRecord.Id))
 			}
 

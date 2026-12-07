@@ -4,8 +4,8 @@ import (
 	"context"
 
 	validation "github.com/go-ozzo/ozzo-validation/v4"
-	"github.com/pocketbase/pocketbase/core/validators"
-	"github.com/pocketbase/pocketbase/tools/types"
+	"github.com/zeiss/moonbase/core/validators"
+	"github.com/zeiss/moonbase/tools/types"
 )
 
 func init() {
@@ -16,9 +16,7 @@ func init() {
 
 const FieldTypeGeoPoint = "geoPoint"
 
-var (
-	_ Field = (*GeoPointField)(nil)
-)
+var _ Field = (*GeoPointField)(nil)
 
 // GeoPointField defines "geoPoint" type field for storing latitude and longitude GPS coordinates.
 //

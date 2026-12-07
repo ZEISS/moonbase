@@ -10,11 +10,11 @@ import (
 	"strings"
 
 	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/tools/dbutils"
-	"github.com/pocketbase/pocketbase/tools/inflector"
-	"github.com/pocketbase/pocketbase/tools/security"
-	"github.com/pocketbase/pocketbase/tools/sort"
-	"github.com/pocketbase/pocketbase/tools/tokenizer"
+	"github.com/zeiss/moonbase/tools/dbutils"
+	"github.com/zeiss/moonbase/tools/inflector"
+	"github.com/zeiss/moonbase/tools/security"
+	"github.com/zeiss/moonbase/tools/sort"
+	"github.com/zeiss/moonbase/tools/tokenizer"
 )
 
 // DeleteView drops the specified view name.
@@ -44,16 +44,6 @@ func (app *BaseApp) DeleteView(name string) error {
 // 4. [onCollectionDeleteExecute] -> [resaveViewsWithChangedFields] -> [saveViewCollection] -> app.SaveView()
 func (app *BaseApp) SaveView(name string, selectQuery string) error {
 	return app.RunInTransaction(func(txApp App) error {
-		// PostgreSQL:
-		// Get dependent views before dropping the view and its dependencies.
-		// Note:
-		// 1. Calling `txApp.DeleteView()` will not only drop current view, but also all the dependent views.
-		// 2. Why do we need to drop all dependent views in PostgreSQL? Because we need to update the view,
-		//    although there is a `CREATE OR REPLACE VIEW` statement, but it forbids us to remove any column
-		//    from the view. So we need to drop the view. And we we drop the view, we also need to drop all
-		//    the dependent views otherwise PostgreSQL will throw an error.
-		// 3. By calling `findDependentViews()` before dropping the view, we can get all the dependent views
-		//    and recreate them after the current view is recreated.
 		dependentViews, err := findDependentViews(txApp, name)
 		if err != nil {
 			return err
@@ -253,17 +243,10 @@ func defaultViewField(name string) Field {
 	}
 }
 
-/* SQLite:
-var castRegex = regexp.MustCompile(`(?is)^cast\s*\(.*\s+as\s+(\w+)\s*\)$`)
-*/
-// PostgreSQL:
-// castRegex extracts casted type from an column expression.
-// It supports both the standard `CAST(...AS...)` and the PostgreSQL specific `::` syntax.
-// eg:
-// 1. (SELECT MAX(id)::TEXT FROM table)::INTEGER  -->  INTEGER
-// 2. CAST(123 AS TEXT) --> TEXT
-var castRegex = regexp.MustCompile(`(?is)^cast\s*\([\s\S]*\s+as\s+(\w+)\s*\)$`)
-var castRegex2 = regexp.MustCompile(`(?is)^[\s\S]*::(\w+)\s*$`)
+var (
+	castRegex  = regexp.MustCompile(`(?is)^cast\s*\([\s\S]*\s+as\s+(\w+)\s*\)$`)
+	castRegex2 = regexp.MustCompile(`(?is)^[\s\S]*::(\w+)\s*$`)
+)
 
 func parseQueryToFields(app App, selectQuery string) (map[string]*queryField, error) {
 	p := new(identifiersParser)
@@ -319,11 +302,6 @@ func parseQueryToFields(app App, selectQuery string) (map[string]*queryField, er
 		// numeric casts
 		if len(castMatch) == 2 {
 			switch castMatch[1] {
-			/* SQLite:
-			case "real", "integer", "int", "decimal", "numeric":
-			*/
-			// PostgreSQL:
-			// Note: PostgreSQL's `double precision` is not supported here because it contains whitespace and won't be catched by the regex. Use `numeric` instead.
 			case "real", "integer", "int", "smallint", "bigint", "decimal", "numeric", "serial", "smallserial", "bigserial", "double":
 				result[col.alias] = &queryField{
 					field: &NumberField{
@@ -629,40 +607,6 @@ func extractIdentifiers(rawExpression string) ([]identifier, error) {
 	return result, nil
 }
 
-// SQLite:
-func identifierFromParts_sqlite(parts []string) (identifier, error) {
-	var result identifier
-
-	switch len(parts) {
-	case 3:
-		if !strings.EqualFold(parts[1], "as") {
-			return result, fmt.Errorf(`invalid identifier part - expected "as", got %v`, parts[1])
-		}
-
-		result.original = parts[0]
-		result.alias = parts[2]
-	case 2:
-		result.original = parts[0]
-		result.alias = parts[1]
-	case 1:
-		subParts := strings.Split(parts[0], ".")
-		result.original = parts[0]
-		result.alias = subParts[len(subParts)-1]
-	default:
-		return result, fmt.Errorf(`invalid identifier parts %v`, parts)
-	}
-
-	result.original = trimRawIdentifier(result.original)
-
-	// we trim the single quote even though it is not a valid column quote character
-	// because SQLite allows it if the context expects an identifier and not string literal
-	// (https://www.sqlite.org/lang_keywords.html)
-	result.alias = trimRawIdentifier(result.alias, "'")
-
-	return result, nil
-}
-
-// PostgreSQL:
 func identifierFromParts(parts []string) (identifier, error) {
 	if len(parts) == 1 {
 		// eg: `id`, `table_1.id`

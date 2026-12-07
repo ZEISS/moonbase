@@ -8,7 +8,7 @@ package ghupdate
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"io"
@@ -21,10 +21,10 @@ import (
 	"strings"
 
 	"github.com/fatih/color"
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tools/archive"
-	"github.com/pocketbase/pocketbase/tools/osutils"
 	"github.com/spf13/cobra"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tools/archive"
+	"github.com/zeiss/moonbase/tools/osutils"
 )
 
 // HttpClient is a base HTTP client interface (usually used for test purposes).

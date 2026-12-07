@@ -1,10 +1,8 @@
 package core
 
-import "github.com/pocketbase/pocketbase/tools/types"
+import "github.com/zeiss/moonbase/tools/types"
 
-var (
-	_ Model = (*Log)(nil)
-)
+var _ Model = (*Log)(nil)
 
 const LogsTableName = "_logs"
 

@@ -5,7 +5,7 @@ import (
 	"time"
 
 	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/tools/types"
+	"github.com/zeiss/moonbase/tools/types"
 )
 
 // FindAllOTPsByRecord returns all OTP models linked to the provided auth record.
@@ -19,7 +19,6 @@ func (app *BaseApp) FindAllOTPsByRecord(authRecord *Record) ([]*OTP, error) {
 		}).
 		OrderBy("created DESC").
 		All(&result)
-
 	if err != nil {
 		return nil, err
 	}
@@ -35,7 +34,6 @@ func (app *BaseApp) FindAllOTPsByCollection(collection *Collection) ([]*OTP, err
 		AndWhere(dbx.HashExp{"collectionRef": collection.Id}).
 		OrderBy("created DESC").
 		All(&result)
-
 	if err != nil {
 		return nil, err
 	}
@@ -51,7 +49,6 @@ func (app *BaseApp) FindOTPById(id string) (*OTP, error) {
 		AndWhere(dbx.HashExp{"id": id}).
 		Limit(1).
 		One(result)
-
 	if err != nil {
 		return nil, err
 	}

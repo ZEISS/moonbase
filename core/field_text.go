@@ -11,9 +11,9 @@ import (
 	validation "github.com/go-ozzo/ozzo-validation/v4"
 	"github.com/google/uuid"
 	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/core/validators"
-	"github.com/pocketbase/pocketbase/tools/security"
 	"github.com/spf13/cast"
+	"github.com/zeiss/moonbase/core/validators"
+	"github.com/zeiss/moonbase/tools/security"
 )
 
 func init() {
@@ -161,10 +161,6 @@ func (f *TextField) ColumnType(app App) string {
 		// note: the default is just a last resort fallback to avoid empty
 		// string values in case the record was inserted with raw sql and
 		// it is not actually used when operating with the db abstraction
-		/* SQLite:
-		return "TEXT PRIMARY KEY DEFAULT ('r'||lower(hex(randomblob(7)))) NOT NULL"
-		*/
-		// PostgreSQL:
 		if f.Pattern == security.PredefinedAutoGeneratePattern_uuidv7 {
 			return "UUID PRIMARY KEY DEFAULT uuid_generate_v7() NOT NULL"
 		}

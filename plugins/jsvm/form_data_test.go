@@ -2,12 +2,12 @@ package jsvm
 
 import (
 	"bytes"
-	"encoding/json"
+	"encoding/json/v2"
 	"strings"
 	"testing"
 
-	"github.com/pocketbase/pocketbase/tools/filesystem"
-	"github.com/pocketbase/pocketbase/tools/list"
+	"github.com/zeiss/moonbase/tools/filesystem"
+	"github.com/zeiss/moonbase/tools/list"
 )
 
 func TestFormDataAppendAndSet(t *testing.T) {

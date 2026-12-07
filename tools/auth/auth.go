@@ -2,11 +2,11 @@ package auth
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"net/http"
 
-	"github.com/pocketbase/pocketbase/tools/types"
+	"github.com/zeiss/moonbase/tools/types"
 	"golang.org/x/oauth2"
 )
 
@@ -20,7 +20,7 @@ var Providers = map[string]ProviderFactoryFunc{}
 
 // Some platforms use two different ClientID/ClientSecret pairs for native sign-in and Web sign-in flows.
 // Known platforms are: Apple
-// See: https://github.com/pocketbase/pocketbase/issues/6151
+// See: https://github.com/zeiss/moonbase/issues/6151
 //
 // Two providers are equivalent only if:
 // 1. They are from same platform (Such as Apple)

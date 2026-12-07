@@ -8,8 +8,8 @@ import (
 	"strings"
 
 	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/tools/dbutils"
-	"github.com/pocketbase/pocketbase/tools/list"
+	"github.com/zeiss/moonbase/tools/dbutils"
+	"github.com/zeiss/moonbase/tools/list"
 )
 
 // ExpandFetchFunc defines the function that is used to fetch the expanded relation records.
@@ -109,11 +109,6 @@ func (app *BaseApp) expandRecords(records []*Record, expandPath string, fetchFun
 
 			if indirectRelField.IsMultiple() {
 				q.AndWhere(dbx.Exists(dbx.NewExp(fmt.Sprintf(
-					/* SQLite:
-					"SELECT 1 FROM %s je WHERE je.value = {:id}",
-					*/
-					// PostgreSQL:
-					// Note: manual type casting JSONStringValue to String in PostgreSQL.
 					"SELECT 1 FROM %s je WHERE je.value = {:id}::text",
 					dbutils.JSONEach(indirectRelField.Name),
 				))))

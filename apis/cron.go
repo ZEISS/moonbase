@@ -5,10 +5,10 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tools/cron"
-	"github.com/pocketbase/pocketbase/tools/router"
-	"github.com/pocketbase/pocketbase/tools/routine"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tools/cron"
+	"github.com/zeiss/moonbase/tools/router"
+	"github.com/zeiss/moonbase/tools/routine"
 )
 
 // bindCronApi registers the crons api endpoint.

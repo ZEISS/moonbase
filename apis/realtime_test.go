@@ -2,7 +2,7 @@ package apis_test
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"net/http"
@@ -13,11 +13,11 @@ import (
 	"time"
 
 	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/apis"
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tests"
-	"github.com/pocketbase/pocketbase/tools/subscriptions"
-	"github.com/pocketbase/pocketbase/tools/types"
+	"github.com/zeiss/moonbase/apis"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tests"
+	"github.com/zeiss/moonbase/tools/subscriptions"
+	"github.com/zeiss/moonbase/tools/types"
 )
 
 func TestRealtimeConnect(t *testing.T) {
@@ -538,7 +538,6 @@ func findCustomUserByEmail(app core.App, email string) (*CustomUser, error) {
 		AndWhere(dbx.HashExp{"email": email}).
 		Limit(1).
 		One(model)
-
 	if err != nil {
 		return nil, err
 	}
@@ -644,12 +643,7 @@ var _ core.Model = (*CustomModelResolve)(nil)
 type CustomModelResolve struct {
 	core.BaseModel
 	tableName string
-
-	/* SQLite:
-	Created string `db:"created"`
-	*/
-	// PostgreSQL:
-	Created time.Time `db:"created"`
+	Created   time.Time `db:"created"`
 }
 
 func (m *CustomModelResolve) TableName() string {
@@ -817,7 +811,7 @@ func TestRealtimeRecordResolve(t *testing.T) {
 
 			var wg sync.WaitGroup
 
-			var notifications = map[string][]string{}
+			notifications := map[string][]string{}
 
 			var mu sync.Mutex
 			notify := func(clientId string, eventData []byte) {

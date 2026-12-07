@@ -3,18 +3,18 @@ package core_test
 import (
 	"bytes"
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"slices"
 	"strings"
 	"testing"
 
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tests"
-	"github.com/pocketbase/pocketbase/tools/filesystem"
-	"github.com/pocketbase/pocketbase/tools/list"
-	"github.com/pocketbase/pocketbase/tools/types"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tests"
+	"github.com/zeiss/moonbase/tools/filesystem"
+	"github.com/zeiss/moonbase/tools/list"
+	"github.com/zeiss/moonbase/tools/types"
 )
 
 func TestFileFieldBaseMethods(t *testing.T) {
@@ -43,10 +43,6 @@ func TestFileFieldColumnType(t *testing.T) {
 		{
 			"multiple",
 			&core.FileField{MaxSelect: 2},
-			/* SQLite:
-			"JSON DEFAULT '[]' NOT NULL",
-			*/
-			// PostgreSQL:
 			"JSONB DEFAULT '[]' NOT NULL",
 		},
 	}

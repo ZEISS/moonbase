@@ -1,12 +1,12 @@
 package list
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"regexp"
 	"strings"
 
-	"github.com/pocketbase/pocketbase/tools/store"
 	"github.com/spf13/cast"
+	"github.com/zeiss/moonbase/tools/store"
 )
 
 var cachedPatterns = store.New[string, *regexp.Regexp](nil)
@@ -14,7 +14,7 @@ var cachedPatterns = store.New[string, *regexp.Regexp](nil)
 // SubtractSlice returns a new slice with only the "base" elements
 // that don't exist in "subtract".
 func SubtractSlice[T comparable](base []T, subtract []T) []T {
-	var result = make([]T, 0, len(base))
+	result := make([]T, 0, len(base))
 
 	for _, b := range base {
 		if !ExistInSlice(b, subtract) {

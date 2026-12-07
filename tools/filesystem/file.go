@@ -14,8 +14,8 @@ import (
 	"strings"
 
 	"github.com/gabriel-vasile/mimetype"
-	"github.com/pocketbase/pocketbase/tools/inflector"
-	"github.com/pocketbase/pocketbase/tools/security"
+	"github.com/zeiss/moonbase/tools/inflector"
+	"github.com/zeiss/moonbase/tools/security"
 )
 
 // FileReader defines an interface for a file resource reader.
@@ -176,7 +176,7 @@ func (r *bytesReadSeekCloser) Close() error {
 
 // -------------------------------------------------------------------
 
-var _ FileReader = (openFuncAsReader)(nil)
+var _ FileReader = openFuncAsReader(nil)
 
 // openFuncAsReader defines a FileReader from a bare Open function.
 type openFuncAsReader func() (io.ReadSeekCloser, error)

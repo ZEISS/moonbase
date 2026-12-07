@@ -1,11 +1,11 @@
 package picker
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"strings"
 
-	"github.com/pocketbase/pocketbase/tools/search"
-	"github.com/pocketbase/pocketbase/tools/tokenizer"
+	"github.com/zeiss/moonbase/tools/search"
+	"github.com/zeiss/moonbase/tools/tokenizer"
 )
 
 // Pick converts data into a []any, map[string]any, etc. (using json marshal->unmarshal)

@@ -2,13 +2,13 @@ package core_test
 
 import (
 	"bytes"
-	"encoding/json"
+	"encoding/json/v2"
 	"slices"
 	"strconv"
 	"strings"
 	"testing"
 
-	"github.com/pocketbase/pocketbase/core"
+	"github.com/zeiss/moonbase/core"
 )
 
 func TestNewFieldsList(t *testing.T) {

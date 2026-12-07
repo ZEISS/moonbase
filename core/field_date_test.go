@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tests"
-	"github.com/pocketbase/pocketbase/tools/types"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tests"
+	"github.com/zeiss/moonbase/tools/types"
 )
 
 func TestDateFieldBaseMethods(t *testing.T) {
@@ -20,11 +20,6 @@ func TestDateFieldColumnType(t *testing.T) {
 	defer app.Cleanup()
 
 	f := &core.DateField{}
-
-	/* SQLite:
-	expected := "TEXT DEFAULT '' NOT NULL"
-	*/
-	// PostgreSQL:
 	expected := "TIMESTAMP"
 
 	if v := f.ColumnType(app); v != expected {

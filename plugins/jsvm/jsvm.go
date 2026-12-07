@@ -28,9 +28,9 @@ import (
 	"github.com/dop251/goja_nodejs/require"
 	"github.com/fatih/color"
 	"github.com/fsnotify/fsnotify"
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/plugins/jsvm/internal/types/generated"
-	"github.com/pocketbase/pocketbase/tools/template"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/plugins/jsvm/internal/types/generated"
+	"github.com/zeiss/moonbase/tools/template"
 )
 
 const typesFileName = "types.d.ts"
@@ -504,7 +504,7 @@ func (p *plugin) refreshTypesFile() error {
 		}
 	}
 
-	return os.WriteFile(fullPath, data, 0644)
+	return os.WriteFile(fullPath, data, 0o644)
 }
 
 // prependToEmptyFile prepends the specified text to an empty file.
@@ -514,7 +514,7 @@ func prependToEmptyFile(path, text string) error {
 	info, err := os.Stat(path)
 
 	if err == nil && info.Size() == 0 {
-		return os.WriteFile(path, []byte(text), 0644)
+		return os.WriteFile(path, []byte(text), 0o644)
 	}
 
 	return err

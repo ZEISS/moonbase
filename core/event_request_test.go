@@ -1,13 +1,13 @@
 package core_test
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"net/http"
 	"strings"
 	"testing"
 
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tests"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tests"
 )
 
 func TestEventRequestRealIP(t *testing.T) {

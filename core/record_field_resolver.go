@@ -1,7 +1,7 @@
 package core
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"slices"
@@ -9,10 +9,10 @@ import (
 	"strings"
 
 	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/tools/search"
-	"github.com/pocketbase/pocketbase/tools/security"
-	"github.com/pocketbase/pocketbase/tools/types"
 	"github.com/spf13/cast"
+	"github.com/zeiss/moonbase/tools/search"
+	"github.com/zeiss/moonbase/tools/security"
+	"github.com/zeiss/moonbase/tools/types"
 )
 
 // filter modifiers
@@ -290,13 +290,7 @@ func (r *RecordFieldResolver) resolveStaticRequestField(path ...string) (*search
 	if modifier == lowerModifier {
 		return &search.ResolverResult{
 			Identifier: "LOWER({:" + placeholder + "})",
-			/* SQLite:
-			Params:     dbx.Params{placeholder: resultVal},
-			*/
-			// PostgreSQL:
-			// `SELECT LOWER(1)` is valid in SQLite, but not in PostgreSQL
-			// so we need to explicitly cast the value to text
-			Params: dbx.Params{placeholder: cast.ToString(resultVal)},
+			Params:     dbx.Params{placeholder: cast.ToString(resultVal)},
 		}, nil
 	}
 

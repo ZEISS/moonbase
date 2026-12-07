@@ -17,25 +17,21 @@ import (
 
 	"github.com/fatih/color"
 	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/tools/cron"
-	"github.com/pocketbase/pocketbase/tools/filesystem"
-	"github.com/pocketbase/pocketbase/tools/hook"
-	"github.com/pocketbase/pocketbase/tools/logger"
-	"github.com/pocketbase/pocketbase/tools/mailer"
-	"github.com/pocketbase/pocketbase/tools/routine"
-	"github.com/pocketbase/pocketbase/tools/security"
-	"github.com/pocketbase/pocketbase/tools/store"
-	"github.com/pocketbase/pocketbase/tools/subscriptions"
-	"github.com/pocketbase/pocketbase/tools/types"
 	"github.com/spf13/cast"
+	"github.com/zeiss/moonbase/tools/cron"
+	"github.com/zeiss/moonbase/tools/filesystem"
+	"github.com/zeiss/moonbase/tools/hook"
+	"github.com/zeiss/moonbase/tools/logger"
+	"github.com/zeiss/moonbase/tools/mailer"
+	"github.com/zeiss/moonbase/tools/routine"
+	"github.com/zeiss/moonbase/tools/security"
+	"github.com/zeiss/moonbase/tools/store"
+	"github.com/zeiss/moonbase/tools/subscriptions"
+	"github.com/zeiss/moonbase/tools/types"
 	"golang.org/x/sync/semaphore"
 )
 
 const (
-	/* SQLite:
-	DefaultDataMaxOpenConns int           = 120
-	*/
-	// PostgreSQL:
 	// Note: the default server side max connections limit in PostgreSQL is 100.
 	// Now: 20 Aux connections + 70 Data connections = 90 total connections.
 	// Leave some room for other connections (ex. pgAdmin, etc.).
@@ -244,9 +240,9 @@ func NewBaseApp(config BaseAppConfig) *BaseApp {
 }
 
 func NewBaseAppForTest(config BaseAppConfig) (*BaseApp, func()) {
-	var randomStr = security.RandomString(4)
-	var testAuxDB = "pb_test_" + randomStr + "_auxiliary_db"
-	var testDataDB = "pb_test_" + randomStr + "_data_db"
+	randomStr := security.RandomString(4)
+	testAuxDB := "pb_test_" + randomStr + "_auxiliary_db"
+	testDataDB := "pb_test_" + randomStr + "_data_db"
 
 	exec.Command("sh", "-c", "PGPASSWORD=pass dropdb -h localhost -p 5432 -U user "+testAuxDB).Run()
 	exec.Command("sh", "-c", "PGPASSWORD=pass dropdb -h localhost -p 5432 -U user "+testDataDB).Run()
@@ -1234,19 +1230,6 @@ func (app *BaseApp) initDataDB() error {
 	concurrentDB.DB().SetMaxOpenConns(app.config.DataMaxOpenConns)
 	concurrentDB.DB().SetMaxIdleConns(app.config.DataMaxIdleConns)
 	concurrentDB.DB().SetConnMaxIdleTime(3 * time.Minute)
-
-	/* SQLite:
-	nonconcurrentDB, err := app.config.DBConnect(app.config.PostgresDataDB)
-	if err != nil {
-		return err
-	}
-	nonconcurrentDB.DB().SetMaxOpenConns(1)
-	nonconcurrentDB.DB().SetMaxIdleConns(1)
-	nonconcurrentDB.DB().SetConnMaxIdleTime(3 * time.Minute)
-	*/
-	// PostgreSQL:
-	// Note: SQLite does not allow multiple write connections at the same time.
-	// But PostgreSQL allows. So there is no need to seperate the connections.
 	nonconcurrentDB := concurrentDB
 
 	if app.IsDev() {
@@ -1274,21 +1257,6 @@ func (app *BaseApp) initDataDB() error {
 	return nil
 }
 
-/* SQLite:
-var sqlLogReplacements = []struct {
-	pattern     *regexp.Regexp
-	replacement string
-}{
-	{regexp.MustCompile(`\[\[([^\[\]\{\}\.]+)\.([^\[\]\{\}\.]+)\]\]`), "`$1`.`$2`"},
-	{regexp.MustCompile(`\{\{([^\[\]\{\}\.]+)\.([^\[\]\{\}\.]+)\}\}`), "`$1`.`$2`"},
-	{regexp.MustCompile(`([^'"])?\{\{`), "$1`"},
-	{regexp.MustCompile(`\}\}([^'"])?`), "`$1"},
-	{regexp.MustCompile(`([^'"])?\[\[`), "$1`"},
-	{regexp.MustCompile(`\]\]([^'"])?`), "`$1"},
-	{regexp.MustCompile(`<nil>`), "NULL"},
-}
-*/
-// PostgreSQL:
 var sqlLogReplacements = []struct {
 	pattern     *regexp.Regexp
 	replacement string
@@ -1315,7 +1283,7 @@ func normalizeSQLLog(sql string) string {
 
 func (app *BaseApp) initAuxDB() error {
 	// note: renamed to "auxiliary" because "aux" is a reserved Windows filename
-	// (see https://github.com/pocketbase/pocketbase/issues/5607)
+	// (see https://github.com/zeiss/moonbase/issues/5607)
 	concurrentDB, err := app.config.DBConnect(app.config.PostgresAuxDB)
 	if err != nil {
 		return err
@@ -1323,17 +1291,6 @@ func (app *BaseApp) initAuxDB() error {
 	concurrentDB.DB().SetMaxOpenConns(app.config.AuxMaxOpenConns)
 	concurrentDB.DB().SetMaxIdleConns(app.config.AuxMaxIdleConns)
 	concurrentDB.DB().SetConnMaxIdleTime(3 * time.Minute)
-
-	/* SQLite:
-	nonconcurrentDB, err := app.config.DBConnect(app.config.PostgresAuxDB)
-	if err != nil {
-		return err
-	}
-	nonconcurrentDB.DB().SetMaxOpenConns(1)
-	nonconcurrentDB.DB().SetMaxIdleConns(1)
-	nonconcurrentDB.DB().SetConnMaxIdleTime(3 * time.Minute)
-	*/
-	// PostgreSQL:
 	nonconcurrentDB := concurrentDB
 
 	app.auxConcurrentDB = concurrentDB
@@ -1398,7 +1355,7 @@ func (app *BaseApp) registerBaseHooks() {
 		Func: func(e *ModelEvent) error {
 			if m, ok := e.Model.(FilesManager); ok && m.BaseFilesPath() != "" && supportFiles(e.Model) {
 				// ensure that there is a trailing slash so that the list iterator could start walking from the prefix dir
-				// (https://github.com/pocketbase/pocketbase/discussions/5246#discussioncomment-10128955)
+				// (https://github.com/zeiss/moonbase/discussions/5246#discussioncomment-10128955)
 				prefix := strings.TrimRight(m.BaseFilesPath(), "/") + "/"
 
 				// note: for now assume no context cancellation

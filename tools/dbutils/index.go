@@ -4,7 +4,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/pocketbase/pocketbase/tools/tokenizer"
+	"github.com/zeiss/moonbase/tools/tokenizer"
 )
 
 var (
@@ -58,23 +58,17 @@ func (idx Index) Build() string {
 	}
 
 	if idx.SchemaName != "" {
-		// str.WriteString("`"), // SQLite
 		str.WriteString(`"`) // PostgreSQL
 		str.WriteString(idx.SchemaName)
-		// str.WriteString("`.") // SQLite
 		str.WriteString(`".`) // PostgreSQL
 	}
 
-	// str.WriteString("`") // SQLite
 	str.WriteString(`"`) // PostgreSQL
 	str.WriteString(idx.IndexName)
-	// str.WriteString("` ") // SQLite
 	str.WriteString(`" `) // PostgreSQL
 
-	// str.WriteString("ON `") // SQLite
 	str.WriteString(`ON "`) // PostgreSQL
 	str.WriteString(idx.TableName)
-	// str.WriteString("` (") // SQLite
 	str.WriteString(`" (`) // PostgreSQL
 
 	if len(idx.Columns) > 1 {
@@ -97,10 +91,8 @@ func (idx Index) Build() string {
 			str.WriteString(trimmedColName)
 		} else {
 			// regular identifier
-			// str.WriteString("`") // SQLite
 			str.WriteString(`"`) // PostgreSQL
 			str.WriteString(trimmedColName)
-			// str.WriteString("`") // SQLite
 			str.WriteString(`"`) // PostgreSQL
 		}
 

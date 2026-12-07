@@ -1,13 +1,13 @@
 package core_test
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"strings"
 	"testing"
 
 	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tests"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tests"
 )
 
 func TestImportCollections(t *testing.T) {

@@ -3,7 +3,7 @@ package jsvm
 import (
 	"bytes"
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"io"
 	"log/slog"
@@ -21,21 +21,21 @@ import (
 	validation "github.com/go-ozzo/ozzo-validation/v4"
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/apis"
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/forms"
-	"github.com/pocketbase/pocketbase/mails"
-	"github.com/pocketbase/pocketbase/tools/filesystem"
-	"github.com/pocketbase/pocketbase/tools/hook"
-	"github.com/pocketbase/pocketbase/tools/inflector"
-	"github.com/pocketbase/pocketbase/tools/mailer"
-	"github.com/pocketbase/pocketbase/tools/router"
-	"github.com/pocketbase/pocketbase/tools/security"
-	"github.com/pocketbase/pocketbase/tools/store"
-	"github.com/pocketbase/pocketbase/tools/subscriptions"
-	"github.com/pocketbase/pocketbase/tools/types"
 	"github.com/spf13/cast"
 	"github.com/spf13/cobra"
+	"github.com/zeiss/moonbase/apis"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/forms"
+	"github.com/zeiss/moonbase/mails"
+	"github.com/zeiss/moonbase/tools/filesystem"
+	"github.com/zeiss/moonbase/tools/hook"
+	"github.com/zeiss/moonbase/tools/inflector"
+	"github.com/zeiss/moonbase/tools/mailer"
+	"github.com/zeiss/moonbase/tools/router"
+	"github.com/zeiss/moonbase/tools/security"
+	"github.com/zeiss/moonbase/tools/store"
+	"github.com/zeiss/moonbase/tools/subscriptions"
+	"github.com/zeiss/moonbase/tools/types"
 )
 
 // hooksBinds adds wrapped "on*" hook methods by reflecting on core.App.
@@ -109,7 +109,6 @@ func cronBinds(app core.App, loader *goja.Runtime, executors *vmsPool) {
 				_, err := executor.RunProgram(pr)
 				return err
 			})
-
 			if err != nil {
 				app.Logger().Error(
 					"[cronAdd] failed to execute cron job",
@@ -726,7 +725,6 @@ func securityBinds(vm *goja.Runtime) {
 	obj.Set("encrypt", security.Encrypt)
 	obj.Set("decrypt", func(cipherText, key string) (string, error) {
 		result, err := security.Decrypt(cipherText, key)
-
 		if err != nil {
 			return "", err
 		}

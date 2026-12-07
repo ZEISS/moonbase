@@ -2,12 +2,12 @@ package store_test
 
 import (
 	"bytes"
-	"encoding/json"
+	"encoding/json/v2"
 	"slices"
 	"strconv"
 	"testing"
 
-	"github.com/pocketbase/pocketbase/tools/store"
+	"github.com/zeiss/moonbase/tools/store"
 )
 
 func TestNew(t *testing.T) {

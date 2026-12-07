@@ -6,16 +6,34 @@ services:
     ports:
       - "5432:5432"
     environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=password
-      - POSTGRES_DB=default
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=pass
     volumes:
       - pg-data:/var/lib/postgresql/data
+      - ./scripts/init-user.sql:/docker-entrypoint-initdb.d/init-user.sql
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      test: [ "CMD-SHELL", "pg_isready -U user" ]
       interval: 5s
       timeout: 5s
       retries: 5
 
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite
+    container_name: azurite
+    restart: unless-stopped
+    ports:
+      - "10000:10000"
+      - "10001:10001"
+      - "10002:10002"
+    volumes:
+      - azurite-data:/data
+    command: [
+      "azurite",
+      "--blobHost", "0.0.0.0",
+      "--blobPort", "10000",
+      "--skipApiVersionCheck",
+    ]
+
 volumes:
   pg-data: {}
+  azurite-data: {}

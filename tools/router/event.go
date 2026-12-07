@@ -1,7 +1,8 @@
 package router
 
 import (
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"encoding/xml"
 	"errors"
 	"io"
@@ -12,15 +13,17 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/pocketbase/pocketbase/tools/filesystem"
-	"github.com/pocketbase/pocketbase/tools/hook"
-	"github.com/pocketbase/pocketbase/tools/picker"
-	"github.com/pocketbase/pocketbase/tools/store"
+	"github.com/zeiss/moonbase/tools/filesystem"
+	"github.com/zeiss/moonbase/tools/hook"
+	"github.com/zeiss/moonbase/tools/picker"
+	"github.com/zeiss/moonbase/tools/store"
 )
 
-var ErrUnsupportedContentType = NewBadRequestError("Unsupported Content-Type", nil)
-var ErrInvalidRedirectStatusCode = NewInternalServerError("Invalid redirect status code", nil)
-var ErrFileNotFound = NewNotFoundError("File not found", nil)
+var (
+	ErrUnsupportedContentType    = NewBadRequestError("Unsupported Content-Type", nil)
+	ErrInvalidRedirectStatusCode = NewInternalServerError("Invalid redirect status code", nil)
+	ErrFileNotFound              = NewNotFoundError("File not found", nil)
+)
 
 const IndexPage = "index.html"
 
@@ -59,6 +62,11 @@ func (e *Event) Written() bool {
 func (e *Event) Status() int {
 	status, _ := getStatus(e.Response)
 	return status
+}
+
+// HostName returns the hostname of the current request.
+func (e *Event) HostName() string {
+	return e.Request.Host
 }
 
 // Flush flushes buffered data to the current response.
@@ -192,7 +200,7 @@ func (e *Event) JSON(status int, data any) error {
 
 	// error response or no fields to pick
 	if rawFields == "" || status < 200 || status > 299 {
-		return json.NewEncoder(e.Response).Encode(data)
+		return json.MarshalWrite(e.Response, data)
 	}
 
 	// pick only the requested fields
@@ -201,7 +209,7 @@ func (e *Event) JSON(status int, data any) error {
 		return err
 	}
 
-	return json.NewEncoder(e.Response).Encode(modified)
+	return json.MarshalWrite(e.Response, modified)
 }
 
 // XML writes an XML response.
@@ -359,8 +367,12 @@ func (e *Event) BindBody(dst any) error {
 	contentType := e.Request.Header.Get(headerContentType)
 
 	if strings.HasPrefix(contentType, "application/json") {
-		dec := json.NewDecoder(e.Request.Body)
-		err := dec.Decode(dst)
+		dec := jsontext.NewDecoder(e.Request.Body)
+		err := json.UnmarshalDecode(dec, dst,
+			// minimize breaking changes with earlier version
+			// @todo remove with the "Stage 2" refactoring
+			json.MatchCaseInsensitiveNames(true),
+		)
 		if err == nil {
 			// manually call Reread because single call of json.Decoder.Decode()
 			// doesn't ensure that the entire body is a valid json string

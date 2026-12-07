@@ -1,11 +1,11 @@
 package s3_test
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"encoding/xml"
 	"testing"
 
-	"github.com/pocketbase/pocketbase/tools/filesystem/internal/s3blob/s3"
+	"github.com/zeiss/moonbase/tools/filesystem/internal/s3blob/s3"
 )
 
 func TestResponseErrorSerialization(t *testing.T) {

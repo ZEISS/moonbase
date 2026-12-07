@@ -7,8 +7,8 @@ import (
 
 	validation "github.com/go-ozzo/ozzo-validation/v4"
 	"github.com/go-ozzo/ozzo-validation/v4/is"
-	"github.com/pocketbase/pocketbase/core/validators"
 	"github.com/spf13/cast"
+	"github.com/zeiss/moonbase/core/validators"
 )
 
 func init() {

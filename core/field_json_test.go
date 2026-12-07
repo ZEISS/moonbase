@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tests"
-	"github.com/pocketbase/pocketbase/tools/search"
-	"github.com/pocketbase/pocketbase/tools/types"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tests"
+	"github.com/zeiss/moonbase/tools/search"
+	"github.com/zeiss/moonbase/tools/types"
 )
 
 func TestJSONFieldBaseMethods(t *testing.T) {
@@ -22,11 +22,6 @@ func TestJSONFieldColumnType(t *testing.T) {
 	defer app.Cleanup()
 
 	f := &core.JSONField{}
-
-	/* SQLite:
-	expected := "JSON DEFAULT NULL"
-	*/
-	// PostgreSQL:
 	expected := "JSONB DEFAULT NULL"
 
 	if v := f.ColumnType(app); v != expected {

@@ -1,7 +1,7 @@
 package store
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"sync"
 )
 
@@ -113,7 +113,7 @@ func (s *Store[K, T]) GetAll() map[K]T {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 
-	var clone = make(map[K]T, len(s.data))
+	clone := make(map[K]T, len(s.data))
 
 	for k, v := range s.data {
 		clone[k] = v
@@ -127,7 +127,7 @@ func (s *Store[K, T]) Values() []T {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 
-	var values = make([]T, 0, len(s.data))
+	values := make([]T, 0, len(s.data))
 
 	for _, v := range s.data {
 		values = append(values, v)

@@ -16,7 +16,6 @@ func (app *BaseApp) FindAllExternalAuthsByRecord(authRecord *Record) ([]*Externa
 		}).
 		OrderBy("created DESC").
 		All(&auths)
-
 	if err != nil {
 		return nil, err
 	}
@@ -33,7 +32,6 @@ func (app *BaseApp) FindAllExternalAuthsByCollection(collection *Collection) ([]
 		AndWhere(dbx.HashExp{"collectionRef": collection.Id}).
 		OrderBy("created DESC").
 		All(&auths)
-
 	if err != nil {
 		return nil, err
 	}
@@ -52,7 +50,6 @@ func (app *BaseApp) FindFirstExternalAuthByExpr(expr dbx.Expression) (*ExternalA
 		OrderBy("created DESC").
 		Limit(1).
 		One(model)
-
 	if err != nil {
 		return nil, err
 	}

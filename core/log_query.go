@@ -4,7 +4,7 @@ import (
 	"time"
 
 	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/tools/types"
+	"github.com/zeiss/moonbase/tools/types"
 )
 
 // LogQuery returns a new Log select query.
@@ -20,7 +20,6 @@ func (app *BaseApp) FindLogById(id string) (*Log, error) {
 		AndWhere(dbx.HashExp{"id": id}).
 		Limit(1).
 		One(model)
-
 	if err != nil {
 		return nil, err
 	}
@@ -39,10 +38,6 @@ func (app *BaseApp) LogsStats(expr dbx.Expression) ([]*LogsStatsItem, error) {
 	result := []*LogsStatsItem{}
 
 	query := app.LogQuery().
-		/* SQLite:
-		Select("count(id) as total", "strftime('%Y-%m-%d %H:00:00', created) as date").
-		*/
-		// PostgreSQL:
 		Select("count(id) as total", "date_trunc('hour', created) as date").
 		GroupBy("date").
 		OrderBy("date ASC")

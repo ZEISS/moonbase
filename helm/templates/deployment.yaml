@@ -1,0 +1,135 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "moonbase.fullname" . }}
+  labels:
+    {{- include "moonbase.labels" . | nindent 4 }}
+  {{- with .Values.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  {{- if not .Values.autoscaling.enabled }}
+  replicas: {{ .Values.replicaCount}}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "moonbase.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      annotations:
+      {{- with .Values.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      labels:
+        {{- include "moonbase.selectorLabels" . | nindent 8 }}
+    spec:
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      serviceAccountName: {{ include "moonbase.serviceAccountName" . }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      {{ if or (and .Values.database.applyMigrations .Values.database.waitForMigrations) .Values.extraInitContainers }}
+      initContainers:
+        {{- with .Values.extraInitContainers }}
+          {{- toYaml . | nindent 8 }}
+        {{- end }}
+      {{- end }}
+      containers:
+        - name: {{ .Chart.Name }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args: []
+          ports:
+
+            - name: http
+              containerPort: {{ (split ":" .Values.http.addr)._1 }}
+              protocol: TCP
+
+          env:
+
+            {{- with .Values.config }}
+            {{- with .postgres }}
+            {{- if .url }}
+            - name: POSTGRES_URL
+              value: {{ .url | quote }}
+            {{- end }}
+            {{- if .dbName }}
+            - name: POSTGRES_DATA_DB
+              value: {{ .dbName | quote }}
+            {{- end }}
+            {{- if .auxDbName }}
+            - name: POSTGRES_AUX_DB
+              value: {{ .auxDbName | quote }}
+            {{- end }}
+            {{- end }}
+            {{- if .dataDir }}
+            - name: PB_DATA_DIR
+              value: {{ .dataDir | quote }}
+            {{- end }}
+            {{- if .publicDir }}
+            - name: PB_PUBLIC_DIR
+              value: {{ .publicDir | quote }}
+            {{- end }}
+            {{- if .hooksDir }}
+            - name: PB_HOOKS_DIR
+              value: {{ .hooksDir | quote }}
+            {{- end }}
+            {{- if hasKey . "realtimeBridge" }}
+            - name: PB_REALTIME_BRIDGE
+              value: {{ .realtimeBridge | quote }}
+            {{- end }}
+            {{- if .httpAddr }}
+            - name: PB_HTTP_ADDR
+              value: {{ .httpAddr | quote }}
+            {{- end }}
+            {{- if .httpsAddr }}
+            - name: PB_HTTPS_ADDR
+              value: {{ .httpsAddr | quote }}
+            {{- end }}
+            {{- if .pathPrefix }}
+            - name: PB_PATH_PREFIX
+              value: {{ .pathPrefix | quote }}
+            {{- end }}
+            {{- if .allowedOrigins }}
+            - name: PB_ALLOWED_ORIGINS
+              value: {{ .allowedOrigins | quote }}
+            {{- end }}
+            {{- end }}
+
+            {{- with .Values.extraEnvVars }}
+              {{- toYaml . | nindent 12 }}
+            {{- end }}
+
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+
+          {{- with .Values.extraVolumeMounts }}
+          volumeMounts:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+
+        {{- if .Values.sidecars }}
+        {{- include "common.tplvalues.render" ( dict "value" .Values.sidecars "context" $) | nindent 8 }}
+        {{- end }}
+
+      {{- with .Values.extraVolumes }}
+      volumes:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}

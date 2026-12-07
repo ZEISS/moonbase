@@ -7,8 +7,8 @@ import (
 	"strings"
 
 	validation "github.com/go-ozzo/ozzo-validation/v4"
-	"github.com/pocketbase/pocketbase/core/validators"
-	"github.com/pocketbase/pocketbase/tools/list"
+	"github.com/zeiss/moonbase/core/validators"
+	"github.com/zeiss/moonbase/tools/list"
 )
 
 var fieldNameRegex = regexp.MustCompile(`^\w+$`)
@@ -207,9 +207,6 @@ func DefaultFieldIdValidationRule(value any) error {
 
 // exclude special filter and system literals
 var excludeNames = append([]any{
-	/* SQLite:
-	"null", "true", "false", "_rowid_",
-	*/
 	"null", "true", "false", "ctid",
 }, list.ToInterfaceSlice(SystemDynamicFieldNames)...)
 

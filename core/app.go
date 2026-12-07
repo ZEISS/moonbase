@@ -9,12 +9,12 @@ import (
 	"time"
 
 	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/tools/cron"
-	"github.com/pocketbase/pocketbase/tools/filesystem"
-	"github.com/pocketbase/pocketbase/tools/hook"
-	"github.com/pocketbase/pocketbase/tools/mailer"
-	"github.com/pocketbase/pocketbase/tools/store"
-	"github.com/pocketbase/pocketbase/tools/subscriptions"
+	"github.com/zeiss/moonbase/tools/cron"
+	"github.com/zeiss/moonbase/tools/filesystem"
+	"github.com/zeiss/moonbase/tools/hook"
+	"github.com/zeiss/moonbase/tools/mailer"
+	"github.com/zeiss/moonbase/tools/store"
+	"github.com/zeiss/moonbase/tools/subscriptions"
 )
 
 // App defines the main PocketBase app interface.
@@ -152,10 +152,6 @@ type App interface {
 	// ---------------------------------------------------------------
 
 	// DB returns the default app data.db builder instance.
-	//
-	// To minimize SQLITE_BUSY errors, it automatically routes the
-	// SELECT queries to the underlying concurrent db pool and everything else
-	// to the nonconcurrent one.
 	//
 	// For more finer control over the used connections pools you can
 	// call directly ConcurrentDB() or NonconcurrentDB().

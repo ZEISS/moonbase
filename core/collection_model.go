@@ -1,17 +1,17 @@
 package core
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"strconv"
 	"strings"
 
 	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/tools/dbutils"
-	"github.com/pocketbase/pocketbase/tools/hook"
-	"github.com/pocketbase/pocketbase/tools/security"
-	"github.com/pocketbase/pocketbase/tools/types"
 	"github.com/spf13/cast"
+	"github.com/zeiss/moonbase/tools/dbutils"
+	"github.com/zeiss/moonbase/tools/hook"
+	"github.com/zeiss/moonbase/tools/security"
+	"github.com/zeiss/moonbase/tools/types"
 )
 
 var (
@@ -521,8 +521,6 @@ func (m *Collection) unmarshalRawOptions() error {
 // For new/"blank" Collection models it replaces the model with a factory
 // instance and then unmarshal the provided data one on top of it.
 func (m *Collection) UnmarshalJSON(b []byte) error {
-	type alias *Collection
-
 	// initialize the default fields
 	// (e.g. in case the collection was NOT created using the designated factories)
 	if m.IsNew() && m.Type == "" {
@@ -539,7 +537,8 @@ func (m *Collection) UnmarshalJSON(b []byte) error {
 		*m = *blank
 	}
 
-	return json.Unmarshal(b, alias(m))
+	type alias Collection
+	return json.Unmarshal(b, (*alias)(m))
 }
 
 // MarshalJSON implements the [json.Marshaler] interface.
@@ -642,26 +641,6 @@ func (m *Collection) AddIndex(name string, unique bool, columnsExpr string, optW
 
 	var idx strings.Builder
 
-	/* SQLite:
-	idx.WriteString("CREATE ")
-	if unique {
-		idx.WriteString("UNIQUE ")
-	}
-	idx.WriteString("INDEX `")
-	idx.WriteString(name)
-	idx.WriteString("` ")
-	idx.WriteString("ON `")
-	idx.WriteString(m.Name)
-	idx.WriteString("` (")
-	idx.WriteString(columnsExpr)
-	idx.WriteString(")")
-	if optWhereExpr != "" {
-		idx.WriteString(" WHERE ")
-		idx.WriteString(optWhereExpr)
-	}
-	*/
-
-	// PostgreSQL:
 	idx.WriteString("CREATE ")
 	if unique {
 		idx.WriteString("UNIQUE ")
@@ -748,7 +727,7 @@ func onCollectionDeleteExecute(e *CollectionEvent) error {
 			for _, view := range dependentViews {
 				names = append(names, view.Name)
 			}
-			return fmt.Errorf("[%s] failed to delete due to existing view dependencies: %s. Try delete them first.", e.Collection.Name, strings.Join(names, ", "))
+			return fmt.Errorf("[%s] failed to delete due to existing view dependencies: %s. try delete them first", e.Collection.Name, strings.Join(names, ", "))
 		}
 
 		// delete the related view or records table
@@ -906,15 +885,6 @@ func onCollectionSaveExecute(e *CollectionEvent) error {
 				return err
 			}
 
-			/* SQLite:
-			// delete old renamed view
-			if oldCollection != nil {
-				if err := e.App.DeleteView(oldCollection.Name); err != nil {
-					return err
-				}
-			}
-			*/
-			// PostgreSQL:
 			// Instead of deleting the old view, we must rename it to make all the dependent views get updated
 			// automatically.
 			if oldCollection != nil && oldCollection.Name != e.Collection.Name {
@@ -1057,10 +1027,6 @@ func (c *Collection) initTokenKeyField() {
 	// ensure that there is a unique index for the field
 	if _, ok := dbutils.FindSingleColumnUniqueIndex(c.Indexes, FieldNameTokenKey); !ok {
 		c.Indexes = append(c.Indexes, fmt.Sprintf(
-			/* SQLite:
-			"CREATE UNIQUE INDEX `%s` ON `%s` (`%s`)",
-			*/
-			// PostgreSQL:
 			`CREATE UNIQUE INDEX "%s" ON "%s" ("%s")`,
 			c.fieldIndexName(FieldNameTokenKey),
 			c.Name,
@@ -1087,10 +1053,6 @@ func (c *Collection) initEmailField() {
 	// ensure that there is a unique index for the email field
 	if _, ok := dbutils.FindSingleColumnUniqueIndex(c.Indexes, FieldNameEmail); !ok {
 		c.Indexes = append(c.Indexes, fmt.Sprintf(
-			/* SQLite:
-			"CREATE UNIQUE INDEX `%s` ON `%s` (`%s`) WHERE `%s` != ''",
-			*/
-			// PostgreSQL:
 			`CREATE UNIQUE INDEX "%s" ON "%s" ("%s") WHERE "%s" != ''`,
 			c.fieldIndexName(FieldNameEmail),
 			c.Name,

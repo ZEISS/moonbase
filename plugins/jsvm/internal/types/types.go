@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/plugins/jsvm"
-	"github.com/pocketbase/pocketbase/tools/list"
 	"github.com/pocketbase/tygoja"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/plugins/jsvm"
+	"github.com/zeiss/moonbase/tools/list"
 )
 
 const heading = `
@@ -1230,19 +1230,19 @@ func main() {
 
 	gen := tygoja.New(tygoja.Config{
 		Packages: map[string][]string{
-			"github.com/go-ozzo/ozzo-validation/v4":             {"Error"},
-			"github.com/pocketbase/dbx":                         {"*"},
-			"github.com/pocketbase/pocketbase/tools/security":   {"*"},
-			"github.com/pocketbase/pocketbase/tools/filesystem": {"*"},
-			"github.com/pocketbase/pocketbase/tools/template":   {"*"},
-			"github.com/pocketbase/pocketbase/mails":            {"*"},
-			"github.com/pocketbase/pocketbase/apis":             {"*"},
-			"github.com/pocketbase/pocketbase/core":             {"*"},
-			"github.com/pocketbase/pocketbase/forms":            {"*"},
-			"github.com/pocketbase/pocketbase":                  {"*"},
-			"path/filepath":                                     {"*"},
-			"os":                                                {"*"},
-			"os/exec":                                           {"Command"},
+			"github.com/go-ozzo/ozzo-validation/v4":      {"Error"},
+			"github.com/pocketbase/dbx":                  {"*"},
+			"github.com/zeiss/moonbase/tools/security":   {"*"},
+			"github.com/zeiss/moonbase/tools/filesystem": {"*"},
+			"github.com/zeiss/moonbase/tools/template":   {"*"},
+			"github.com/zeiss/moonbase/mails":            {"*"},
+			"github.com/zeiss/moonbase/apis":             {"*"},
+			"github.com/zeiss/moonbase/core":             {"*"},
+			"github.com/zeiss/moonbase/forms":            {"*"},
+			"github.com/zeiss/moonbase":                  {"*"},
+			"path/filepath":                              {"*"},
+			"os":                                         {"*"},
+			"os/exec":                                    {"Command"},
 		},
 		FieldNameFormatter: func(s string) string {
 			return mapper.FieldName(nil, reflect.StructField{Name: s})
@@ -1296,7 +1296,7 @@ func main() {
 	parentDir := filepath.Dir(filename)
 	typesFile := filepath.Join(parentDir, "generated", "types.d.ts")
 
-	if err := os.WriteFile(typesFile, []byte(result), 0644); err != nil {
+	if err := os.WriteFile(typesFile, []byte(result), 0o644); err != nil {
 		log.Fatal(err)
 	}
 }

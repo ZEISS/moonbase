@@ -12,10 +12,10 @@ import (
 	_ "unsafe"
 
 	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tests"
-	"github.com/pocketbase/pocketbase/tools/logger"
-	"github.com/pocketbase/pocketbase/tools/mailer"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tests"
+	"github.com/zeiss/moonbase/tools/logger"
+	"github.com/zeiss/moonbase/tools/mailer"
 )
 
 func TestNewBaseApp(t *testing.T) {
@@ -467,14 +467,6 @@ func TestBaseAppDBDualBuilder(t *testing.T) {
 
 	allTests := append(regularTests, txTests...)
 	for _, item := range allTests {
-		/* SQLite:
-		if item.isConcurrent {
-		*/
-		// PostgreSQL:
-		// Note:
-		// In SQLite, we have to seperate concurrent and nonconcurrent queries because
-		// SQLite does not allow connurrent write operations.
-		// But in PostgreSQL allows concurrent write operations.
 		if 1 == -1 {
 			if !slices.Contains(concurrentQueries, item.query) {
 				t.Fatalf("Expected concurrent query\n%q\ngot\nconcurrent:%v\nnonconcurrent:%v", item.query, concurrentQueries, nonconcurrentQueries)
@@ -551,14 +543,6 @@ func TestBaseAppAuxDBDualBuilder(t *testing.T) {
 
 	allTests := append(regularTests, txTests...)
 	for _, item := range allTests {
-		/* SQLite:
-		if item.isConcurrent {
-		*/
-		// PostgreSQL:
-		// Note:
-		// In SQLite, we have to seperate concurrent and nonconcurrent queries because
-		// SQLite does not allow connurrent write operations.
-		// But in PostgreSQL allows concurrent write operations.
 		if 1 == -1 {
 			if !slices.Contains(concurrentQueries, item.query) {
 				t.Fatalf("Expected concurrent query\n%q\ngot\nconcurrent:%v\nnonconcurrent:%v", item.query, concurrentQueries, nonconcurrentQueries)
@@ -581,7 +565,7 @@ func TestBaseAppTriggerOnTerminate(t *testing.T) {
 	event.App = app
 
 	// trigger OnTerminate multiple times to ensure that it doesn't deadlock
-	// https://github.com/pocketbase/pocketbase/pull/7305
+	// https://github.com/zeiss/moonbase/pull/7305
 	app.OnTerminate().Trigger(event)
 	app.OnTerminate().Trigger(event)
 	app.OnTerminate().Trigger(event)

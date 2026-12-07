@@ -10,14 +10,14 @@ import (
 	"time"
 
 	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/forms"
-	"github.com/pocketbase/pocketbase/tools/filesystem"
-	"github.com/pocketbase/pocketbase/tools/inflector"
-	"github.com/pocketbase/pocketbase/tools/list"
-	"github.com/pocketbase/pocketbase/tools/router"
-	"github.com/pocketbase/pocketbase/tools/search"
-	"github.com/pocketbase/pocketbase/tools/security"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/forms"
+	"github.com/zeiss/moonbase/tools/filesystem"
+	"github.com/zeiss/moonbase/tools/inflector"
+	"github.com/zeiss/moonbase/tools/list"
+	"github.com/zeiss/moonbase/tools/router"
+	"github.com/zeiss/moonbase/tools/search"
+	"github.com/zeiss/moonbase/tools/security"
 )
 
 // bindRecordCrudApi registers the record crud api endpoints and
@@ -81,10 +81,6 @@ func recordsList(e *core.RequestEvent) error {
 
 	// use rowid when available to minimize the need of a covering index with the "id" field
 	if !collection.IsView() {
-		/* SQLite:
-		searchProvider.CountCol("_rowid_")
-		*/
-		// PostgreSQL:
 		searchProvider.CountCol("ctid")
 	}
 
@@ -300,7 +296,7 @@ func recordCreate(responseWriteAfterTx bool, optFinalizer func(data any) error) 
 				dummyParams[param] = v
 				// PostgreSQL only:
 				// Special case to handle PostgreSQL prepared statement strong type checking.
-				// If we don't explicity specify a type for a dynamic param in the prepared statement,
+				// If we don't explicitly specify a type for a dynamic param in the prepared statement,
 				// It will be treated as text by PostgreSQL by default. And if we send a numeric value
 				// to a text-typed param, PostgreSQL will complain about a type mismatch. Eg:
 				// Related Issue:

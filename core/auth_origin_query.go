@@ -17,7 +17,6 @@ func (app *BaseApp) FindAllAuthOriginsByRecord(authRecord *Record) ([]*AuthOrigi
 		}).
 		OrderBy("created DESC").
 		All(&result)
-
 	if err != nil {
 		return nil, err
 	}
@@ -33,7 +32,6 @@ func (app *BaseApp) FindAllAuthOriginsByCollection(collection *Collection) ([]*A
 		AndWhere(dbx.HashExp{"collectionRef": collection.Id}).
 		OrderBy("created DESC").
 		All(&result)
-
 	if err != nil {
 		return nil, err
 	}
@@ -49,7 +47,6 @@ func (app *BaseApp) FindAuthOriginById(id string) (*AuthOrigin, error) {
 		AndWhere(dbx.HashExp{"id": id}).
 		Limit(1).
 		One(result)
-
 	if err != nil {
 		return nil, err
 	}
@@ -70,7 +67,6 @@ func (app *BaseApp) FindAuthOriginByRecordAndFingerprint(authRecord *Record, fin
 		}).
 		Limit(1).
 		One(result)
-
 	if err != nil {
 		return nil, err
 	}

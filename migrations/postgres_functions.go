@@ -3,8 +3,6 @@ package migrations
 import "github.com/pocketbase/dbx"
 
 func createSQLiteEquivalentFunctions(db dbx.Builder) error {
-	//PostgreSQL:
-	// 1. Check existance
 	sql := `SELECT EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'uuid_generate_v7');`
 	var exists bool
 	if err := db.NewQuery(sql).Row(&exists); err != nil {
@@ -69,7 +67,7 @@ func createSQLiteEquivalentFunctions(db dbx.Builder) error {
 		$$
 		language plpgsql
 		volatile;
-	
+
 	-- Create json_valid function
 	CREATE OR REPLACE FUNCTION json_valid(text) RETURNS boolean AS $$
 	BEGIN

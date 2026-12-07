@@ -6,8 +6,8 @@ import (
 	"testing"
 
 	validation "github.com/go-ozzo/ozzo-validation/v4"
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tests"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/tests"
 )
 
 func testFieldBaseMethods(t *testing.T, fieldType string) {
@@ -214,10 +214,6 @@ func testDefaultFieldNameValidation(t *testing.T, fieldType string) {
 			"system reserved - _rowid_",
 			func() core.Field {
 				f := core.Fields[fieldType]()
-				/* SQLite:
-				f.SetName("_rowid_")
-				*/
-				// PostgreSQL:
 				f.SetName("ctid")
 				return f
 			},

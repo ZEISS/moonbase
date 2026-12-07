@@ -4,9 +4,9 @@ import (
 	"net/http"
 
 	validation "github.com/go-ozzo/ozzo-validation/v4"
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/forms"
-	"github.com/pocketbase/pocketbase/tools/router"
+	"github.com/zeiss/moonbase/core"
+	"github.com/zeiss/moonbase/forms"
+	"github.com/zeiss/moonbase/tools/router"
 )
 
 // bindSettingsApi registers the settings api endpoints.

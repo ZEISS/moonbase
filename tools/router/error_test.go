@@ -2,7 +2,7 @@ package router_test
 
 import (
 	"database/sql"
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"io/fs"
@@ -10,7 +10,7 @@ import (
 	"testing"
 
 	validation "github.com/go-ozzo/ozzo-validation/v4"
-	"github.com/pocketbase/pocketbase/tools/router"
+	"github.com/zeiss/moonbase/tools/router"
 )
 
 func TestNewApiErrorWithRawData(t *testing.T) {
@@ -341,8 +341,7 @@ var (
 	_ router.SafeErrorResolver = (*mockSafeErrorItem)(nil)
 )
 
-type mockSafeErrorItem struct {
-}
+type mockSafeErrorItem struct{}
 
 func (m *mockSafeErrorItem) Code() string {
 	return "mock_code"

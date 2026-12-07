@@ -1,12 +1,12 @@
 package cron_test
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"testing"
 	"time"
 
-	"github.com/pocketbase/pocketbase/tools/cron"
+	"github.com/zeiss/moonbase/tools/cron"
 )
 
 func TestNewMoment(t *testing.T) {

@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/tools/search"
+	"github.com/zeiss/moonbase/tools/search"
 )
 
 func TestSimpleFieldResolverUpdateQuery(t *testing.T) {
@@ -59,10 +59,6 @@ func TestSimpleFieldResolverResolve(t *testing.T) {
 		{"test_regex", true, ""},
 		{"test_regex1", false, "[[test_regex1]]"},
 		{"Test columnify!", false, "[[Testcolumnify]]"},
-		/* SQLite:
-		{"data.test", false, "JSON_EXTRACT([[data]], '$.test')"},
-		*/
-		// PostgreSQL:
 		{"data.test", false, "JSON_QUERY([[data]]::jsonb, '$.test')::jsonb"},
 	}
 

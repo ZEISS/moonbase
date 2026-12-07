@@ -1,0 +1,15 @@
+# .air.toml
+root = "."
+# Directory to change to before running the build command
+tmp_dir = "tmp"
+# Environment files to load
+env_files = [".env"]
+[build]
+  cmd = "go build -o ./tmp/main examples/base/main.go"
+  bin = "./tmp/main"
+  entrypoint = ["./tmp/main"]
+  args_bin = ["serve"]
+  delay = 1000 # ms
+  exclude_dir = ["assets", "tmp", "vendor"]
+  include_ext = ["go", "tpl", "tmpl", "html", "svelte"]
+  exclude_regex = ["_test\\.go"]
