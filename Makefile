@@ -1,4 +1,4 @@
-.DEFAULT_GOAL := start
+.DEFAULT_GOAL 	:= start
 
 VERSION 				?= latest
 
@@ -36,6 +36,10 @@ fmt: ## Run go fmt against code.
 .PHONY: build-frontend
 build-frontend: ## Build the frontend.
 	pnpm --prefix=./ui ci && pnpm --prefix=./ui run build
+
+.PHONY: build
+build: build-frontend ## Build the application.
+	$(GO_RELEASER) build --clean --snapshot
 
 .PHONY: helm/update
 helm/update: ## Update helm dependencies.

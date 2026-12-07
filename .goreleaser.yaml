@@ -2,8 +2,6 @@ version: 2
 
 project_name: moonbase
 
-dist: .builds
-
 before:
   hooks:
     - go mod tidy
@@ -46,12 +44,7 @@ release:
   draft: true
 
 archives:
-  - id: archive_noncgo
-    builds: [build_noncgo]
-    format: zip
-    files:
-      - LICENSE.md
-      - CHANGELOG.md
+  - ids: [build_noncgo]
 
 checksum:
   name_template: 'checksums.txt'
