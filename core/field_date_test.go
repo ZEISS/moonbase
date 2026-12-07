@@ -20,11 +20,6 @@ func TestDateFieldColumnType(t *testing.T) {
 	defer app.Cleanup()
 
 	f := &core.DateField{}
-
-	/* SQLite:
-	expected := "TEXT DEFAULT '' NOT NULL"
-	*/
-	// PostgreSQL:
 	expected := "TIMESTAMP"
 
 	if v := f.ColumnType(app); v != expected {

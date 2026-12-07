@@ -3,7 +3,7 @@ package core_test
 import (
 	"bytes"
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"slices"
@@ -43,10 +43,6 @@ func TestFileFieldColumnType(t *testing.T) {
 		{
 			"multiple",
 			&core.FileField{MaxSelect: 2},
-			/* SQLite:
-			"JSON DEFAULT '[]' NOT NULL",
-			*/
-			// PostgreSQL:
 			"JSONB DEFAULT '[]' NOT NULL",
 		},
 	}

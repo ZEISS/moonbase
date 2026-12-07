@@ -6,10 +6,9 @@ import (
 	"os"
 	"path/filepath"
 
-	moonbase "github.com/zeiss/moonbase"
+	"github.com/zeiss/moonbase"
 	"github.com/zeiss/moonbase/apis"
 	"github.com/zeiss/moonbase/core"
-	"github.com/zeiss/moonbase/plugins/ghupdate"
 	"github.com/zeiss/moonbase/plugins/jsvm"
 	"github.com/zeiss/moonbase/plugins/migratecmd"
 	"github.com/zeiss/moonbase/tools/hook"
@@ -99,9 +98,6 @@ func main() {
 		Automigrate:  automigrate,
 		Dir:          migrationsDir,
 	})
-
-	// GitHub selfupdate
-	ghupdate.MustRegister(app, app.RootCmd, ghupdate.Config{})
 
 	// static route to serves files from the provided public dir
 	// (if publicDir exists and the route path is not already defined)

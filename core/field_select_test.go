@@ -2,7 +2,7 @@ package core_test
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"testing"
 
@@ -37,10 +37,6 @@ func TestSelectFieldColumnType(t *testing.T) {
 		{
 			"multiple",
 			&core.SelectField{MaxSelect: 2},
-			/* SQLite:
-			"JSON DEFAULT '[]' NOT NULL",
-			*/
-			// PostgreSQL:
 			"JSONB DEFAULT '[]' NOT NULL",
 		},
 	}
