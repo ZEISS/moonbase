@@ -35,7 +35,7 @@ fmt: ## Run go fmt against code.
 
 .PHONY: build-frontend
 build-frontend: ## Build the frontend.
-	npm --prefix=./ui ci && npm --prefix=./ui run build
+	pnpm --prefix=./ui ci && pnpm --prefix=./ui run build
 
 .PHONY: helm/update
 helm/update: ## Update helm dependencies.
