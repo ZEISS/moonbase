@@ -35,7 +35,9 @@ fmt: ## Run go fmt against code.
 
 .PHONY: build-frontend
 build-frontend: ## Build the frontend.
-	pnpm --prefix=./ui ci && pnpm --prefix=./ui run build
+	# only build if the dist folder in public does not exists
+	@if [ ! -d ./ui/dist ]; then pnpm --prefix=./ui ci; fi
+	@if [ ! -d ./ui/dist ]; then pnpm --prefix=./ui run build; fi
 
 .PHONY: build
 build: build-frontend ## Build the application.
