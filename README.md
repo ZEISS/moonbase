@@ -48,9 +48,9 @@ make start
 | Environment Variable | Description | Default |
 |---------------------|-------------|---------|
 | `POSTGRES_URL` | PostgresSQL connection URL (required) | required |
-| `POSTGRES_DATA_DB` | Database name for the PocketBase data | `pb-data` |
-| `POSTGRES_AUX_DB` | Database name for the PocketBase logs data | `pb-auxiliary` |
-| `PB_DATA_DIR` | Directory to store the PocketBase data | `./pb_data` |
+| `POSTGRES_DATA_DB` | Database name for the Moonbase data | `pb-data` |
+| `POSTGRES_AUX_DB` | Database name for the Moonbase logs data | `pb-auxiliary` |
+| `PB_DATA_DIR` | Directory to store the Moonbase data | `./pb_data` |
 | `PB_PUBLIC_DIR` | Directory to store the public files | `./pb_public` |
 | `PB_HOOKS_DIR` | Directory to store the custom hooks | `./pb_hooks` |
 | `PB_REALTIME_BRIDGE` | Enable/Disable the realtime bridge. Disable it if you don't need horizontal scaling or don't need realtime feature. | `true` |
