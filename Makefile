@@ -35,7 +35,7 @@ fmt: ## Run go fmt against code.
 
 .PHONY: release
 release: ## Release the binary file.
-	$(GO_RELEASER) release --help
+	$(GO_RELEASER) release --clean
 	@echo "✅ Release completed successfully."
 
 .PHONY: build-frontend
