@@ -9,36 +9,16 @@ before:
 builds:
   - id: moonbase
     main: ./examples/base
-    binary: pocketbase
+    binary: moonbase
     ldflags:
       - -s -w -X github.com/zeiss/moonbase.Version={{ .Version }}
     env:
       - CGO_ENABLED=0
     goos:
       - linux
-      - windows
-      - darwin
     goarch:
       - amd64
       - arm64
-      - arm
-      - s390x
-      - ppc64le
-    goarm:
-      - 7
-    ignore:
-      - goos: windows
-        goarch: arm
-      - goos: windows
-        goarch: s390x
-      - goos: windows
-        goarch: ppc64le
-      - goos: darwin
-        goarch: arm
-      - goos: darwin
-        goarch: s390x
-      - goos: darwin
-        goarch: ppc64le
 
 dockers_v2:
   - id: moonbase
