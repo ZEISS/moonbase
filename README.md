@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Taylor Swift](https://img.shields.io/badge/secured%20by-taylor%20swift-brightgreen.svg)](https://twitter.com/SwiftOnSecurity)
 
-> Forked from [pocketbase/pocketbase](https://github.com/zeiss/moonbase)
+> Forked from [pocketbase/pocketbase](https://github.com/pocketbase/pocketbase)
 
 **Features**
 
@@ -80,11 +80,9 @@ make start
 - The built-in SQLite Backup feature is not supported
   > PostgresSQL have many mature and stable backup solutions. Eg: `pg_dump`, `docker-pg-backup`, `postgres-backup-s3`.
 
-**Disclaimer**
+## Disclaimer
 
-I don't want to create another fork of PocketBase, but I really need PostgresSQL support for my project. The eventual goal is to merge this code back into the main PocketBase repository.
-
-If you want to contribute, please first go to [pocketbase/pocketbase](https://github.com/zeiss/moonbase). This repository only handles the bugs related to PostgresSQL.
+This is a fork of [pocketbase/pocketbase](https://github.com/pocketbase/pocketbase). It was created to add PostgresSQL support to PocketBase and add multi-tenancy features.
 
 ## License
 
