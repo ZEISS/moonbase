@@ -7,7 +7,7 @@ before:
     - go mod tidy
 
 builds:
-  - id: build_noncgo
+  - id: moonbase
     main: ./examples/base
     binary: pocketbase
     ldflags:
@@ -40,11 +40,40 @@ builds:
       - goos: darwin
         goarch: ppc64le
 
+dockers_v2:
+  - id: moonbase
+    dockerfile: Dockerfile
+    images:
+      - "{{ .Env.DOCKER_IMAGE_REPO }}/moonbase"
+    tags:
+      - "{{ .Version }}"
+      - "{{ .Major }}.{{ .Minor }}"
+      - "{{ .Major }}"
+      - latest
+    ids:
+      - moonbase
+    platforms:
+      - linux/amd64
+      - linux/arm64
+    labels:
+      "org.opencontainers.image.created": "{{.Date}}"
+      "org.opencontainers.image.revision": "{{.FullCommit}}"
+      "org.opencontainers.image.version": "{{.Version}}"
+
 release:
-  draft: true
+  name_template: "v{{ .Version }}"
+  header: |
+    ## {{.Version}} Release ({{ .Date }})
+
+    Welcome to this new release :rocket:!
+  footer: |
+    ## Thanks!
+
+    Those were the changes on {{ .Tag }}!
 
 archives:
-  - ids: [build_noncgo]
+  - ids:
+      - moonbase
 
 checksum:
   name_template: 'checksums.txt'
@@ -53,8 +82,18 @@ snapshot:
   version_template: '{{ incpatch .Version }}-next'
 
 changelog:
+  groups:
+    - title: Features
+      regexp: '^.*?feat(\([[:word:]]+\))??!?:.+$'
+      order: 0
+    - title: "Bug fixes"
+      regexp: '^.*?bug(\([[:word:]]+\))??!?:.+$'
+      order: 1
+    - title: Others
+      order: 999
   sort: asc
   filters:
     exclude:
-      - '^examples:'
-      - '^ui:'
+      - "^docs:"
+      - typo
+      - (?i)foo

@@ -1,74 +1,49 @@
-name: release
+# .github/workflows/release.yml
+
+name: Release
 
 on:
   push:
     tags:
       - '*'
 
+env:
+  DOCKER_IMAGE_REPO: ghcr.io/zeiss/moonbase
+
 jobs:
-  goreleaser:
+  test:
+    permissions:
+      checks: write
+    uses: ./.github/workflows/main.yml
+
+  release:
     runs-on: ubuntu-latest
-
-    services:
-      postgres:
-        # Docker Hub image
-        image: postgres
-        env:
-          POSTGRES_USER: user
-          POSTGRES_PASSWORD: pass
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-
-    env:
-      flags: ""
+    needs:
+      - test
+    permissions:
+      contents: write
+      packages: write
     steps:
-      # re-enable auto-snapshot from goreleaser-action@v3
-      # (https://github.com/goreleaser/goreleaser-action-v4-auto-snapshot-example)
-      - if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
-        run: echo "flags=--snapshot" >> $GITHUB_ENV
-
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-
-      - run: sudo apt-get update && sudo apt-get install -y postgresql-client
-
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-
       - uses: pnpm/action-setup@v6
         with:
           version: 12
-
       - uses: actions/setup-go@v7
         with:
           go-version-file: ./go.mod
           check-latest: true
-
-      # This step usually is not needed because the /ui/dist is pregenerated locally
-      # but its here to ensure that each release embeds the latest admin ui artifacts.
-      # If the artificats differs, a "dirty error" is thrown - https://goreleaser.com/errors/dirty/
-      - run: npm --prefix=./ui ci && npm --prefix=./ui run build
-
-      # Temporary disable as the types can have random generated identifiers making it non-deterministic.
-      #
-      # # Similar to the above, the jsvm types are pregenerated locally
-      # # but its here to ensure that it wasn't forgotten to be executed.
-      # - name: Generate jsvm types
-      #   run: go run ./plugins/jsvm/internal/types/types.go
-
-      - run: go test ./...
-
-      - uses: goreleaser/goreleaser-action@v7
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@v4
         with:
-          distribution: goreleaser
-          version: '~> v2'
-          args: release --clean ${{ env.flags }}
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - run: make build-frontend
+      - run: make release-server
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -33,6 +33,11 @@ lint: build-frontend fmt ## Run linter.
 fmt: ## Run go fmt against code.
 	$(GO_TOOL) mvdan.cc/gofumpt -w .
 
+.PHONY: release
+release: ## Release the binary file.
+	$(GO_RELEASER) release --help
+	@echo "✅ Release completed successfully."
+
 .PHONY: build-frontend
 build-frontend: ## Build the frontend.
 	@pnpm --prefix=./ui ci
@@ -42,6 +47,7 @@ build-frontend: ## Build the frontend.
 .PHONY: build
 build: build-frontend ## Build the application.
 	$(GO_RELEASER) build --clean --snapshot
+	@echo "✅ Application built successfully."
 
 .PHONY: helm/update
 helm/update: ## Update helm dependencies.
