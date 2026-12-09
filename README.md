@@ -15,7 +15,7 @@
 - ✅ 100% test case pass rate across total 4701 unit tests
 - ✅ Fully compatible with latest PocketBase SDKs/Docs
 
-## Get Started
+## 🚀 Get Started
 
 Everything is the same as the original PocketBase, except that an additional environment variable `POSTGRES_URL` is required.
 
@@ -26,7 +26,7 @@ make start
 
 > Start the PostgresSQL database with `docker compose up`. The configuration is defined in `docker-compose.yml`.
 
-## Development
+## 🔧 Development
 
 1. Start PostgresSQL:
 
@@ -43,7 +43,7 @@ make start
 
 > Open `http://127.0.0.1:8090/_/` in your browser to access the Moonbase admin panel and create your superuser.
 
-## Configuration
+## ⚙️ Configuration
 
 | Environment Variable | Description | Default |
 |---------------------|-------------|---------|
@@ -59,14 +59,14 @@ make start
 | `PB_PATH_PREFIX` | URL path prefix for the HTTP server (Useful when reuse same domain for diffrent sites behind nginx) | - |
 | `PB_ALLOWED_ORIGINS` | Comma separated list of allowed CORS origins | `*` (all origins) |
 
-## Limitations
+## ⚠️ Limitations
 
 - Local file system is not synced across multiple instances.
   > You need to add a S3 storage account if you are deploying multiple instances and need the file upload feature.
 - The built-in SQLite Backup feature is not supported
   > PostgresSQL have many mature and stable backup solutions. Eg: `pg_dump`, `docker-pg-backup`, `postgres-backup-s3`.
 
-## Disclaimer
+##  Disclaimer
 
 This is a fork of [pocketbase/pocketbase](https://github.com/pocketbase/pocketbase). It was created to add PostgresSQL support to PocketBase and add multi-tenancy features.
 
