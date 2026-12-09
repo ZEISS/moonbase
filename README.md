@@ -15,7 +15,7 @@
 - ✅ 100% test case pass rate across total 4701 unit tests
 - ✅ Fully compatible with latest PocketBase SDKs/Docs
 
-**Get Started**
+## Get Started
 
 Everything is the same as the original PocketBase, except that an additional environment variable `POSTGRES_URL` is required.
 
@@ -26,39 +26,25 @@ make start
 
 > Start the PostgresSQL database with `docker compose up`. The configuration is defined in `docker-compose.yml`.
 
-**Deploy with Docker**
+## Development
 
 1. Start PostgresSQL:
 
-   ```sh
-   docker run -d \
-     --name postgres \
-     -p 5432:5432 \
-     -e POSTGRES_USER=user \
-     -e POSTGRES_PASSWORD=pass \
-     -v ./pg_data:/var/lib/postgresql/data \
-     postgres:alpine
-   ```
+```sh
+# Start PostgresSQL
+docker compose up
+```
 
 2. Start Moonbase (Don't use @latest tag, use a specific version in production)
 
-   ```sh
-   docker run -d \
-     --network=host \
-     --name pocketbase \
-     -v ./pb_data:/data \
-     -e PB_HTTP_ADDR=127.0.0.1:8090 \
-     -e PB_DATA_DIR="/data" \
-     -e POSTGRES_URL="postgres://user:pass@127.0.0.1:5432/postgres?sslmode=disable" \
-     ghcr.io/fondoger/pocketbase:latest
-   ```
+```sh
+make start
+```
 
-3. Get admin password reset link
-   ```sh
-   docker logs -f pocketbase
-   ```
+> Open `http://127.0.0.1:8090/_/` in your browser to access the Moonbase admin panel and create your superuser.
 
-**Available Environment Variables**
+## Configuration
+
 | Environment Variable | Description | Default |
 |---------------------|-------------|---------|
 | `POSTGRES_URL` | PostgresSQL connection URL (required) | required |
@@ -73,7 +59,7 @@ make start
 | `PB_PATH_PREFIX` | URL path prefix for the HTTP server (Useful when reuse same domain for diffrent sites behind nginx) | - |
 | `PB_ALLOWED_ORIGINS` | Comma separated list of allowed CORS origins | `*` (all origins) |
 
-**Limitations**
+## Limitations
 
 - Local file system is not synced across multiple instances.
   > You need to add a S3 storage account if you are deploying multiple instances and need the file upload feature.
