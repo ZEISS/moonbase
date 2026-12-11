@@ -88,6 +88,7 @@ spec:
             {{- end }}
             {{- end }}
             {{- end }}
+            {{- end }}
             {{- if .dataDir }}
             - name: PB_DATA_DIR
               value: {{ .dataDir | quote }}
