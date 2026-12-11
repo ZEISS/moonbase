@@ -88,6 +88,10 @@ cluster-install: ## Install the application on the local Kubernetes cluster.
 	$(GO_HELM) install my-moonbase ./helm --set global.image.tag=$(VERSION) --set config.superUser.create=true --set config.superUser.password=demo1234 --set config.postgres.url=postgresql://postgres:password@postgres-svc:5432/moonbase
 	@echo "✅ Application installed successfully."
 
+.PHONY: cluster-setup
+cluster-setup: cluster-create cluster-postgres ## Set up the local Kubernetes cluster.
+	@echo "✅ Cluster setup completed."
+
 .PHONY: vet
 vet: ## Run go vet against code.
 	$(GO) vet ./...
