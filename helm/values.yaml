@@ -218,7 +218,7 @@ config:
     # -- secretRef to the PostgreSQL connection URI
     secretRef:
       # -- Name of the secret
-      name: moonbase-config
+      name: ""
     # -- PostgreSQL connection URI
     # -- ENV: POSTGRES_URL
     url: postgres://postgres:password@localhost:5432/default
