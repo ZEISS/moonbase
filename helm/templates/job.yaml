@@ -40,12 +40,18 @@ spec:
           args:
             - superuser
             - create
-            - {{ $srv.config.superUser.email }}
-            - {{ $srv.config.superUser.password }}
+            - $(SUPERUSER_EMAIL)
+            - $(SUPERUSER_PASSWORD)
           env:
             {{- with .Values.config }}
             {{- with .postgres }}
-            {{- if .url }}
+            {{- if and .secretRef .secretRef.name }}
+            - name: POSTGRES_URL
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .secretRef.name | quote }}
+                  key: postgres.url
+            {{- else if .url }}
             - name: POSTGRES_URL
               value: {{ .url | quote }}
             {{- end }}
@@ -56,6 +62,30 @@ spec:
             {{- if .auxDbName }}
             - name: POSTGRES_AUX_DB
               value: {{ .auxDbName | quote }}
+            {{- end }}
+            {{- end }}
+            {{- with .superUser }}
+            {{- if .create }}
+            {{- if and .secretRef .secretRef.name }}
+            - name: SUPERUSER_EMAIL
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .secretRef.name | quote }}
+                  key: superuser.email
+            - name: SUPERUSER_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .secretRef.name | quote }}
+                  key: superuser.password
+            {{- else }}
+            {{- if .email }}
+            - name: SUPERUSER_EMAIL
+              value: {{ .email | quote }}
+            {{- end }}
+            {{- if .password }}
+            - name: SUPERUSER_PASSWORD
+              value: {{ .password | quote }}
+            {{- end }}
             {{- end }}
             {{- end }}
             {{- if .dataDir }}

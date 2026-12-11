@@ -209,6 +209,10 @@ config:
   superUser:
     # -- Create the super user
     create: true
+    # -- secretRef to the super user credentials
+    secretRef:
+      # -- Name of the secret
+      name: ""
     # -- Super user username
     email: noreply@localhost.dev
     # -- Super user password
