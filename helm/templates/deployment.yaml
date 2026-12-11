@@ -1,3 +1,5 @@
+{{- $global := .Values.global -}}
+{{- $srv := .Values -}}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -31,7 +33,7 @@ spec:
       serviceAccountName: {{ include "moonbase.serviceAccountName" . }}
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
-      {{ if or (and .Values.database.applyMigrations .Values.database.waitForMigrations) .Values.extraInitContainers }}
+      {{ if .Values.extraInitContainers }}
       initContainers:
         {{- with .Values.extraInitContainers }}
           {{- toYaml . | nindent 8 }}
@@ -41,17 +43,14 @@ spec:
         - name: {{ .Chart.Name }}
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
-          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
-          imagePullPolicy: {{ .Values.image.pullPolicy }}
-          args: []
+          image: "{{ $global.image.repository }}:{{ $global.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ $global.image.pullPolicy }}
+          args: ["serve"]
           ports:
-
             - name: http
               containerPort: {{ (split ":" .Values.http.addr)._1 }}
               protocol: TCP
-
           env:
-
             {{- with .Values.config }}
             {{- with .postgres }}
             {{- if .url }}
@@ -108,7 +107,7 @@ spec:
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
 
-          {{- with .Values.extraVolumeMounts }}
+          {{- with $srv.extraVolumeMounts }}
           volumeMounts:
             {{- toYaml . | nindent 12 }}
           {{- end }}
@@ -117,7 +116,7 @@ spec:
         {{- include "common.tplvalues.render" ( dict "value" .Values.sidecars "context" $) | nindent 8 }}
         {{- end }}
 
-      {{- with .Values.extraVolumes }}
+      {{- with $srv.extraVolumes }}
       volumes:
         {{- toYaml . | nindent 8 }}
       {{- end }}

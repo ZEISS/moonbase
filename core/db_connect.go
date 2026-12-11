@@ -17,6 +17,7 @@ func PostgresDBConnectFunc(connectionString string) DBConnectFunc {
 	if err != nil {
 		panic(fmt.Errorf("invalid connection string: %s", err))
 	}
+
 	if url.Scheme != "postgres" && url.Scheme != "postgresql" {
 		panic(fmt.Errorf("invalid connection string scheme: [%s], must be [postgres] or [postgresql]", url.Scheme))
 	}

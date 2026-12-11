@@ -1,8 +1,8 @@
 # Default values
 
-# -- Provide a name in place of `zones-operator`
+# -- Provide a name in place of `moonbase`
 nameOverride:
-# -- String to fully override `"builder.fullname"`
+# -- String to fully override `"moonbase.fullname"`
 fullnameOverride: ""
 # -- Override the Kubernetes version, which is used to evaluate certain manifests
 kubeVersionOverride: ""
@@ -169,6 +169,9 @@ securityContext:
     drop:
       - ALL
 
+# -- Additional Environment Variables for the zones controller
+extraEnvVars: {}
+
 # -- Service definition for the zones controller
 service:
   # -- Service type
@@ -202,6 +205,14 @@ environment: development
 
 # -- Configuration for the Moonbase service
 config:
+  # -- Create a super user for the Moonbase
+  superUser:
+    # -- Create the super user
+    create: true
+    # -- Super user username
+    email: noreply@localhost.dev
+    # -- Super user password
+    password: ""
   # -- PostgreSQL connection
   postgres:
     # -- PostgreSQL connection URI
@@ -258,6 +269,21 @@ http:
   corsAllowedOrigins: ["*"]
   # -- CORS allowed headers
   corsAllowedHeaders: ["*"]
+
+# -- Extra init containers to run before the main container
+extraInitContainers: []
+
+# -- Extra volume mounts to attach to the main container
+extraVolumeMounts:
+  - name: moonbase-data
+    mountPath: /pb_data
+
+# -- Extra volumes to mount
+extraVolumes:
+  - name: moonbase-data
+    hostPath:
+      path: /pb_data
+      type: Directory
 
 # -- Migrate configuration
 migrate:

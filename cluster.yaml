@@ -6,3 +6,7 @@ nodes:
   extraMounts:
   - hostPath: .devcontainer/zscaler.pem
     containerPath: /etc/ssl/certs/zscaler.pem
+- role: worker
+  extraMounts:
+  - hostPath: tmp/pb_data
+    containerPath: /pb_data

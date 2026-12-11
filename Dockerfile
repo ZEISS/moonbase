@@ -9,4 +9,4 @@ COPY $TARGETPLATFORM/moonbase /main
 
 USER 65532:65532
 
-CMD ["/main"]
+ENTRYPOINT ["/main"]

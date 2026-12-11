@@ -26,6 +26,18 @@ make start
 
 > Start the PostgresSQL database with `docker compose up`. The configuration is defined in `docker-compose.yml`.
 
+##  Helm
+
+To install the application using Helm, run the following command:
+
+```sh
+helm repo add moonbase https://zeiss.github.io/moonbase
+helm repo update
+helm search repo moonbase
+```
+
+> You can also find information about the Helm chart in the [Page](https://zeiss.github.io/moonbase).
+
 ## 🔧 Development
 
 1. Start PostgresSQL:

@@ -10,6 +10,8 @@ GO_LINT 				?= $(GO_TOOL) github.com/golangci/golangci-lint/v2/cmd/golangci-lint
 GO_TEST 				?= $(GO_TOOL) gotest.tools/gotestsum --format pkgname
 GO_AIR 					?= $(GO_TOOL) github.com/air-verse/air
 GO_KIND 				?= $(GO_TOOL) sigs.k8s.io/kind/cmd/kind
+GO_HELM 				?= helm
+GO_DOCKER				?= docker
 
 # HELM
 HELM_INDEX 			?= $(GO_TOOL) github.com/zeiss/pkg/cmd/helm/index
@@ -18,8 +20,9 @@ HELM_RELEASE 		?= $(GO_TOOL) github.com/zeiss/pkg/cmd/helm/release
 HELM_UPDATE 		?= $(GO_TOOL) github.com/zeiss/pkg/cmd/helm/update
 
 # Variables
-CLUSTER_NAME		?= kind-builder
+CLUSTER_NAME		?= kind-moonbase
 CLUSTER_CONFIG	?= cluster.yaml
+DOCKER_IMAGE		?= ghcr.io/zeiss/moonbase/moonbase:$(VERSION)
 
 .PHONY: start
 start: ## Start the application.
@@ -46,7 +49,7 @@ build-frontend: ## Build the frontend.
 
 .PHONY: build
 build: build-frontend ## Build the application.
-	$(GO_RELEASER) build --clean --snapshot
+	$(GO_RELEASER) release --clean --snapshot
 	@echo "✅ Application built successfully."
 
 .PHONY: helm/update
@@ -68,6 +71,22 @@ cluster-delete: ## Destroy the local Kubernetes cluster using kind.
 cluster-export: ## Export the kind cluster configuration.
 	$(GO_KIND) export kubeconfig --name $(CLUSTER_NAME)
 	@echo "✅ Kind cluster configuration exported successfully."
+
+.PHONY: cluster-load
+cluster-load: ## Load the Docker image into the local Kubernetes cluster.
+	$(GO_DOCKER) tag $(DOCKER_IMAGE)-arm64 $(DOCKER_IMAGE)
+	$(GO_KIND) load docker-image $(DOCKER_IMAGE) --name $(CLUSTER_NAME)
+	@echo "✅ Docker image loaded into the local Kubernetes cluster."
+
+.PHONY: cluster-postgres
+cluster-postgres: ## Deploy PostgreSQL to the local Kubernetes cluster.
+	$(GO_KIND) apply -f cluster.postgres.yml
+	@echo "✅ PostgreSQL deployed successfully."
+
+.PHONY: cluster-install
+cluster-install: ## Install the application on the local Kubernetes cluster.
+	$(GO_HELM) install my-moonbase ./helm --set global.image.tag=$(VERSION) --set config.superUser.create=true --set config.superUser.password=demo1234 --set config.postgres.url=postgresql://postgres:password@postgres-svc:5432/moonbase
+	@echo "✅ Application installed successfully."
 
 .PHONY: vet
 vet: ## Run go vet against code.
