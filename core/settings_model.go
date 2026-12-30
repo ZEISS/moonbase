@@ -128,6 +128,7 @@ type settings struct {
 	TrustedProxy TrustedProxyConfig `form:"trustedProxy" json:"trustedProxy"`
 	Batch        BatchConfig        `form:"batch" json:"batch"`
 	Logs         LogsConfig         `form:"logs" json:"logs"`
+	Sites        SitesConfig        `form:"sites" json:"sites"`
 }
 
 // Settings defines the PocketBase app settings.
@@ -177,6 +178,9 @@ func newDefaultSettings() *Settings {
 					{Label: "/api/batch", MaxRequests: 3, Duration: 1},
 					{Label: "/api/", MaxRequests: 300, Duration: 10},
 				},
+			},
+			Sites: SitesConfig{
+				Enabled: false,
 			},
 		},
 	}
@@ -287,6 +291,7 @@ func (s *Settings) PostValidate(ctx context.Context, app App) error {
 		validation.Field(&s.Batch),
 		validation.Field(&s.RateLimits),
 		validation.Field(&s.TrustedProxy),
+		validation.Field(&s.Sites),
 	)
 }
 
@@ -412,6 +417,21 @@ func (c S3Config) Validate() error {
 		validation.Field(&c.Region, validation.When(c.Enabled, validation.Required)),
 		validation.Field(&c.AccessKey, validation.When(c.Enabled, validation.Required)),
 		validation.Field(&c.Secret, validation.When(c.Enabled, validation.Required)),
+	)
+}
+
+// -------------------------------------------------------------------
+
+// SitesConfig holds the configuration for the sites.
+type SitesConfig struct {
+	Enabled bool   `form:"enabled" json:"enabled"`
+	Domain  string `form:"domain" json:"domain"`
+}
+
+// Validate makes SitesConfig validatable by implementing [validation.Validatable] interface.
+func (c SitesConfig) Validate() error {
+	return validation.ValidateStruct(&c,
+		validation.Field(&c.Domain, validation.When(c.Enabled, validation.Required)),
 	)
 }
 

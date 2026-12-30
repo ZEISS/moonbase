@@ -48,6 +48,15 @@
             <i class="ri-time-line" aria-hidden="true"></i>
             <span class="txt">Crons</span>
         </a>
+         <a
+            href="/settings/sites"
+            class="sidebar-list-item"
+            use:active={{ path: "/settings/sites/?.*" }}
+            use:link
+        >
+            <i class="ri-computer-line" aria-hidden="true"></i>
+            <span class="txt">Sites</span>
+        </a>
 
         {#if !$hideControls}
             <div class="sidebar-title">

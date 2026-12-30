@@ -23,6 +23,7 @@
   "forwardPorts": [
     1313,
     5432,
+    3000,
     8090
   ],
   "customizations": {

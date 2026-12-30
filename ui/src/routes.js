@@ -7,6 +7,7 @@ import PageCrons from "@/components/settings/PageCrons.svelte";
 import PageExportCollections from "@/components/settings/PageExportCollections.svelte";
 import PageImportCollections from "@/components/settings/PageImportCollections.svelte";
 import PageMail from "@/components/settings/PageMail.svelte";
+import PageSites from "@/components/settings/PageSites.svelte";
 import PageStorage from "@/components/settings/PageStorage.svelte";
 import PageSuperuserLogin from "@/components/superusers/PageSuperuserLogin.svelte";
 import ApiClient from "@/utils/ApiClient";
@@ -16,9 +17,11 @@ import { wrap } from "svelte-spa-router/wrap";
 const routes = {
     "/pbinstal/:token": wrap({
         asyncComponent: () => import("@/components/base/PageInstaller.svelte"),
-        conditions: [(details) => {
-            return details.params.token && !isTokenExpired(details.params.token)
-        }],
+        conditions: [
+            (details) => {
+                return details.params.token && !isTokenExpired(details.params.token);
+            },
+        ],
         userData: { showAppSidebar: false },
     }),
 
@@ -90,6 +93,12 @@ const routes = {
 
     "/settings/crons": wrap({
         component: PageCrons,
+        conditions: [(_) => ApiClient.authStore.isValid],
+        userData: { showAppSidebar: true },
+    }),
+
+    "/settings/sites": wrap({
+        component: PageSites,
         conditions: [(_) => ApiClient.authStore.isValid],
         userData: { showAppSidebar: true },
     }),
